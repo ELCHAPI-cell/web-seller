@@ -1,0 +1,47 @@
+{
+ "sector": "peluqueria",
+ "muestra_privada": true,
+ "mapa_modo": "enlace",
+ "fuentes": {"google_maps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49edda0817df1:0x107c1e37a27acefa", "consultado": "18/11/2026", "web_propia": "no tiene (Maps muestra 'Añadir sitio web')"},
+ "negocio": {
+  "nombre": "Perruquers Unisex 1999", "iniciales": "99", "sector_label": "Peluquería unisex", "municipio": "El Prat de Llobregat",
+  "direccion": "Carrer de Lleida, 116, 08820 El Prat de Llobregat", "direccion_corta": "Carrer de Lleida, 116 · El Prat",
+  "calle": "Carrer de Lleida, 116", "cp": "08820",
+  "telefono": "933 70 75 01", "telefono_e164": "+34933707501",
+  "maps_url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49edda0817df1:0x107c1e37a27acefa",
+  "maps_query": "Perruquers Unisex 1999, Carrer de Lleida 116, El Prat de Llobregat",
+  "geo": [41.3233212, 2.0982881], "redes": []
+ },
+ "seo": {"title": "Peluquería unisex en El Prat de Llobregat | Perruquers Unisex 1999",
+         "description": "Peluquería unisex en el Carrer de Lleida, 116 (El Prat de Llobregat). Abierto de martes a sábado. Pide cita por teléfono: 933 70 75 01."},
+ "hero": {"titular": "Tu pelo, <em>con mimo</em>.", "subtitulo": "Peluquería unisex en el Carrer de Lleida, en El Prat. Llámanos y te damos cita."},
+ "hechos_hero": ["Martes a sábado", "Accesible en silla de ruedas"],
+ "cta": {"tipo": "phone", "url": "tel:+34933707501", "texto": "Llamar para pedir cita", "texto_corto": "Pedir cita"},
+ "servicios_intro": "[PENDIENTE CLIENTE: carta de servicios y precios] El negocio no publica precios en Google Maps.",
+ "servicios": [
+  {"grupo": "Corte y peinado", "items": [{"nombre": "Corte mujer [PENDIENTE CLIENTE: confirmar]"}, {"nombre": "Corte hombre [PENDIENTE CLIENTE: confirmar]"}, {"nombre": "Corte infantil [PENDIENTE CLIENTE: confirmar]"}]},
+  {"grupo": "Color", "items": [{"nombre": "Tinte [PENDIENTE CLIENTE: confirmar]"}, {"nombre": "Mechas [PENDIENTE CLIENTE: confirmar]"}]}
+ ],
+ "porque": [
+  {"cifra": "4,7", "titulo": "Nota media en Google", "texto": "Con 320 reseñas (consulta del 18/11/2026)."},
+  {"titulo": "Peluquería unisex", "texto": "Para mujeres, hombres y niños. [PENDIENTE CLIENTE: confirmar]"},
+  {"titulo": "Accesible", "texto": "Entrada accesible en silla de ruedas, según su ficha de Google."},
+  {"titulo": "Desde 1999", "texto": "[POR VERIFICAR: año de apertura; el nombre sugiere 1999]"}
+ ],
+ "banda": {"titulo": "¿Te damos cita? Llámanos al 933 70 75 01."},
+ "galeria": [],
+ "resenas": {"nota": "4,7", "total": 320, "fecha": "18/11/2026"},
+ "horario": [
+  {"dia": "Lunes", "dow": 1, "horas": "Cerrado"},
+  {"dia": "Martes", "dow": 2, "horas": "9:00 – 20:00"},
+  {"dia": "Miércoles", "dow": 3, "horas": "9:00 – 20:00"},
+  {"dia": "Jueves", "dow": 4, "horas": "9:00 – 20:00"},
+  {"dia": "Viernes", "dow": 5, "horas": "9:00 – 20:00"},
+  {"dia": "Sábado", "dow": 6, "horas": "9:00 – 16:00"},
+  {"dia": "Domingo", "dow": 0, "horas": "Cerrado"}
+ ],
+ "schema_horas": [
+  {"dias": ["Tuesday", "Wednesday", "Thursday", "Friday"], "abre": "09:00", "cierra": "20:00"},
+  {"dias": ["Saturday"], "abre": "09:00", "cierra": "16:00"}
+ ]
+}

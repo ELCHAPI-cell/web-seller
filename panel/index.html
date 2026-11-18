@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centralita WEB SELLER</title>
+<style>
+:root{--bg:#0f1012;--panel:#17191c;--panel2:#1e2125;--line:#2a2e33;--text:#f1f1ee;--muted:#9ba1a8;--accent:#ff8a1f;--ok:#4cc38a;--warn:#f2c94c;--err:#ef5b5b;--info:#6aa7ff;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,16,18,.92);backdrop-filter:blur(10px);z-index:10}
+.top{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#141414;font-style:normal;font-size:.8rem}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:600;font-size:.92rem}
+nav a[aria-current="page"]{color:var(--text);background:var(--panel2)}
+main{padding:28px 0 80px}
+h1{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15}
+h2{font-size:1.15rem;margin-bottom:14px}
+.sub{color:var(--muted);margin-top:6px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,1fr);margin:22px 0}
+.stat b{display:block;font-size:1.8rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}nav a{padding:8px}}
+form .row{display:grid;gap:12px;grid-template-columns:2.2fr 1fr 1fr}
+@media(max-width:820px){form .row{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;font:inherit}
+input::placeholder{color:#6d737a}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--accent);color:#141414}
+.btn-g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hint{font-size:.85rem;color:var(--muted)}
+.detect{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.detect b{color:var(--text)}
+.msg{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.9rem;display:none}
+.msg.show{display:block}
+.msg.ok{background:rgba(76,195,138,.12);color:#9fe3c2}
+.msg.err{background:rgba(239,91,91,.12);color:#ffb1b1}
+.msg.info{background:rgba(106,167,255,.12);color:#bcd6ff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+td.url{max-width:360px;word-break:break-word}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.c-Pendiente{background:rgba(242,201,76,.15);color:var(--warn)}
+.c-En{background:rgba(106,167,255,.15);color:var(--info)}
+.c-Lista{background:rgba(76,195,138,.15);color:var(--ok)}
+.c-Revisar{background:rgba(255,138,31,.15);color:var(--accent)}
+.c-Error{background:rgba(239,91,91,.15);color:var(--err)}
+.tablewrap{overflow-x:auto}
+.fresh{font-size:.8rem;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.tpl{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.tcard{overflow:hidden;padding:0}
+.tcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.tcard .b{padding:14px 16px}
+.tcard .b p{color:var(--muted);font-size:.85rem}
+.tcard .b a{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent);text-decoration:none}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps li{list-style:none;counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent)}
+.view{display:none}.view.on{display:block}
+.banner{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:8px;margin-top:16px;font-size:.9rem;display:none}
+.banner.show{display:block}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo"><i>WS</i>Centralita WEB SELLER</div>
+  <nav aria-label="Secciones">
+    <a href="#cola" data-v="cola">Cola</a>
+    <a href="#plantillas" data-v="plantillas">Plantillas</a>
+    <a href="#ayuda" data-v="ayuda">Cómo funciona</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<!-- ===================== COLA ===================== -->
+<section class="view" id="v-cola" aria-labelledby="t-cola">
+  <h1 id="t-cola">Pega un enlace y la web se construye sola</h1>
+  <p class="sub">Web actual del cliente, ficha de Google Maps o nombre + ciudad. El encargo entra en la cola de tu hoja de leads y la tarea automática lo construye en su siguiente pasada.</p>
+
+  <div class="banner" id="noMcp">Esta vista no puede conectar con tu hoja de Google ahora mismo. Ábrela desde claude.ai con tu sesión iniciada. Mientras tanto, usa <b>Copiar pedido para el chat</b> y pégalo en el proyecto WEB SELLER: se construye al momento.</div>
+
+  <form class="card" id="f" style="margin-top:20px" novalidate>
+    <div class="row">
+      <div><label for="url">Enlace o negocio *</label><input id="url" required placeholder="https://… · enlace de Google Maps · Peluquería Ana, Cornellà" autocomplete="off"></div>
+      <div><label for="nivel">Nivel</label><select id="nivel"><option>Pro</option><option>Esencial</option><option>Cinematográfica 3D</option></select></div>
+      <div><label for="obj">Objetivo</label><select id="obj"><option value="">Automático (según sector)</option><option>Reservas</option><option>WhatsApp</option><option>Llamadas</option><option>Catálogo</option><option>Pedidos</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label for="ref">Web de referencia (opcional)</label><input id="ref" placeholder="Una web que te guste para este cliente"></div>
+    <p class="detect" id="det" aria-live="polite"></p>
+    <div class="actions">
+      <button class="btn btn-p" type="submit" id="add">Añadir a la cola</button>
+      <button class="btn btn-g" type="button" id="copy">Copiar pedido para el chat</button>
+      <span class="hint">Cola = automático (tarea programada). Chat = inmediato.</span>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <div class="grid stats">
+    <div class="card stat"><b id="sP">–</b><span>Pendientes</span></div>
+    <div class="card stat"><b id="sC">–</b><span>En curso</span></div>
+    <div class="card stat"><b id="sL">–</b><span>Listas</span></div>
+    <div class="card stat"><b id="sR">–</b><span>Revisar / error</span></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h2>Encargos</h2>
+      <span class="fresh" id="fresh"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Fecha</th><th>Negocio</th><th>Estado</th><th>Sector · plantilla</th><th>Muestra</th><th>Pendientes</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="empty">Cargando la cola…</td></tr></tbody>
+    </table></div>
+    <div class="msg" id="qmsg" role="status"></div>
+  </div>
+</section>
+
+<!-- ===================== PLANTILLAS ===================== -->
+<section class="view" id="v-plantillas" aria-labelledby="t-tpl">
+  <h1 id="t-tpl">Biblioteca de plantillas</h1>
+  <p class="sub">10 plantillas propias (diseño nuestro, sin código de terceros). Las vistas previas usan datos de ejemplo: los huecos en amarillo se rellenan con datos reales de cada cliente.</p>
+  <div class="grid tpl" id="tpl" style="margin-top:22px"></div>
+</section>
+
+<!-- ===================== AYUDA ===================== -->
+<section class="view" id="v-ayuda" aria-labelledby="t-ayuda">
+  <h1 id="t-ayuda">Cómo funciona</h1>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:22px">
+    <div class="card"><h2>Flujo automático</h2><ol class="steps">
+      <li>Pegas el enlace aquí → se añade una fila en la pestaña <b>Cola</b> de tu hoja de leads con estado <b>Pendiente</b>.</li>
+      <li>La tarea programada revisa la cola cada hora (de 8:00 a 22:00) y coge hasta 2 encargos por pasada.</li>
+      <li>Investiga el negocio (web, Google Maps, redes), detecta el sector y elige la plantilla.</li>
+      <li>Rellena la plantilla solo con datos verificados; lo dudoso queda marcado en amarillo.</li>
+      <li>Control de calidad (móvil, enlaces, datos, accesibilidad), publica la muestra privada y la guarda en Drive.</li>
+      <li>Actualiza la fila: estado <b>Lista</b>, enlace de la muestra y lista de pendientes.</li>
+    </ol></div>
+    <div class="card"><h2>Estados</h2>
+      <p><span class="chip c-Pendiente">Pendiente</span> en cola, sin empezar</p><br>
+      <p><span class="chip c-En">En curso</span> se está construyendo</p><br>
+      <p><span class="chip c-Lista">Lista</span> muestra publicada, lista para enseñar</p><br>
+      <p><span class="chip c-Revisar">Revisar</span> necesita una decisión tuya (p. ej. dos negocios con el mismo nombre)</p><br>
+      <p><span class="chip c-Error">Error</span> no se pudo completar; el motivo está en Notas</p>
+    </div>
+    <div class="card"><h2>Reglas que no se saltan</h2>
+      <p class="hint" style="font-size:.92rem">Nada inventado: ni reseñas, ni precios, ni horarios. Las muestras son privadas hasta que el cliente acepte. Nunca se copia código, texto ni fotos de otras webs. Lo pendiente se marca <code>[POR VERIFICAR: …]</code> o <code>[PENDIENTE CLIENTE: …]</code>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const SHEET = "17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM";
+const SERVER = "Google Sheets";
+const TPL = [
+  {id:"taller-mecanico",n:"Taller mecánico",cta:"Llamadas",k:["taller","mecanic","mecánic","auto repair","automoción","automocion","neumátic","motor","itv","chapa"]},
+  {id:"peluqueria",n:"Peluquería",cta:"Reservas",k:["peluquer","perruquer","hair","estilist","salon","beauty"]},
+  {id:"barberia",n:"Barbería",cta:"Reservas",k:["barber"]},
+  {id:"carpinteria",n:"Carpintería y ebanistería",cta:"WhatsApp",k:["carpinter","ebanist","fuster","madera","mueble","montador"]},
+  {id:"aluminio",n:"Carpintería de aluminio y metálica",cta:"WhatsApp",k:["alumini","pvc","cerramiento","metálica","metalica","metalist","ventana","persiana"]},
+  {id:"fontaneria-electricidad",n:"Fontanería y electricidad",cta:"Llamadas",k:["fontaner","lampist","plumber","electricist","instal","calefacci","desatasc"]},
+  {id:"ferreteria",n:"Ferretería",cta:"Llamadas",k:["ferreter","hardware","bricolaj","suministros"]},
+  {id:"reformas",n:"Reformas",cta:"WhatsApp",k:["reforma","construcci","obras","albañil","pintor","interiorism"]},
+  {id:"restauracion",n:"Restaurante / cafetería",cta:"Reservas",k:["restaur","cafeter","café","cafe","bar ","hamburgues","pizzer","tapas","panader","pastel"]},
+  {id:"clinica",n:"Clínica dental / fisioterapia",cta:"Reservas",k:["dental","dentist","odontolog","fisio","physio","clínica","clinica","podolog","psicolog","estétic"]}
+];
+const ORDER=["barberia","peluqueria","aluminio","carpinteria","fontaneria-electricidad","ferreteria","clinica","reformas","restauracion","taller-mecanico"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function guess(t){t=(t||"").toLowerCase();for(const id of ORDER){const x=TPL.find(z=>z.id===id);if(x.k.some(k=>t.includes(k)))return x}return null}
+
+/* ---------- vistas ---------- */
+function route(){const v=(location.hash||"#cola").slice(1);const ok=["cola","plantillas","ayuda"].includes(v)?v:"cola";
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+ok));
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});}
+addEventListener("hashchange",route);route();
+
+/* ---------- plantillas ---------- */
+$("#tpl").innerHTML=TPL.map(t=>`<article class="card tcard"><img src="miniaturas/${t.id}.jpg" alt="Vista previa de la plantilla ${esc(t.n)}" loading="lazy"><div class="b"><h2 style="margin:0 0 4px">${esc(t.n)}</h2><p>Acción principal por defecto: ${t.cta}</p><a href="plantillas/${t.id}.html" target="_blank" rel="noopener">Abrir vista previa →</a></div></article>`).join("");
+
+/* ---------- detección en vivo ---------- */
+$("#url").addEventListener("input",e=>{const v=e.target.value.trim();const g=guess(v);
+  $("#det").innerHTML=!v?"":g?`Plantilla probable: <b>${esc(g.n)}</b> (se confirma al investigar el negocio)`:`El sector se detectará al abrir su ficha de Google Maps.`});
+
+function show(el,cls,text){el.className="msg show "+cls;el.textContent=text}
+function pedidoTexto(){return `WEB: ${$("#url").value.trim()}\nNIVEL: ${$("#nivel").value}\nOBJETIVO: ${$("#obj").value||"(automático según sector)"}\nREFERENCIA: ${$("#ref").value.trim()||"(la eliges tú)"}`}
+
+$("#copy").addEventListener("click",async()=>{
+  if(!$("#url").value.trim()){show($("#msg"),"err","Escribe primero el enlace o el negocio.");$("#url").focus();return}
+  try{await navigator.clipboard.writeText(pedidoTexto());show($("#msg"),"ok","Pedido copiado. Pégalo en el chat del proyecto WEB SELLER.")}
+  catch(e){show($("#msg"),"info","No se pudo copiar automáticamente. Copia este texto:\n"+pedidoTexto())}
+});
+
+/* ---------- conexión con Google Sheets ---------- */
+let mcp=null, unwatch=null;
+const MSG={
+  needs_reauth:"Tu conexión con Google Sheets ha caducado. Vuelve a conectarla en claude.ai → Ajustes → Conectores.",
+  server_not_connected:"Google Sheets no está conectado en tu cuenta. Añádelo en claude.ai → Ajustes → Conectores.",
+  selection_required:"Tienes más de un conector de Google Sheets: elige cuál usar en el aviso de Claude.",
+  not_in_manifest:"Esta página no tiene permiso para usar Google Sheets en esta vista.",
+  blocked_by_policy:"Tu organización bloquea esta acción de Google Sheets.",
+  approval_required:"Hace falta tu aprobación para que la página use Google Sheets. Pulsa de nuevo el botón y acepta el aviso.",
+  server_unavailable:"Google Sheets no responde ahora mismo. Inténtalo en unos segundos."
+};
+const txtErr=e=>MSG[e&&e.code]||("No se pudo completar: "+((e&&e.message)||"error desconocido"));
+
+function render(values,cache){
+  const rows=(values||[]).slice(1).map((r,i)=>({i,f:r[0],u:r[1],niv:r[2],est:r[5]||"Pendiente",sec:r[6],tpl:r[7],m:r[8],p:r[10],n:r[11]})).filter(r=>r.u);
+  const c=s=>rows.filter(r=>r.est===s).length;
+  $("#sP").textContent=c("Pendiente");$("#sC").textContent=c("En curso");$("#sL").textContent=c("Lista");$("#sR").textContent=c("Revisar")+c("Error");
+  $("#rows").innerHTML=rows.length?rows.reverse().map(r=>{
+    const isUrl=/^https?:\/\//.test(r.u||"");const mUrl=/^https?:\/\//.test(r.m||"");
+    return `<tr><td>${esc(r.f)}</td><td class="url">${isUrl?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u)}</a>`:esc(r.u)}</td>
+      <td><span class="chip c-${esc((r.est||"").split(" ")[0])}">${esc(r.est)}</span></td>
+      <td>${esc(r.sec||"—")}${r.tpl?`<br><span class="hint">${esc(r.tpl)}</span>`:""}</td>
+      <td>${mUrl?`<a href="${esc(r.m)}" target="_blank" rel="noopener">Ver muestra</a>`:"—"}</td>
+      <td class="hint">${esc(r.p||r.n||"")}</td></tr>`}).join(""):`<tr><td colspan="6" class="empty">La cola está vacía. Pega el primer enlace arriba.</td></tr>`;
+  const t=cache&&cache.storedAt?new Date(cache.storedAt):new Date();
+  $("#fresh").textContent="Actualizado "+t.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+}
+
+function watch(){
+  if(!mcp)return;
+  if(unwatch)unwatch();
+  unwatch=mcp.watchTool(SERVER,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"},ev=>{
+    if(ev.type==="data"){$("#qmsg").className="msg";const p=ev.result.payload||{};render(p.values||(p.content&&p.content.values)||[],ev.result.cache)}
+    else{const code=ev.error&&ev.error.code;
+      if(["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required"].includes(code)){
+        $("#rows").innerHTML=`<tr><td colspan="6" class="empty">${esc(txtErr(ev.error))}</td></tr>`;
+        if(code==="approval_required"){$("#rows").innerHTML+=`<tr><td colspan="6" class="empty"><button class="btn btn-g" id="ask">Permitir acceso a la hoja</button></td></tr>`;
+          $("#ask").onclick=async()=>{try{const r=await mcp.callTool(SERVER,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"});render((r.payload||{}).values||[],r.cache)}catch(e){show($("#qmsg"),"err",txtErr(e))}}}
+      } else show($("#qmsg"),"info",txtErr(ev.error)+" Se muestran los últimos datos cargados.");
+    }
+  },{refetchInterval:60000});
+}
+
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const u=$("#url").value.trim();
+  if(!u){show($("#msg"),"err","Escribe el enlace o el nombre del negocio.");$("#url").focus();return}
+  if(!mcp){show($("#msg"),"info","Sin conexión a la hoja en esta vista. Usa «Copiar pedido para el chat».");return}
+  const b=$("#add");b.disabled=true;b.textContent="Añadiendo…";
+  const now=new Date();const f=now.toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"});
+  const g=guess(u);
+  const row=[f,u,$("#nivel").value,$("#obj").value||"Automático",$("#ref").value.trim(),"Pendiente",g?g.n+" (probable)":"","","","","","Añadido desde la centralita",f];
+  try{
+    await mcp.callTool(SERVER,"append_values",{spreadsheetId:SHEET,range:"Cola!A1",values:[row]});
+    show($("#msg"),"ok","Añadido a la cola. La tarea automática lo construirá en su siguiente pasada (cada hora, 8:00–22:00). ¿Lo quieres ya? Usa «Copiar pedido para el chat».");
+    $("#url").value="";$("#ref").value="";$("#det").textContent="";
+    try{await mcp.invalidate(SERVER,"get_values")}catch(_){}
+    watch();
+  }catch(err){
+    const amb=["server_unavailable","upstream_error"].includes(err&&err.code);
+    show($("#msg"),"err",txtErr(err)+(amb?" Puede que la fila se haya añadido igualmente: revisa la tabla antes de repetir.":""));
+    try{await mcp.invalidate(SERVER,"get_values")}catch(_){}
+  }finally{b.disabled=false;b.textContent="Añadir a la cola"}
+});
+
+(async()=>{
+  try{mcp=window.claude&&await window.claude.use("mcp")}catch(_){mcp=null}
+  if(!mcp){$("#noMcp").classList.add("show");$("#rows").innerHTML=`<tr><td colspan="6" class="empty">Abre esta página en claude.ai para ver la cola de tu hoja.</td></tr>`;$("#add").disabled=true;return}
+  watch();
+})();
+</script>
+</body>
+</html>
