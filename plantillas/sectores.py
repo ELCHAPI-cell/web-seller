@@ -6,7 +6,7 @@ tipo Schema.org y las palabras clave de Google Maps que lo detectan.
 Diseño propio: no contiene código, textos ni imágenes de webs de terceros.
 """
 
-VERSION = "v1.3 · prueba desde Claude Code"
+VERSION = "v1.3 · 2026-11-18"
 
 SANS = "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Inter','DejaVu Sans',sans-serif"
 CONDENSED = "'Arial Narrow','Roboto Condensed','Helvetica Neue Condensed','Liberation Sans Narrow','DejaVu Sans Condensed',Arial,sans-serif"
