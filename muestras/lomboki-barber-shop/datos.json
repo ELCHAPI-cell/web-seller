@@ -1,0 +1,242 @@
+{
+ "sector": "barberia",
+ "muestra_privada": true,
+ "negocio": {
+  "nombre": "Lomboki Barber Shop & Academy",
+  "iniciales": "L",
+  "sector_label": "Barbería y academia",
+  "municipio": "Sant Boi de Llobregat",
+  "direccion": "Carrer de Frederic Mompou, 33, Local 4, 08830 Sant Boi de Llobregat",
+  "telefono": "690 33 24 54",
+  "telefono_e164": "+34690332454",
+  "maps_url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49bcef450a739:0x6be64ae738bcb4f6",
+  "maps_query": "Lomboki barber shop & Academy, Carrer de Frederic Mompou 33, Sant Boi de Llobregat",
+  "redes": [
+   {
+    "red": "instagram",
+    "url": "https://www.instagram.com/lomboki_barbershop/"
+   },
+   {
+    "red": "facebook",
+    "url": "https://www.facebook.com/lombokithebarber/"
+   }
+  ]
+ },
+ "seo": {
+  "title": "Barbería en Sant Boi de Llobregat | Lomboki Barber Shop & Academy",
+  "description": "Barbería en Sant Boi de Llobregat: corte, barba, color y afeitado clásico. 4,9 en Google (231 reseñas) y 5,0 en Booksy (871). Reserva online."
+ },
+ "hero": {
+  "titular": "Sant Boi se corta <em>aquí</em>.",
+  "subtitulo": "Barbería y academia en Sant Boi de Llobregat. Reserva tu silla online."
+ },
+ "hechos_hero": [
+  "4,9 ★ en Google · 231 reseñas",
+  "5,0 ★ en Booksy · 871 reseñas",
+  "(consulta 19/11/2026)"
+ ],
+ "cta": {
+  "tipo": "reservar",
+  "url": "https://booksy.com/es-es/1283_lomboki-barber-shop2018_barberia_48819_sant-boi-de-llobregat",
+  "texto": "Reservar en Booksy",
+  "texto_corto": "Reservar"
+ },
+ "servicios_intro": "Precios publicados en Booksy (consulta 19/11/2026).",
+ "servicios": [
+  {
+   "grupo": "Corte",
+   "items": [
+    {
+     "nombre": "Corte + lavar + peinar",
+     "precio": "16,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Corte + lavar + peinar + cejas",
+     "precio": "19,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Corte + pequeño hair tattoo",
+     "precio": "19,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Corte menores de 11",
+     "precio": "13,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Corte veteranos (jubilados, +65)",
+     "precio": "12,50 €",
+     "desc": "30 min"
+    }
+   ]
+  },
+  {
+   "grupo": "Barba y afeitado",
+   "items": [
+    {
+     "nombre": "Corte + barba + lavar y peinar",
+     "precio": "22,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Barba media/larga",
+     "precio": "13,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Barba VIP (toalla caliente, aceite…)",
+     "precio": "16,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Afeitado clásico a navaja",
+     "precio": "16,50 €",
+     "desc": "30 min"
+    }
+   ]
+  },
+  {
+   "grupo": "Color y forma",
+   "items": [
+    {
+     "nombre": "Mechas (decoloración + color) + corte",
+     "precio": "40,50 €",
+     "desc": "1 h"
+    },
+    {
+     "nombre": "Rizado permanente + corte",
+     "precio": "50,50 €",
+     "desc": "1 h"
+    },
+    {
+     "nombre": "Decoloración total + corte",
+     "precio": "60,50 €",
+     "desc": "1 h"
+    },
+    {
+     "nombre": "Color + corte + barba",
+     "precio": "70,50 €",
+     "desc": "1 h"
+    }
+   ]
+  },
+  {
+   "grupo": "Cliente semanal (máx. 7 días)",
+   "items": [
+    {
+     "nombre": "Repaso de corte",
+     "precio": "12,50 €",
+     "desc": "30 min"
+    },
+    {
+     "nombre": "Corte + barba",
+     "precio": "17,50 €",
+     "desc": "30 min"
+    }
+   ]
+  },
+  {
+   "grupo": "Academia",
+   "items": [
+    {
+     "nombre": "[PENDIENTE CLIENTE: cursos, duración, precio, calendario]",
+     "precio": null,
+     "desc": null
+    }
+   ]
+  }
+ ],
+ "proceso": null,
+ "porque": [
+  {
+   "cifra": "4,9",
+   "titulo": "En Google",
+   "texto": "231 reseñas públicas (consulta 19/11/2026)."
+  },
+  {
+   "cifra": "5,0",
+   "titulo": "En Booksy",
+   "texto": "871 reseñas (consulta 19/11/2026)."
+  },
+  {
+   "titulo": "Barbería y academia",
+   "texto": "Formamos barberos. [PENDIENTE CLIENTE: detalles de la academia]"
+  },
+  {
+   "titulo": "Para toda la familia",
+   "texto": "Precios para niños y jubilados; local adaptado para niños y accesible (Booksy)."
+  }
+ ],
+ "banda": {
+  "titulo": "Reserva tu silla en 30 segundos."
+ },
+ "galeria": [],
+ "resenas": {
+  "fuente": "Google",
+  "nota": "4,9",
+  "total": 231,
+  "fecha_consulta": "19/11/2026",
+  "textos": "[Reseñas reales de Google — conectar]"
+ },
+ "horario": [
+  {
+   "dia": "Lunes",
+   "dow": 1,
+   "horas": "9:30–13:30 · 16:00–20:00"
+  },
+  {
+   "dia": "Martes",
+   "dow": 2,
+   "horas": "9:30–13:30 · 16:00–20:00"
+  },
+  {
+   "dia": "Miércoles",
+   "dow": 3,
+   "horas": "9:30–13:30 · 16:00–20:00"
+  },
+  {
+   "dia": "Jueves",
+   "dow": 4,
+   "horas": "9:30–13:30 · 16:00–20:00"
+  },
+  {
+   "dia": "Viernes",
+   "dow": 5,
+   "horas": "9:30–13:30 · 16:00–20:00"
+  },
+  {
+   "dia": "Sábado",
+   "dow": 6,
+   "horas": "9:00–15:00"
+  },
+  {
+   "dia": "Domingo",
+   "dow": 0,
+   "horas": "Cerrado"
+  }
+ ],
+ "_fuentes": {
+  "google_maps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49bcef450a739:0x6be64ae738bcb4f6",
+  "booksy": "https://booksy.com/es-es/1283_lomboki-barber-shop2018_barberia_48819_sant-boi-de-llobregat",
+  "instagram": "https://www.instagram.com/lomboki_barbershop/",
+  "facebook": "https://www.facebook.com/lombokithebarber/",
+  "fresha": "https://fresha.com/lvp/lomboki-barber-shop-carrer-de-frederic-mompou-sant-boi-de-llobregat-zXAbk6"
+ },
+ "_estado_datos": {
+  "nombre": "VERIFICADO (Maps)",
+  "direccion": "VERIFICADO (Maps + Booksy + Facebook)",
+  "telefono": "VERIFICADO (Maps + bio Instagram + Facebook)",
+  "horario": "VERIFICADO (Maps; coincide con Booksy de hoy)",
+  "precios": "VERIFICADO (Booksy, 19/11/2026)",
+  "notas": "VERIFICADO (Google 4,9/231; Booksy 5,0/871)",
+  "año_inicio": "POR VERIFICAR ('desde 2018' en bio de Instagram y nombre en Booksy; no confirmado como año de apertura del local)",
+  "email": "POR VERIFICAR (lombokibarber@gmail.com, fragmento de Facebook)",
+  "linea_ropa": "POR VERIFICAR (@lomboki_sb citado en bio de Instagram; reseña de 2021 menciona 'línea de ropa')",
+  "academia": "DESCONOCIDO (solo el nombre; sin cursos ni precios públicos)",
+  "web_propia": "DESCONOCIDO — no tiene web (Maps: 'Añadir sitio web')",
+  "equipo": "Booksy lista Angel, Iker, Leo; titular 'Ángel Martínez Botias' — no usar nombres sin permiso [PENDIENTE CLIENTE]"
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "sector": "peluqueria",
+ "muestra_privada": true,
+ "negocio": {
+  "nombre": "Alarcón Peluqueros · Centro Estético",
+  "iniciales": "A",
+  "sector_label": "Peluquería, barbería y estética",
+  "municipio": "Cornellà de Llobregat",
+  "direccion": "Carrer de Joaquim Rubió i Ors, 163, 08940 Cornellà de Llobregat",
+  "telefono": "933 77 22 84",
+  "telefono_e164": "+34933772284",
+  "maps_url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49950a77e4baf:0xada7b4295d610545",
+  "maps_query": "Alarcón Peluqueros, Carrer de Joaquim Rubió i Ors 163, Cornellà de Llobregat",
+  "redes": [
+   {
+    "red": "instagram",
+    "url": "https://www.instagram.com/alarconhairbarber/"
+   }
+  ]
+ },
+ "seo": {
+  "title": "Peluquería y barbería en Cornellà de Llobregat | Alarcón Peluqueros",
+  "description": "Peluquería, barbería y centro estético en Cornellà de Llobregat. 4,5 en Google con 282 reseñas. Reserva online o llama al 933 77 22 84."
+ },
+ "hero": {
+  "titular": "Pelo, barba y <em>estética</em>, en un solo sitio.",
+  "subtitulo": "Peluquería y centro estético en Cornellà de Llobregat. Reserva tu cita online."
+ },
+ "hechos_hero": [
+  "4,5 ★ en Google · 282 reseñas (consulta 19/11/2026)",
+  "Barbería: 4,9 ★ en Booksy · 168 reseñas"
+ ],
+ "cta": {
+  "tipo": "reservar",
+  "url": "https://booksy.com/es-es/95409_alarcon-barberia_barberia_48776_cornella-de-llobregat",
+  "texto": "Reservar cita",
+  "texto_corto": "Reservar"
+ },
+ "servicios_intro": "Precios de barbería publicados en Booksy (consulta 19/11/2026). Resto: [PENDIENTE CLIENTE: carta de peluquería y estética con precios]",
+ "servicios": [
+  {
+   "grupo": "Barbería",
+   "items": [
+    {
+     "nombre": "Corte caballero",
+     "precio": "20,00 €",
+     "desc": "Incluye lavado y peinado. 30 min."
+    },
+    {
+     "nombre": "Ritual arreglo de barba",
+     "precio": "14,00 €",
+     "desc": "Toalla caliente, vapor, brocha y espuma. 30 min."
+    },
+    {
+     "nombre": "Afeitado clásico completo",
+     "precio": "19,00 €",
+     "desc": "30 min."
+    },
+    {
+     "nombre": "Cejas a navaja",
+     "precio": "8,00 €",
+     "desc": "15 min."
+    },
+    {
+     "nombre": "Corte de niño (hasta 8 años)",
+     "precio": "14,00 €",
+     "desc": "30 min."
+    }
+   ]
+  },
+  {
+   "grupo": "Color",
+   "items": [
+    {
+     "nombre": "Decoloración fantasía",
+     "precio": "Variable",
+     "desc": null
+    },
+    {
+     "nombre": "Mechas con gorro",
+     "precio": "Variable",
+     "desc": null
+    },
+    {
+     "nombre": "Mechas balayage",
+     "precio": "[POR VERIFICAR: precio]",
+     "desc": "Listado en Fresha"
+    }
+   ]
+  },
+  {
+   "grupo": "Peluquería y tratamientos",
+   "items": [
+    {
+     "nombre": "Corte de mujer",
+     "precio": "[POR VERIFICAR: precio]",
+     "desc": "Listado en Fresha"
+    },
+    {
+     "nombre": "Alisado permanente",
+     "precio": "[POR VERIFICAR: precio]",
+     "desc": "Listado en Fresha"
+    },
+    {
+     "nombre": "Tratamiento de queratina",
+     "precio": "[POR VERIFICAR: precio]",
+     "desc": "Listado en Fresha"
+    }
+   ]
+  },
+  {
+   "grupo": "Centro estético",
+   "items": [
+    {
+     "nombre": "[PENDIENTE CLIENTE: servicios de estética]",
+     "precio": null,
+     "desc": null
+    }
+   ]
+  }
+ ],
+ "proceso": null,
+ "porque": [
+  {
+   "cifra": "4,5",
+   "titulo": "Valoración en Google",
+   "texto": "282 reseñas públicas (consulta 19/11/2026)."
+  },
+  {
+   "cifra": "4,9",
+   "titulo": "Barbería en Booksy",
+   "texto": "168 reseñas en Booksy (consulta 19/11/2026)."
+  },
+  {
+   "titulo": "Dos salones",
+   "texto": "[POR VERIFICAR: Cornellà y Av. Paral·lel 138, Barcelona — según Instagram]"
+  },
+  {
+   "titulo": "Accesible",
+   "texto": "Aseo, asientos y aparcamiento adaptados, según Google."
+  }
+ ],
+ "banda": {
+  "titulo": "Reserva en un minuto, sin llamadas."
+ },
+ "galeria": [],
+ "resenas": {
+  "fuente": "Google",
+  "nota": "4,5",
+  "total": 282,
+  "fecha_consulta": "19/11/2026",
+  "textos": "[Reseñas reales de Google — conectar]"
+ },
+ "horario": [
+  {
+   "dia": "Lunes",
+   "dow": 1,
+   "horas": "9:30–19:30"
+  },
+  {
+   "dia": "Martes",
+   "dow": 2,
+   "horas": "9:30–19:30"
+  },
+  {
+   "dia": "Miércoles",
+   "dow": 3,
+   "horas": "9:30–19:30"
+  },
+  {
+   "dia": "Jueves",
+   "dow": 4,
+   "horas": "9:30–19:30"
+  },
+  {
+   "dia": "Viernes",
+   "dow": 5,
+   "horas": "9:30–19:30"
+  },
+  {
+   "dia": "Sábado",
+   "dow": 6,
+   "horas": "9:00–18:00"
+  },
+  {
+   "dia": "Domingo",
+   "dow": 0,
+   "horas": "Cerrado"
+  }
+ ],
+ "_fuentes": {
+  "google_maps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a49950a77e4baf:0xada7b4295d610545",
+  "booksy_barberia": "https://booksy.com/es-es/95409_alarcon-barberia_barberia_48776_cornella-de-llobregat",
+  "fresha": "https://www.fresha.com/es/lvp/perruqueria-alarcon-carrer-de-joaquim-rubio-i-ors-cornella-de-llobregat-vwAGXo",
+  "treatwell": "https://treatwell.es/establecimiento/peluqueria-alarcon",
+  "instagram": "https://www.instagram.com/alarconhairbarber/"
+ },
+ "_estado_datos": {
+  "nombre": "VERIFICADO (Maps: 'ALARCÓN PELUQUEROS - CENTRO ESTÉTICO.'; Fresha usa la forma catalana 'Alarcón Perruquers - Centre Estètic')",
+  "direccion": "POR VERIFICAR (Maps, Fresha, Booksy y Treatwell: nº 163; la bio de Instagram dice nº 136 — probable errata)",
+  "telefono": "VERIFICADO (Maps + bio Instagram coinciden)",
+  "horario": "VERIFICADO (Maps y Fresha coinciden; Booksy de barbería muestra hoy 9:30–14:00 y 15:00–19:30 — POR VERIFICAR si la barbería cierra a mediodía)",
+  "whatsapp": "POR VERIFICAR (695 17 62 47, solo visto en fragmento de búsqueda de la bio de Instagram)",
+  "segundo_salon": "POR VERIFICAR (Av. Paral·lel 138, Barcelona, tel. 933 27 91 77 — fragmento de bio de Instagram)",
+  "precios_barberia": "VERIFICADO (Booksy, 19/11/2026)",
+  "precios_peluqueria_estetica": "DESCONOCIDO",
+  "web_propia": "DESCONOCIDO — Maps enlaza a booksy.com, no a web propia",
+  "email": "DESCONOCIDO",
+  "año_apertura": "DESCONOCIDO",
+  "equipo": "Booksy lista 'Javi López' y 'Hernan' (barbería) — no usar nombres sin permiso [PENDIENTE CLIENTE]"
+ }
+}

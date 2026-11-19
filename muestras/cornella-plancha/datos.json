@@ -1,0 +1,166 @@
+{
+ "sector": "taller-mecanico",
+ "muestra_privada": true,
+ "negocio": {
+  "nombre": "Cornellà Plancha",
+  "iniciales": "CP",
+  "sector_label": "Taller de chapa, pintura y mecánica",
+  "municipio": "Cornellà de Llobregat",
+  "direccion": "Passeig dels Ferrocarrils Catalans, 259, 08940 Cornellà de Llobregat",
+  "telefono": "933 77 10 95",
+  "telefono_e164": "+34933771095",
+  "maps_url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a4994ffcccf18b:0xbab9b66e645b16cc",
+  "maps_query": "Cornellà Plancha S.L, Passeig dels Ferrocarrils Catalans 259, Cornellà de Llobregat",
+  "redes": []
+ },
+ "seo": {
+  "title": "Taller de chapa y pintura en Cornellà de Llobregat | Cornellà Plancha",
+  "description": "Taller de chapa, pintura y mecánica en Cornellà de Llobregat. 4,8 en Google con 366 reseñas. Pide cita: 933 77 10 95."
+ },
+ "hero": {
+  "titular": "Tu coche, <em>como antes</em> del golpe.",
+  "subtitulo": "Chapa, pintura y mecánica en Cornellà de Llobregat. Llámanos y pide cita."
+ },
+ "hechos_hero": [
+  "4,8 ★ en Google · 366 reseñas (consulta 19/11/2026)",
+  "Aparcamiento propio",
+  "Se recomienda pedir cita"
+ ],
+ "cta": {
+  "tipo": "llamar",
+  "url": "tel:+34933771095",
+  "texto": "Llamar al 933 77 10 95",
+  "texto_corto": "Llamar"
+ },
+ "servicios_intro": "[PENDIENTE CLIENTE: carta de servicios; no publican precios]",
+ "servicios": [
+  {
+   "grupo": "Carrocería",
+   "items": [
+    {
+     "nombre": "Chapa",
+     "precio": null,
+     "desc": "[POR VERIFICAR: alcance — se deduce del nombre y de reseñas]"
+    },
+    {
+     "nombre": "Pintura",
+     "precio": null,
+     "desc": "[POR VERIFICAR]"
+    }
+   ]
+  },
+  {
+   "grupo": "Mecánica",
+   "items": [
+    {
+     "nombre": "Reparación de averías",
+     "precio": null,
+     "desc": "Reseñas mencionan averías y frenos. [PENDIENTE CLIENTE: lista real]"
+    }
+   ]
+  }
+ ],
+ "proceso": [
+  {
+   "titulo": "Nos llamas",
+   "texto": "Pides cita por teléfono."
+  },
+  {
+   "titulo": "Revisamos",
+   "texto": "[PENDIENTE CLIENTE: cómo hacéis el diagnóstico/presupuesto]"
+  },
+  {
+   "titulo": "Reparamos",
+   "texto": "[PENDIENTE CLIENTE]"
+  },
+  {
+   "titulo": "Te lo devolvemos",
+   "texto": "[PENDIENTE CLIENTE]"
+  }
+ ],
+ "porque": [
+  {
+   "cifra": "4,8",
+   "titulo": "Valoración en Google",
+   "texto": "366 reseñas públicas (consulta 19/11/2026)."
+  },
+  {
+   "titulo": "Aparcamiento propio",
+   "texto": "Según la ficha de Google."
+  },
+  {
+   "titulo": "Pago con tarjeta y móvil",
+   "texto": "Según la ficha de Google."
+  },
+  {
+   "titulo": "Accesible",
+   "texto": "Accesible en silla de ruedas, según la ficha de Google."
+  }
+ ],
+ "banda": {
+  "titulo": "¿Un golpe o una avería? Llámanos y te damos cita."
+ },
+ "galeria": [],
+ "resenas": {
+  "fuente": "Google",
+  "nota": "4,8",
+  "total": 366,
+  "fecha_consulta": "19/11/2026",
+  "textos": "[Reseñas reales de Google — conectar]"
+ },
+ "horario": [
+  {
+   "dia": "Lunes",
+   "dow": 1,
+   "horas": "[POR VERIFICAR: 8:30–13:00 y 15:00–19:00 / otra lectura de Maps: 10:00–19:00]"
+  },
+  {
+   "dia": "Martes",
+   "dow": 2,
+   "horas": "[POR VERIFICAR: 8:30–13:00 y 15:00–19:00 / otra lectura de Maps: 10:00–19:00]"
+  },
+  {
+   "dia": "Miércoles",
+   "dow": 3,
+   "horas": "[POR VERIFICAR: 8:30–13:00 y 15:00–19:00 / otra lectura de Maps: 10:00–19:00]"
+  },
+  {
+   "dia": "Jueves",
+   "dow": 4,
+   "horas": "[POR VERIFICAR: 8:30–13:00 y 15:00–19:00 / otra lectura de Maps: 10:00–19:00]"
+  },
+  {
+   "dia": "Viernes",
+   "dow": 5,
+   "horas": "[POR VERIFICAR: 8:30–13:00 y 15:00–19:00 / otra lectura de Maps: 10:00–19:00]"
+  },
+  {
+   "dia": "Sábado",
+   "dow": 6,
+   "horas": "[POR VERIFICAR: cerrado / otra lectura: 10:00–14:00]"
+  },
+  {
+   "dia": "Domingo",
+   "dow": 0,
+   "horas": "Cerrado"
+  }
+ ],
+ "_fuentes": {
+  "google_maps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a4994ffcccf18b:0xbab9b66e645b16cc",
+  "registro_mercantil_ranking": "https://ranking-empresas.eleconomista.es/CORNELLA-PLANCHA.html"
+ },
+ "_estado_datos": {
+  "nombre": "VERIFICADO (Google Maps)",
+  "direccion": "VERIFICADO (Maps + domicilio social en eleconomista)",
+  "telefono": "VERIFICADO (Maps; eleconomista muestra prefijo 93377…)",
+  "categoria": "VERIFICADO (Maps: Taller de reparación de automóviles; objeto social: taller de reparación y venta de vehículos)",
+  "horario": "POR VERIFICAR (dos lecturas de Maps el mismo día no coinciden)",
+  "nota_resenas": "VERIFICADO (Maps 19/11/2026: 4,8 / 366)",
+  "web": "DESCONOCIDO — no tiene web (Maps muestra 'Añadir sitio web')",
+  "email": "DESCONOCIDO",
+  "redes": "DESCONOCIDO",
+  "año_apertura": "DESCONOCIDO",
+  "precios": "DESCONOCIDO",
+  "servicios_chapa_pintura": "POR VERIFICAR (deducido del nombre 'Plancha' y de reseñas que citan chapa)"
+ }
+}
