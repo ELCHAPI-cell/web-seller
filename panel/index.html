@@ -12,19 +12,20 @@ body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-syst
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,16,18,.95);z-index:10}
-.top{display:flex;align-items:center;gap:18px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,16,18,.96);z-index:10}
+.top{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#141414;font-style:normal;font-size:.8rem}
-nav.tabs{display:flex;gap:4px;margin-left:auto}
-nav.tabs a{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px;font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center;gap:6px}
+nav.tabs{display:flex;gap:2px;margin-left:auto}
+nav.tabs a{text-decoration:none;color:var(--muted);padding:10px 11px;border-radius:8px;font-weight:600;font-size:.9rem;min-height:44px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 nav.tabs a[aria-current="page"]{color:var(--text);background:var(--panel2)}
 nav.tabs .ic{display:none}
 .badge{background:var(--accent);color:#141414;border-radius:999px;font-size:.7rem;font-weight:800;padding:0 6px;line-height:18px;min-width:18px;text-align:center}
 .badge:empty{display:none}
-@media(max-width:760px){
+@media(max-width:860px){
   nav.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:rgba(18,19,22,.98);border-top:1px solid var(--line);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:20}
   nav.tabs a{flex:1;flex-direction:column;gap:2px;font-size:.7rem;padding:6px 2px;min-height:52px;justify-content:center;position:relative}
+  nav.tabs a.dsk{display:none}
   nav.tabs .ic{display:block;font-size:1.15rem;line-height:1}
   nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px)}
   main{padding-bottom:110px!important}
@@ -33,7 +34,7 @@ main{padding:24px 0 80px}
 h1{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15}
 h2{font-size:1.1rem;margin-bottom:12px;line-height:1.3}
 h3{font-size:.95rem;margin-bottom:6px}
-.sub{color:var(--muted);margin-top:6px;max-width:70ch}
+.sub{color:var(--muted);margin-top:6px;max-width:72ch}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .grid{display:grid;gap:14px}
 label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:600}
@@ -47,6 +48,7 @@ input::placeholder,textarea::placeholder{color:#7a8087}
 .btn-p{background:var(--accent);color:#141414}
 .btn-ok{background:var(--ok);color:#0d1a13}
 .btn-g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn-big{width:100%;padding:16px 18px;font-size:1rem}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 @media(max-width:520px){.actions .btn{flex:1 1 100%}}
 .hint{font-size:.85rem;color:var(--muted)}
@@ -55,9 +57,9 @@ input::placeholder,textarea::placeholder{color:#7a8087}
 .msg.ok{background:rgba(76,195,138,.12);color:#9fe3c2}
 .msg.err{background:rgba(239,91,91,.12);color:#ffb9b9}
 .msg.info{background:rgba(106,167,255,.12);color:#c3dbff}
-.banner{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:8px;margin-top:16px;font-size:.9rem;display:none}
+.banner{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.9rem;display:none}
 .banner.show{display:block}
-.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap;background:var(--panel2);color:var(--muted)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap;background:var(--panel2);color:#c4c9ce}
 .s-gray{background:rgba(155,161,168,.14);color:#c4c9ce}
 .s-yellow{background:rgba(242,201,76,.15);color:var(--warn)}
 .s-orange{background:rgba(255,138,31,.16);color:var(--accent)}
@@ -70,6 +72,8 @@ code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em}
 .fresh{font-size:.8rem;color:var(--muted)}
 .empty{color:var(--muted);padding:14px 0;font-size:.92rem}
 .pend{background:rgba(242,201,76,.18);color:#ffe28a;padding:0 3px;border-radius:3px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ---- Hoy ---- */
 .today{grid-template-columns:repeat(2,1fr);margin-top:20px}
@@ -79,7 +83,7 @@ code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em}
 .tcardH .n{font-size:2.4rem;font-weight:800;line-height:1}
 .tcardH .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .tcardH ul{list-style:none;display:grid;gap:6px}
-.tcardH li a,.tcardH li span{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel2);border-radius:8px;text-decoration:none;font-size:.92rem;min-height:44px;align-items:center}
+.tcardH li a,.tcardH li span.it{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel2);border-radius:8px;text-decoration:none;font-size:.92rem;min-height:44px;align-items:center}
 .tcardH li a:hover{background:#262a2f}
 .tcardH .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:520px){.tcardH .btn{align-self:stretch}}
@@ -92,11 +96,11 @@ form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
 .detect{margin-top:12px;font-size:.88rem;color:var(--muted)}
 .detect b{color:var(--text)}
 .qlist{display:grid;gap:8px}
-.qitem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;background:var(--panel2);border-radius:10px}
+.qitem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;background:var(--panel2);border-radius:10px;align-items:start}
 .qitem .u{word-break:break-word;font-weight:600}
-.qitem .m{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+.qitem .m{grid-column:1/-1;font-size:.84rem;color:var(--muted);word-break:break-word}
 
-/* ---- Proyectos ---- */
+/* ---- Filtros, tablero, listas ---- */
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:16px -2px 4px;scrollbar-width:thin}
 .filters button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--text);color:#141414;border-color:var(--text)}
@@ -107,14 +111,16 @@ form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
 .pcard{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
 .pcard:hover{border-color:#3a3f45}
 .pcard b{display:block;line-height:1.3}
-.pcard .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcard .meta{margin-top:8px}
 .pcard .chip{background:var(--panel)}
+.pcard .id{font-size:.75rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
 @media(max-width:760px){.board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}.col.vacia{display:none}}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:10px}
 
 /* ---- Detalle ---- */
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-weight:600;min-height:44px}
 .dgrid{grid-template-columns:1.25fr 1fr;align-items:start;margin-top:16px}
-@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid>.grid{display:contents}#detInfo{order:1}#detDecide{order:2}#detBrief{order:3}#detLinks{order:4}}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid>.grid{display:contents}#detInfo{order:1}#detDecide{order:2}#detFotos{order:3}#detBrief{order:4}#detLinks{order:5}}
 .kv{display:grid;gap:14px}
 .kv .t{white-space:pre-line;word-break:break-word}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -122,9 +128,22 @@ form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
 .formgrid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .formgrid .full{grid-column:1/-1}
 @media(max-width:700px){.formgrid{grid-template-columns:1fr}}
-details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+dl.datos{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+dl.datos dt{color:var(--muted);font-size:.85rem}
+dl.datos dd{word-break:break-word}
+@media(max-width:520px){dl.datos{grid-template-columns:1fr}dl.datos dt{margin-top:6px}}
 
-/* ---- Plantillas / ayuda ---- */
+/* ---- Herramientas ---- */
+.tools{display:grid;gap:10px}
+.tool{display:grid;grid-template-columns:1.1fr 2fr .9fr 1.2fr;gap:8px 16px;align-items:start;padding:14px;background:var(--panel2);border-radius:10px}
+.tool .nm{font-weight:700}
+.tool details{grid-column:1/-1}
+.tool summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.thead{display:grid;grid-template-columns:1.1fr 2fr .9fr 1.2fr;gap:16px;padding:0 14px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+@media(max-width:760px){.tool{grid-template-columns:1fr}.thead{display:none}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* ---- Plantillas / ayuda / más ---- */
 .tpl{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .tcard{overflow:hidden;padding:0}
 .tcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line);background:var(--panel2)}
@@ -135,23 +154,28 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .steps li{list-style:none;counter-increment:s;padding-left:44px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent)}
 .legend p{margin-bottom:10px}
+.morelist{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:18px}
+.morelist a{display:block;text-decoration:none;min-height:44px}
+.morelist a b{display:block;font-size:1.05rem;margin-bottom:4px}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
-  <div class="logo"><i>WS</i>Centralita</div>
+  <a class="logo" href="#hoy"><i>WS</i>Centralita</a>
   <nav class="tabs" aria-label="Secciones">
     <a href="#hoy" data-v="hoy"><span class="ic" aria-hidden="true">◎</span>Hoy<span class="badge" id="bHoy"></span></a>
     <a href="#nueva" data-v="nueva"><span class="ic" aria-hidden="true">＋</span>Nueva web</a>
     <a href="#proyectos" data-v="proyectos"><span class="ic" aria-hidden="true">▦</span>Proyectos</a>
-    <a href="#plantillas" data-v="plantillas"><span class="ic" aria-hidden="true">▤</span>Plantillas</a>
-    <a href="#ayuda" data-v="ayuda"><span class="ic" aria-hidden="true">?</span>Cómo va</a>
+    <a href="#clientes" data-v="clientes"><span class="ic" aria-hidden="true">☺</span>Clientes</a>
+    <a href="#patrones" data-v="patrones" class="dsk">Patrones</a>
+    <a href="#revisiones" data-v="revisiones" class="dsk">Revisiones</a>
+    <a href="#mas" data-v="mas"><span class="ic" aria-hidden="true">≡</span>Más</a>
   </nav>
 </div></header>
 
 <main class="wrap">
-<div class="banner" id="noMcp">Esta vista no puede conectar con Notion ni con tu hoja de Google. Ábrela desde claude.ai con tu sesión iniciada para ver tus datos. Mientras tanto puedes usar <b>Nueva web → Copiar pedido para el chat</b>.</div>
-<div class="banner" id="noNotion"></div>
+<div class="banner" id="noMcp">Esta vista no puede conectar con tu hoja de Google. Ábrela desde claude.ai con tu sesión iniciada para ver tus datos. Mientras tanto puedes usar <b>Nueva web → Copiar pedido para el chat</b>.</div>
+<div class="banner" id="sheetErr"></div>
 
 <!-- ===================== HOY ===================== -->
 <section class="view" id="v-hoy" aria-labelledby="t-hoy">
@@ -165,7 +189,6 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <section class="view" id="v-nueva" aria-labelledby="t-nueva">
   <h1 id="t-nueva">Nueva web</h1>
   <p class="sub">Pega la web actual del cliente, su ficha de Google Maps o «nombre + ciudad». Entra en la Cola y, en la siguiente pasada (cada hora, 8–22 h), Claude investiga el negocio y te prepara el concepto para aprobar. No se construye nada sin tu visto bueno.</p>
-
   <form class="card" id="f" style="margin-top:18px" novalidate>
     <div><label for="url">Enlace o negocio *</label><input id="url" required placeholder="https://… · Google Maps · Peluquería Ana, Cornellà" autocomplete="off"></div>
     <p class="detect" id="det" aria-live="polite"></p>
@@ -182,11 +205,8 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     <p class="hint" style="margin-top:8px">Cola = automático, en la próxima pasada. Chat = al momento, pegándolo en el proyecto WEB SELLER.</p>
     <div class="msg" id="msg" role="status"></div>
   </form>
-
   <div class="card" style="margin-top:16px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-      <h2>En la Cola</h2><span class="fresh" id="fresh"></span>
-    </div>
+    <div class="headrow"><h2>En la Cola</h2><span class="fresh" id="fresh"></span></div>
     <div class="qlist" id="rows"><p class="empty">Cargando la Cola…</p></div>
     <div class="msg" id="qmsg" role="status"></div>
   </div>
@@ -194,15 +214,13 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 
 <!-- ===================== PROYECTOS ===================== -->
 <section class="view" id="v-proyectos" aria-labelledby="t-proy">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-    <h1 id="t-proy">Proyectos</h1><span class="fresh" id="freshP"></span>
-  </div>
+  <div class="headrow"><h1 id="t-proy">Proyectos</h1><span class="fresh" id="freshP"></span></div>
   <p class="sub">Una ficha por web. El estado dice quién tiene la pelota: tú o Claude.</p>
   <div class="filters" role="group" aria-label="Filtrar por estado" id="filters"></div>
   <div class="board" id="board"></div>
 </section>
 
-<!-- ===================== DETALLE ===================== -->
+<!-- ===================== DETALLE PROYECTO ===================== -->
 <section class="view" id="v-detalle" aria-labelledby="t-det">
   <a class="back" href="#proyectos">← Proyectos</a>
   <div id="detHead"></div>
@@ -213,9 +231,51 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     </div>
     <div class="grid">
       <div class="card decide" id="detDecide"></div>
+      <div class="card" id="detFotos"></div>
       <div class="card" id="detLinks"></div>
     </div>
   </div>
+</section>
+
+<!-- ===================== CLIENTES ===================== -->
+<section class="view" id="v-clientes" aria-labelledby="t-cli">
+  <div class="headrow"><h1 id="t-cli">Clientes</h1><span class="fresh" id="freshC"></span></div>
+  <p class="sub">Negocios con proyecto. Estado comercial y prioridad vienen de la pestaña Clientes de tu hoja.</p>
+  <div class="filters" role="group" aria-label="Filtrar por estado comercial" id="cliFilters"></div>
+  <div class="grid cards" id="cliList"></div>
+</section>
+
+<section class="view" id="v-cliente" aria-labelledby="t-cl1">
+  <a class="back" href="#clientes">← Clientes</a>
+  <div id="cliDet"></div>
+</section>
+
+<!-- ===================== PATRONES ===================== -->
+<section class="view" id="v-patrones" aria-labelledby="t-pat">
+  <h1 id="t-pat">Biblioteca de patrones</h1>
+  <p class="sub">Formas de componer y mover una web, sacadas de los ejemplos que mandas. Solo la idea: nunca código, textos ni fotos de esas webs.</p>
+  <div class="filters" role="group" aria-label="Filtrar por sector" id="patFilters"></div>
+  <div class="grid cards" id="patList"></div>
+</section>
+
+<!-- ===================== REVISIONES ===================== -->
+<section class="view" id="v-revisiones" aria-labelledby="t-rev">
+  <div class="headrow"><h1 id="t-rev">Revisiones mensuales</h1><span class="fresh" id="freshR"></span></div>
+  <p class="sub">Una ficha por cliente y mes: qué se hizo, salud de la web y cobro.</p>
+  <div class="filters" role="group" aria-label="Elegir mes" id="revMeses"></div>
+  <div id="revResumen" class="statusline"></div>
+  <div class="grid cards" id="revList"></div>
+</section>
+
+<!-- ===================== HERRAMIENTAS ===================== -->
+<section class="view" id="v-herramientas" aria-labelledby="t-her">
+  <h1 id="t-her">Herramientas</h1>
+  <p class="sub">Con qué trabaja el sistema, para qué sirve cada cosa y si está funcionando.</p>
+  <div class="card" style="margin-top:18px">
+    <div class="thead" aria-hidden="true"><span>Herramienta</span><span>Para qué sirve</span><span>Cómo</span><span>Estado</span></div>
+    <div class="tools" id="tools" style="margin-top:8px"></div>
+  </div>
+  <p class="hint" style="margin-top:12px" id="cfgLine"></p>
 </section>
 
 <!-- ===================== PLANTILLAS ===================== -->
@@ -225,21 +285,32 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   <div class="grid tpl" id="tpl" style="margin-top:20px"></div>
 </section>
 
+<!-- ===================== MÁS ===================== -->
+<section class="view" id="v-mas" aria-labelledby="t-mas">
+  <h1 id="t-mas">Más</h1>
+  <div class="grid morelist">
+    <a class="card" href="#patrones"><b>Patrones</b><span class="hint">Biblioteca de composiciones y movimientos.</span></a>
+    <a class="card" href="#revisiones"><b>Revisiones</b><span class="hint">Mes en curso y cobros.</span></a>
+    <a class="card" href="#herramientas"><b>Herramientas</b><span class="hint">Qué usa el sistema y si funciona.</span></a>
+    <a class="card" href="#plantillas"><b>Plantillas</b><span class="hint">Los 10 puntos de partida por sector.</span></a>
+    <a class="card" href="#ayuda"><b>Cómo funciona</b><span class="hint">El camino de una web, en 6 pasos.</span></a>
+  </div>
+</section>
+
 <!-- ===================== AYUDA ===================== -->
 <section class="view" id="v-ayuda" aria-labelledby="t-ayuda">
   <h1 id="t-ayuda">Cómo funciona</h1>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px">
     <div class="card"><h2>El camino de una web</h2><ol class="steps">
       <li><b>Tú</b> pegas el enlace en <b>Nueva web</b>. Entra en la Cola de la hoja de leads.</li>
-      <li><b>Claude</b> (tarea programada, cada hora de 8 a 22 h) investiga el negocio, prepara los datos, propone el concepto visual y crea el proyecto en Notion: <b>Concepto para aprobar</b>.</li>
-      <li><b>Tú</b> rellenas el briefing (lo que pidió el cliente, fotos, lo que no quieres…) y pulsas <b>Aprobar concepto</b> o <b>Pedir cambios</b>.</li>
-      <li><b>Claude</b> lee el briefing y construye la web con su diseño propio: <b>En construcción</b>.</li>
-      <li><b>Claude</b> hace capturas y vídeo en móvil y escritorio: <b>Revisión Joan</b>.</li>
-      <li><b>Tú</b> pulsas <b>Aprobación final</b> → Claude la entrega como muestra privada y copia en Drive: <b>Entregada</b>.</li>
+      <li><b>Claude</b> (tarea programada, cada hora de 8 a 22 h) investiga el negocio, prepara los datos y el concepto visual y crea el cliente, el proyecto, un briefing vacío y la carpeta de Drive: <b>Concepto para aprobar</b>.</li>
+      <li><b>Tú</b> revisas el concepto aquí, rellenas el briefing, subes tus fotos a la carpeta de Drive del proyecto y pulsas <b>Aprobar concepto</b> (o <b>Pedir cambios</b>).</li>
+      <li><b>Claude</b> lee el proyecto y el briefing, recoge las fotos de Drive y construye la web con su diseño propio: <b>En construcción</b>.</li>
+      <li><b>Claude</b> hace capturas y vídeo del scroll en móvil y escritorio: <b>Revisión Joan</b>.</li>
+      <li><b>Tú</b> pulsas <b>Aprobación final</b> → Claude la entrega como muestra privada con copia en Drive: <b>Entregada</b>.</li>
     </ol></div>
     <div class="card legend"><h2>Estados de un proyecto</h2>
       <p><span class="chip s-gray">Análisis</span> Claude está investigando</p>
-      <p><span class="chip s-yellow">Briefing pendiente</span> falta información tuya</p>
       <p><span class="chip s-orange">Concepto para aprobar</span> te toca decidir</p>
       <p><span class="chip s-blue">En construcción</span> Claude la está construyendo</p>
       <p><span class="chip s-purple">Revisión Joan</span> te toca revisarla</p>
@@ -247,7 +318,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
       <p><span class="chip s-red">Pausada</span> en espera</p>
     </div>
     <div class="card"><h2>Lo que esta app nunca hace</h2>
-      <p class="hint" style="font-size:.92rem">No publica webs, no envía nada a clientes y no borra datos. Solo lee y escribe en tu Notion y en tu hoja de leads, y siempre te confirma qué ha guardado.</p>
+      <p class="hint" style="font-size:.92rem">No publica webs, no envía nada a clientes y no borra datos. Solo lee y escribe en tu hoja de leads (y te enlaza a las carpetas de Drive), y siempre te confirma qué ha guardado.</p>
       <h2 style="margin-top:16px">Reglas de las webs</h2>
       <p class="hint" style="font-size:.92rem">Nada inventado: ni reseñas, ni precios, ni horarios. Lo dudoso se marca <span class="pend">[POR VERIFICAR]</span>. Muestras privadas hasta que el cliente acepte. Nunca se copia código, texto ni fotos de otras webs.</p>
     </div>
@@ -258,21 +329,13 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <script>
 /* ===================== Configuración ===================== */
 const SHEET="17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM";
-const SHEETS="Google Sheets";
-let NOTION="Notion"; // se confirma al arrancar con listTools()
-const DS={
-  proy:"collection://41d2fdc7-19cd-8125-b94c-000bf4a3a0cb",
-  brief:"collection://41d2fdc7-19cd-814c-95e7-000bb9d4d8e4",
-  rev:"collection://41d2fdc7-19cd-81b8-a20c-000b73c81de9",
-  pat:"collection://41d2fdc7-19cd-8198-934e-000b35a1e4bc"
-};
-const BRIEF_DS_ID="41d2fdc7-19cd-814c-95e7-000bb9d4d8e4";
-const T_Q="notion-query-data-sources", T_UPD="notion-update-page", T_NEW="notion-create-pages";
-const FORM_URL="https://www.notion.so/41d2fdc719cd81538f2fdc84e4658a04?v=41d2fdc719cd8168a1a4000cf5a2d6ed";
-const ESTADOS=[
-  ["Análisis","gray"],["Briefing pendiente","yellow"],["Concepto para aprobar","orange"],["En construcción","blue"],
-  ["Revisión Joan","purple"],["Entregada","green"],["Publicada","green"],["Pausada","red"]];
+const SRV="Google Sheets";
+const REPO="https://github.com/ELCHAPI-cell/web-seller";
+const REFRESCO=300000; // 5 minutos
+const TABS={cola:"Cola!A1:M500",proy:"Proyectos!A1:T500",brief:"Briefings!A1:N500",cli:"Clientes!A1:M500",pat:"Patrones!A1:L200",rev:"Revisiones!A1:L500",cfg:"Config!A1:C50"};
+const ESTADOS=[["Análisis","gray"],["Concepto para aprobar","orange"],["En construcción","blue"],["Revisión Joan","purple"],["Entregada","green"],["Publicada","green"],["Pausada","red"]];
 const COLOR=Object.fromEntries(ESTADOS);
+const ACTIVOS=["Análisis","Concepto para aprobar","En construcción","Revisión Joan"];
 const TPL=[
   {id:"taller-mecanico",n:"Taller mecánico",cta:"Llamadas",k:["taller","mecanic","mecánic","auto repair","automoción","automocion","neumátic","motor","itv","chapa"]},
   {id:"peluqueria",n:"Peluquería",cta:"Reservas",k:["peluquer","perruquer","hair","estilist","salon","beauty"]},
@@ -291,267 +354,376 @@ const ORDER=["barberia","peluqueria","aluminio","carpinteria","fontaneria-electr
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isUrl=s=>/^https?:\/\//i.test(String(s||"").trim());
+const si=v=>/^s[ií]$/i.test(String(v||"").trim());
+const vacio=v=>!String(v??"").trim();
 function guess(t){t=(t||"").toLowerCase();for(const id of ORDER){const x=TPL.find(z=>z.id===id);if(x.k.some(k=>t.includes(k)))return x}return null}
-function show(el,cls,text){el.className="msg show "+cls;el.textContent=text}
+function show(el,cls,text){el.className="msg show "+cls+(el.classList.contains("full")?" full":"");el.textContent=text}
 function hide(el){el.className="msg"}
 const hora=ts=>new Date(ts).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+const pad=n=>String(n).padStart(2,"0");
+function ahora(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+const mesActual=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+function mesDe(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{1,2})/);if(m)return `${m[1]}-${pad(m[2])}`;
+  m=v.match(/^\d{1,2}\/(\d{1,2})\/(\d{4})/);if(m)return `${m[2]}-${pad(m[1])}`;
+  m=v.match(/^(\d{1,2})\/(\d{4})$/);if(m)return `${m[2]}-${pad(m[1])}`;return v}
+const nombreMes=ym=>{const [y,m]=ym.split("-");const d=new Date(+y,+m-1,1);return isNaN(d)?ym:d.toLocaleDateString("es-ES",{month:"long",year:"numeric"})};
+const colL=n=>{let s="";n++;while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};
+function conPendientes(s){return esc(s).replace(/\[?(POR VERIFICAR|PENDIENTE CLIENTE|PENDIENTE)[^\]\n;.]*\]?/g,m=>`<span class="pend">${m}</span>`)}
+const linkGit=f=>{f=String(f||"").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim();return f?`${REPO}/blob/main/${f.replace(/^\/+/,"")}`:""};
+const linkGitDir=f=>{f=String(f||"").trim();return f?`${REPO}/tree/main/${f.replace(/^\/+|\/+$/g,"")}`:""};
+const pid=s=>{const m=String(s||"").match(/\d+/);return m?String(+m[0]):""};
 
-/* Lectura tolerante de filas de Notion (modo "rows": valores planos en texto) */
-function txt(v){
-  if(v==null)return "";
-  if(typeof v==="string"){ if(/^\[.*\]$/s.test(v.trim())){try{const a=JSON.parse(v);if(Array.isArray(a))return a.map(txt).join(", ")}catch(_){}} return v.replace(/\[([^\]]*)\]\((?:https?:\/\/)?[^)]*\)/g,"$1"); }
-  if(typeof v==="number"||typeof v==="boolean")return String(v);
-  if(Array.isArray(v))return v.map(txt).filter(Boolean).join(", ");
-  return txt(v.name??v.plain_text??v.text??v.title??v.content??v.start??v.url??"");
+/* Tabla de la hoja → objetos por nombre de columna (no depende del orden) */
+function tabla(values){
+  const v=values||[];const h=(v[0]||[]).map(s=>String(s).trim());
+  const rows=v.slice(1).map((r,i)=>{const o={_row:i+2};h.forEach((k,j)=>{if(k)o[k]=r[j]??""});return o}).filter(o=>h.some(k=>k&&!vacio(o[k])));
+  rows.headers=h;return rows;
 }
-const chk=v=>v===true||v==="__YES__"||v==="Yes"||v==="true";
-function arr(v){
-  if(v==null||v==="")return [];
-  if(Array.isArray(v))return v.map(x=>typeof x==="string"?x:(x.url||x.id||txt(x)));
-  if(typeof v==="string"){const s=v.trim();if(s.startsWith("[")){try{return arr(JSON.parse(s))}catch(_){}}return [s]}
-  return [txt(v)];
+
+/* ===================== Datos ===================== */
+const D={};const ERR={};const AT={};
+let mcp=null;const unw={};
+const MSG={
+  needs_reauth:"Tu conexión con Google Sheets ha caducado. Vuelve a conectarla en claude.ai → Ajustes → Conectores.",
+  server_not_connected:"Google Sheets no está conectado en tu cuenta. Añádelo en claude.ai → Ajustes → Conectores.",
+  selection_required:"Tienes más de un conector de Google Sheets: elige cuál usar en el aviso de Claude.",
+  not_in_manifest:"Esta página no tiene permiso para esta acción de Google Sheets. Pide en el chat del proyecto: «republica el panel declarando Google Sheets con get_values, append_values y update_values».",
+  blocked_by_policy:"Tu organización bloquea esta acción de Google Sheets.",
+  approval_required:"Hace falta tu aprobación para que la página use Google Sheets. Pulsa «Permitir acceso a la hoja» y acepta el aviso.",
+  server_unavailable:"Google Sheets no responde ahora mismo. Espera unos segundos y vuelve a intentarlo.",
+  tool_error:"Google Sheets no aceptó la operación."
+};
+const txtErr=e=>(MSG[e&&e.code]||("No se pudo completar: "+((e&&e.message)||"error desconocido")+"."))+(e&&e.code==="tool_error"&&e.message?"\nDetalle: "+e.message:"");
+const DENY=["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required"];
+const valuesOf=p=>(p&&(p.values||(p.content&&p.content.values)))||[];
+
+function watchTab(key){
+  if(!mcp)return;if(unw[key])unw[key]();
+  unw[key]=mcp.watchTool(SRV,"get_values",{spreadsheetId:SHEET,range:TABS[key]},ev=>{
+    if(ev.type==="data"){D[key]=tabla(valuesOf(ev.result.payload));AT[key]=ev.result.cache&&ev.result.cache.storedAt||Date.now();delete ERR[key]}
+    else{ERR[key]=ev.error;if(DENY.includes(ev.error&&ev.error.code))D[key]=null}
+    renderAll();
+  },{refetchInterval:REFRESCO});
 }
-const hexId=s=>{const m=String(s||"").replace(/-/g,"").match(/[0-9a-f]{32}/i);return m?m[0].toLowerCase():""};
-const fecha=(r,name)=>r["date:"+name+":start"]||(r[name]&&typeof r[name]==="object"?r[name].start:r[name])||"";
-function rowsOf(payload){
-  const p=payload||{};const list=p.results||p.rows||p.data||(Array.isArray(p)?p:[]);
-  return list.map(r=>{const o=Object.assign({},r.properties||r);o._url=r.url||o.url||r.id||"";o._id=hexId(o._url);return o});
+async function permitir(btn){
+  btn.disabled=true;
+  try{await mcp.callTool(SRV,"get_values",{spreadsheetId:SHEET,range:TABS.proy});Object.keys(TABS).forEach(watchTab)}
+  catch(e){ERR.proy=e;renderAll()}
+  finally{btn.disabled=false}
 }
-const projName=p=>txt(p["Proyecto"])||"(sin nombre)";
+async function refrescar(){try{await mcp.invalidate(SRV,"get_values")}catch(_){}}
+
+/* Guardar una fila: relee la pestaña, busca la fila por ID, cambia solo esas columnas y escribe la fila */
+async function guardarFila(tab,idCol,id,cambios,btn,msgEl,okText){
+  if(!mcp){show(msgEl,"info","Sin conexión con la hoja en esta vista: no se ha guardado nada.");return false}
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Guardando…";
+  try{
+    const r=await mcp.callTool(SRV,"get_values",{spreadsheetId:SHEET,range:TABS[tab]},{cache:false});
+    const vals=valuesOf(r.payload);const h=(vals[0]||[]).map(s=>String(s).trim());
+    const ci=h.indexOf(idCol);if(ci<0)throw {code:"x",message:`la pestaña no tiene la columna «${idCol}»`};
+    const ri=vals.findIndex((row,i)=>i>0&&String(row[ci]||"").trim()===String(id).trim());
+    if(ri<0)throw {code:"x",message:`no encuentro la fila ${id} en la hoja (¿se ha cambiado el ID?)`};
+    const falta=Object.keys(cambios).filter(k=>!h.includes(k));
+    if(falta.length)throw {code:"x",message:`faltan columnas en la hoja: ${falta.join(", ")}`};
+    const row=h.map((k,j)=>k in cambios?cambios[k]:(vals[ri][j]??""));
+    const n=ri+1;
+    await mcp.callTool(SRV,"update_values",{spreadsheetId:SHEET,range:`${tab==="proy"?"Proyectos":tab==="brief"?"Briefings":tab==="rev"?"Revisiones":tab==="cli"?"Clientes":"Patrones"}!A${n}:${colL(h.length-1)}${n}`,values:[row]});
+    show(msgEl,"ok",okText);await refrescar();return true;
+  }catch(e){
+    const amb=["server_unavailable","upstream_error"].includes(e&&e.code);
+    show(msgEl,"err",(e&&e.code==="x"?"No se guardó: "+e.message+".":txtErr(e))+(amb?" Puede que se haya guardado igualmente: espera un minuto y revisa la ficha antes de repetir.":""));
+    await refrescar();return false;
+  }finally{btn.disabled=false;btn.textContent=old}
+}
+async function anadirFila(hoja,objeto,headers,btn,msgEl,okText){
+  if(!mcp){show(msgEl,"info","Sin conexión con la hoja en esta vista: no se ha guardado nada.");return false}
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Guardando…";
+  try{
+    const row=headers.map(k=>objeto[k]??"");
+    await mcp.callTool(SRV,"append_values",{spreadsheetId:SHEET,range:hoja+"!A1",values:[row]});
+    show(msgEl,"ok",okText);await refrescar();return true;
+  }catch(e){
+    const amb=["server_unavailable","upstream_error"].includes(e&&e.code);
+    show(msgEl,"err",txtErr(e)+(amb?" Puede que la fila se haya añadido igualmente: revisa antes de repetir.":""));await refrescar();return false;
+  }finally{btn.disabled=false;btn.textContent=old}
+}
+
+/* Ayudas de datos */
+const proyectos=()=>D.proy||[];
+const projById=id=>proyectos().find(p=>p.ID===id);
+const cliById=id=>(D.cli||[]).find(c=>c.ID===id);
+const briefDe=id=>(D.brief||[]).filter(b=>b["Proyecto ID"]===id).pop()||null;
+const BTXT=["Lo que pidió el cliente","Información nueva del negocio","Mis observaciones","Sensación que quiero transmitir","Lo que NO quiero","Webs de referencia"];
+const briefVacio=b=>BTXT.every(k=>vacio(b[k]));
+const nombreP=p=>p.Proyecto||p.ID||"(sin nombre)";
+function patronesDe(p){const ids=String(p["Patrones (IDs)"]||"").split(/[,\s;]+/).map(pid).filter(Boolean);return ids.map(i=>(D.pat||[]).find(x=>pid(x.ID)===i)||{ID:i,"Patrón":"Patrón "+i})}
 
 /* ===================== Rutas ===================== */
-const VIEWS=["hoy","nueva","proyectos","plantillas","ayuda"];
-let current="hoy", openId=null;
+const VIEWS=["hoy","nueva","proyectos","clientes","patrones","revisiones","herramientas","plantillas","mas","ayuda"];
+const TABOF={detalle:"proyectos",cliente:"clientes",herramientas:"mas",plantillas:"mas",ayuda:"mas"};
+let current="hoy",openId=null;
 function route(){
   const h=decodeURIComponent((location.hash||"#hoy").slice(1));
   if(h.startsWith("p/")){current="detalle";openId=h.slice(2)}
+  else if(h.startsWith("c/")){current="cliente";openId=h.slice(2)}
   else{current=VIEWS.includes(h)?h:"hoy";openId=null}
   document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+current));
-  const tab=current==="detalle"?"proyectos":current;
-  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(current==="detalle")renderDetalle(true);
-  window.scrollTo(0,0);
+  const tab=TABOF[current]||current;
+  const mobile=matchMedia("(max-width:860px)").matches;
+  document.querySelectorAll("nav.tabs a").forEach(a=>{let t=tab;if(mobile&&(t==="patrones"||t==="revisiones"))t="mas";if(!mobile&&TABOF[current]==="mas"&&["herramientas","plantillas","ayuda"].includes(current))t="mas";
+    if(a.dataset.v===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  detOpened=null;renderAll();window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 
-/* ===================== Estado de datos ===================== */
-const D={proy:null,brief:null,rev:null,pat:null,cola:null};
-const ERR={};const AT={};
-let mcp=null, notionOk=false;
-const unw={};
-
-const MSG=srv=>({
-  needs_reauth:`Tu conexión con ${srv} ha caducado. Vuelve a conectarla en claude.ai → Ajustes → Conectores.`,
-  server_not_connected:`${srv} no está conectado en tu cuenta. Añádelo en claude.ai → Ajustes → Conectores.`,
-  selection_required:`Tienes más de un conector de ${srv}: elige cuál usar en el aviso de Claude.`,
-  not_in_manifest:`Esta página aún no tiene permiso para usar ${srv}. Pide en el chat del proyecto: «republica el panel declarando Notion».`,
-  blocked_by_policy:`Tu organización bloquea esta acción de ${srv}.`,
-  approval_required:`Hace falta tu aprobación para que la página use ${srv}. Pulsa «Permitir» y acepta el aviso de Claude.`,
-  server_unavailable:`${srv} no responde ahora mismo. Inténtalo en unos segundos.`,
-  tool_error:`${srv} no aceptó la operación.`
-});
-function txtErr(e,srv){const m=MSG(srv||(e&&e.server)||"el conector");return m[e&&e.code]||("No se pudo completar: "+((e&&e.message)||"error desconocido")+".")}
-const DENY=["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required"];
-
-function watchNotion(key){
-  if(!mcp||!notionOk)return;
-  if(unw[key])unw[key]();
-  const input={data:{mode:"rows",data_source_url:DS[key],limit:100}};
-  unw[key]=mcp.watchTool(NOTION,T_Q,input,ev=>{
-    if(ev.type==="data"){D[key]=rowsOf(ev.result.payload);AT[key]=ev.result.cache&&ev.result.cache.storedAt||Date.now();delete ERR[key]}
-    else{ERR[key]=ev.error;if(DENY.includes(ev.error&&ev.error.code))D[key]=null}
-    renderAll();
-  },{refetchInterval:60000});
+/* ===================== Avisos generales ===================== */
+function avisoHoja(){
+  const nb=$("#sheetErr");const e=ERR.proy;
+  if(mcp&&e&&!D.proy){nb.innerHTML=esc(txtErr(e))+(e.code==="approval_required"?` <button class="btn btn-g" style="margin-left:8px" data-permitir>Permitir acceso a la hoja</button>`:"");nb.classList.add("show");nb.querySelectorAll("[data-permitir]").forEach(b=>b.onclick=()=>permitir(b))}
+  else nb.classList.remove("show");
 }
-async function permitirNotion(btn){
-  btn.disabled=true;
-  try{const r=await mcp.callTool(NOTION,T_Q,{data:{mode:"rows",data_source_url:DS.proy,limit:100}});D.proy=rowsOf(r.payload);AT.proy=Date.now();delete ERR.proy;["brief","rev","pat"].forEach(watchNotion)}
-  catch(e){ERR.proy=e}
-  finally{btn.disabled=false;renderAll()}
-}
-
-/* Escribir en Notion: confirma, avisa y refresca */
-async function escribir(tool,input,btn,msgEl,okText){
-  if(!mcp||!notionOk){show(msgEl,"info","Sin conexión con Notion en esta vista: no se ha guardado nada.");return false}
-  const old=btn.textContent;btn.disabled=true;btn.textContent="Guardando…";
-  try{
-    await mcp.callTool(NOTION,tool,input);
-    show(msgEl,"ok",okText);
-    try{await mcp.invalidate(NOTION,T_Q)}catch(_){}
-    return true;
-  }catch(e){
-    const amb=["server_unavailable","upstream_error"].includes(e&&e.code);
-    show(msgEl,"err",txtErr(e,NOTION)+(amb?" Puede que se haya guardado igualmente: espera un minuto y revisa la ficha antes de repetir.":"")+(e&&e.code==="tool_error"&&e.message?"\nDetalle: "+e.message:""));
-    try{await mcp.invalidate(NOTION,T_Q)}catch(_){}
-    return false;
-  }finally{btn.disabled=false;btn.textContent=old}
+const cardAviso=(t,d)=>`<div class="card" style="grid-column:1/-1"><h2>${esc(t)}</h2><p class="hint">${esc(d)}</p></div>`;
+function estadoCarga(key,box,label){
+  if(!mcp){box.innerHTML=cardAviso("Sin conexión","Abre la Centralita desde claude.ai para ver "+label+".");return false}
+  if(ERR[key]&&!D[key]){box.innerHTML=cardAviso("No se pudo leer la hoja",txtErr(ERR[key]));return false}
+  if(!D[key]){box.innerHTML=`<div class="card" style="grid-column:1/-1"><p class="empty">Cargando ${esc(label)}…</p></div>`;return false}
+  return true;
 }
 
 /* ===================== HOY ===================== */
 function renderHoy(){
   const box=$("#hoyCards");
-  if(!mcp){box.innerHTML=cardAviso("Sin conexión","Abre la Centralita desde claude.ai para ver lo que te espera.");$("#bHoy").textContent="";$("#hoyStatus").innerHTML="";return}
-  if(!notionOk||ERR.proy&&!D.proy){box.innerHTML=cardNotionError();bindPermitir();return}
-  if(!D.proy){box.innerHTML=`<div class="card"><p class="empty">Cargando desde Notion…</p></div>`;return}
-  const P=D.proy, B=D.brief||[], R=D.rev||[];
-  const conc=P.filter(p=>txt(p.Estado)==="Concepto para aprobar");
-  const rev=P.filter(p=>txt(p.Estado)==="Revisión Joan");
-  const brief=B.filter(b=>txt(b.Estado)==="Nuevo");
-  const mes=new Date().toISOString().slice(0,7);
-  const revis=R.filter(r=>txt(r.Estado)==="Por preparar"&&String(fecha(r,"Mes")).startsWith(mes));
-  const byId=Object.fromEntries(P.map(p=>[p._id,p]));
-  const projOfBrief=b=>byId[hexId(arr(b.Proyecto)[0])];
-  const projOfRev=r=>byId[hexId(arr(r.Proyecto)[0])];
+  if(!estadoCarga("proy",box,"lo que te espera")){$("#bHoy").textContent="";$("#hoyStatus").innerHTML="";return}
+  const P=proyectos(),B=D.brief||[],R=D.rev||[];
+  const conc=P.filter(p=>p.Estado==="Concepto para aprobar");
+  const rev=P.filter(p=>p.Estado==="Revisión Joan");
+  const brief=B.filter(b=>b.Estado==="Nuevo"&&briefVacio(b)&&(!projById(b["Proyecto ID"])||ACTIVOS.includes(projById(b["Proyecto ID"]).Estado)));
+  const revis=R.filter(r=>r.Estado==="Por preparar"&&mesDe(r.Mes)===mesActual());
+  const it=p=>({n:nombreP(p),h:"#p/"+p.ID,x:p.Nivel});
   const cards=[
-    {c:"orange",t:"Conceptos para aprobar",d:"Claude ha preparado la idea visual. Apruébala o pide cambios.",items:conc.map(p=>({n:projName(p),h:"#p/"+p._id,x:txt(p.Nivel)})),btn:conc.length?["Revisar el primero","#p/"+conc[0]._id]:null,err:null},
-    {c:"yellow",t:"Briefings sin rellenar",d:"Fichas de briefing en estado «Nuevo»: completa lo que pidió el cliente y las fotos.",items:brief.map(b=>{const p=projOfBrief(b);return {n:txt(b.Negocio)||(p?projName(p):"(sin nombre)"),h:p?"#p/"+p._id:b._url,ext:!p}}),btn:brief.length?["Rellenar el primero",(projOfBrief(brief[0])?"#p/"+projOfBrief(brief[0])._id:brief[0]._url)]:null,err:ERR.brief},
-    {c:"purple",t:"Webs para revisar",d:"Construidas y con capturas. Dales el visto bueno final.",items:rev.map(p=>({n:projName(p),h:"#p/"+p._id,x:txt(p.Nivel)})),btn:rev.length?["Revisar la primera","#p/"+rev[0]._id]:null,err:null},
-    {c:"blue",t:"Revisiones de este mes",d:"Revisiones mensuales «Por preparar» de "+new Date().toLocaleDateString("es-ES",{month:"long"})+".",items:revis.map(r=>{const p=projOfRev(r);return {n:txt(r["Revisión"])||(p?projName(p):"(sin nombre)"),h:r._url,ext:true,x:txt(r["Cobro del mes"])}}),btn:null,err:ERR.rev}
+    {c:"orange",t:"Conceptos para aprobar",d:"Claude ha preparado la idea visual. Apruébala o pide cambios.",items:conc.map(it),btn:conc[0]&&["Revisar el primero","#p/"+conc[0].ID]},
+    {c:"yellow",t:"Briefings sin rellenar",d:"Cuéntale a Claude lo que pidió el cliente, lo que no quieres y sube las fotos.",items:brief.map(b=>({n:b.Negocio||b["Proyecto ID"],h:"#p/"+b["Proyecto ID"],x:b["Proyecto ID"]})),btn:brief[0]&&["Rellenar el primero","#p/"+brief[0]["Proyecto ID"]],err:ERR.brief&&!D.brief?ERR.brief:null},
+    {c:"purple",t:"Webs para revisar",d:"Construidas, con capturas y vídeo. Dales el visto bueno final.",items:rev.map(it),btn:rev[0]&&["Revisar la primera","#p/"+rev[0].ID]},
+    {c:"blue",t:"Revisiones de este mes",d:"Revisiones mensuales «Por preparar» de "+nombreMes(mesActual())+".",items:revis.map(r=>{const p=projById(r["Proyecto ID"]);return {n:p?nombreP(p):r["Proyecto ID"],h:"#revisiones",x:r["Cobro del mes"]}}),btn:revis[0]&&["Ver revisiones","#revisiones"],err:ERR.rev&&!D.rev?ERR.rev:null}
   ];
   const total=conc.length+brief.length+rev.length+revis.length;
   $("#bHoy").textContent=total||"";
   $("#hoySub").textContent=total?`Tienes ${total} ${total===1?"cosa":"cosas"} esperando una decisión tuya.`:"Nada pendiente por tu parte. Claude sigue trabajando con la Cola.";
   box.innerHTML=cards.map(c=>`<article class="card tcardH c-${c.c}">
     <div class="row1"><div><h2 style="margin:0">${esc(c.t)}</h2><p class="hint">${esc(c.d)}</p></div><span class="n">${c.err?"!":c.items.length}</span></div>
-    ${c.err?`<p class="msg show err">${esc(txtErr(c.err,NOTION))}</p>`:c.items.length?`<ul>${c.items.slice(0,4).map(i=>`<li><a href="${esc(i.h)}"${i.ext?' target="_blank" rel="noopener"':""}><span>${esc(i.n)}</span><span class="hint">${esc(i.x||"")}${i.ext?" ↗":" →"}</span></a></li>`).join("")}${c.items.length>4?`<li class="hint">y ${c.items.length-4} más</li>`:""}</ul>`:`<p class="empty">Nada por aquí.</p>`}
+    ${c.err?`<p class="msg show err">${esc(txtErr(c.err))}</p>`:c.items.length?`<ul>${c.items.slice(0,4).map(i=>`<li><a href="${esc(i.h)}"><span>${esc(i.n)}</span><span class="hint">${esc(i.x||"")} →</span></a></li>`).join("")}${c.items.length>4?`<li class="hint">y ${c.items.length-4} más</li>`:""}</ul>`:`<p class="empty">Nada por aquí.</p>`}
     ${c.btn?`<a class="btn btn-p" href="${esc(c.btn[1])}">${esc(c.btn[0])}</a>`:""}
   </article>`).join("");
-  const cola=D.cola||[];const enCola=cola.filter(r=>r.est==="Pendiente").length;
-  const cuenta=s=>P.filter(p=>txt(p.Estado)===s).length;
-  $("#hoyStatus").innerHTML=`<span>En la Cola: <b>${D.cola?enCola:"–"}</b></span><span>En análisis: <b>${cuenta("Análisis")}</b></span><span>En construcción: <b>${cuenta("En construcción")}</b></span><span>Entregadas: <b>${cuenta("Entregada")+cuenta("Publicada")}</b></span><span class="fresh">Actualizado ${hora(AT.proy||Date.now())}</span>`;
+  const cola=D.cola||[];const enCola=cola.filter(r=>(r.Estado||"Pendiente")==="Pendiente").length;
+  const n=s=>P.filter(p=>p.Estado===s).length;
+  $("#hoyStatus").innerHTML=`<span>En la Cola: <b>${D.cola?enCola:"–"}</b></span><span>En análisis: <b>${n("Análisis")}</b></span><span>En construcción: <b>${n("En construcción")}</b></span><span>Entregadas: <b>${n("Entregada")+n("Publicada")}</b></span><span class="fresh">Hoja leída a las ${hora(AT.proy)} · se actualiza cada 5 min</span>`;
 }
-const cardAviso=(t,d)=>`<div class="card"><h2>${esc(t)}</h2><p class="hint">${esc(d)}</p></div>`;
-function cardNotionError(){
-  const e=ERR.proy;const code=e&&e.code;
-  const t=!notionOk?"La Centralita aún no puede leer Notion":"No se pudo leer Notion";
-  const d=!notionOk?"Pide a Claude en el chat del proyecto: «republica el panel declarando Notion». Hasta entonces, Nueva web y Plantillas funcionan igual.":txtErr(e,NOTION);
-  return `<div class="card" style="grid-column:1/-1"><h2>${esc(t)}</h2><p class="hint">${esc(d)}</p>${code==="approval_required"?`<div class="actions"><button class="btn btn-p" data-permitir>Permitir acceso a Notion</button></div>`:""}</div>`;
-}
-function bindPermitir(){document.querySelectorAll("[data-permitir]").forEach(b=>b.onclick=()=>permitirNotion(b))}
 
 /* ===================== PROYECTOS ===================== */
 let filtro="activos";
-const ACTIVOS=["Análisis","Briefing pendiente","Concepto para aprobar","En construcción","Revisión Joan"];
-function renderFiltros(){
-  const P=D.proy||[];const n=s=>P.filter(p=>txt(p.Estado)===s).length;
-  const opts=[["activos","En marcha",P.filter(p=>ACTIVOS.includes(txt(p.Estado))).length],["todos","Todos",P.length],...ESTADOS.map(([s])=>[s,s,n(s)])];
+function renderProyectos(){
+  const board=$("#board");
+  if(!estadoCarga("proy",board,"tus proyectos")){$("#filters").innerHTML="";return}
+  const P=proyectos();const n=s=>P.filter(p=>p.Estado===s).length;
+  const opts=[["activos","En marcha",P.filter(p=>ACTIVOS.includes(p.Estado)).length],["todos","Todos",P.length],...ESTADOS.map(([s])=>[s,s,n(s)])];
   $("#filters").innerHTML=opts.map(([k,l,c])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${filtro===k}">${esc(l)} · ${c}</button>`).join("");
   $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;renderProyectos()});
-}
-function renderProyectos(){
-  if(!mcp||!notionOk||(ERR.proy&&!D.proy)){$("#filters").innerHTML="";$("#board").innerHTML=mcp?cardNotionError():cardAviso("Sin conexión","Abre la Centralita desde claude.ai para ver tus proyectos.");bindPermitir();return}
-  if(!D.proy){$("#board").innerHTML=`<div class="card"><p class="empty">Cargando proyectos…</p></div>`;return}
-  renderFiltros();
-  $("#freshP").textContent="Actualizado "+hora(AT.proy);
-  const cols=ESTADOS.map(e=>e[0]).filter(s=>filtro==="todos"||(filtro==="activos"?ACTIVOS.includes(s):s===filtro));
-  const P=D.proy;
-  if(!P.length){$("#board").innerHTML=cardAviso("Aún no hay proyectos","Cuando Claude procese una web de la Cola, aparecerá aquí en «Concepto para aprobar».");return}
-  $("#board").innerHTML=cols.map(s=>{const list=P.filter(p=>txt(p.Estado)===s);
-    return `<section class="col${list.length?"":" vacia"}" aria-label="${esc(s)}"><h2><span class="chip s-${COLOR[s]}">${esc(s)}</span><span class="hint">${list.length}</span></h2>
-    <div class="list">${list.length?list.map(p=>`<a class="pcard" href="#p/${p._id}"><b>${esc(projName(p))}</b><div class="meta">${txt(p.Nivel)?`<span class="chip">${esc(txt(p.Nivel))}</span>`:""}${txt(p.Objetivo)?`<span class="chip">${esc(txt(p.Objetivo))}</span>`:""}${txt(p.Pendientes)?`<span class="chip s-yellow">Pendientes</span>`:""}</div></a>`).join(""):`<p class="empty">Vacío</p>`}</div></section>`}).join("");
+  $("#freshP").textContent="Hoja leída a las "+hora(AT.proy);
+  if(!P.length){board.innerHTML=cardAviso("Aún no hay proyectos","Cuando Claude procese una web de la Cola, aparecerá aquí en «Concepto para aprobar».");return}
+  const conocidos=ESTADOS.map(e=>e[0]);
+  const otros=[...new Set(P.map(p=>p.Estado).filter(s=>!conocidos.includes(s)))];
+  const cols=[...conocidos,...otros].filter(s=>filtro==="todos"||(filtro==="activos"?ACTIVOS.includes(s)||otros.includes(s):s===filtro));
+  board.innerHTML=cols.map(s=>{const list=P.filter(p=>p.Estado===s);
+    return `<section class="col${list.length?"":" vacia"}" aria-label="${esc(s||"Sin estado")}"><h2><span class="chip s-${COLOR[s]||"gray"}">${esc(s||"Sin estado")}</span><span class="hint">${list.length}</span></h2>
+    <div class="list">${list.length?list.map(p=>`<a class="pcard" href="#p/${esc(p.ID)}"><span class="id">${esc(p.ID)}</span><b>${esc(nombreP(p))}</b><div class="meta">${p.Nivel?`<span class="chip">${esc(p.Nivel)}</span>`:""}${p.Objetivo?`<span class="chip">${esc(p.Objetivo)}</span>`:""}${si(p["Aprobación concepto"])?`<span class="chip s-green">Concepto ✓</span>`:""}</div></a>`).join(""):`<p class="empty">Vacío</p>`}</div></section>`}).join("");
 }
 
 /* ===================== DETALLE ===================== */
-let detOpened=null, briefSinDatos=false;
-function briefDe(p){
-  const B=D.brief||[];const ids=arr(p.Briefings).map(hexId);
-  const m=B.filter(b=>ids.includes(b._id)||arr(b.Proyecto).map(hexId).includes(p._id));
-  return m.sort((a,b)=>String(b.createdTime||"").localeCompare(String(a.createdTime||"")))[0]||null;
-}
-function patronesDe(p){
-  const ids=arr(p["Patrones usados"]).map(hexId);const PT=D.pat||[];
-  return ids.map(id=>PT.find(x=>x._id===id)).filter(Boolean);
-}
-function conPendientes(s){return esc(s).replace(/\[(POR VERIFICAR|PENDIENTE CLIENTE)[^\]]*\]/g,m=>`<span class="pend">${m}</span>`)}
-function renderDetalle(force){
+let detOpened=null;
+function renderDetalle(){
   if(current!=="detalle")return;
-  const p=(D.proy||[]).find(x=>x._id===openId);
-  if(!p){$("#detHead").innerHTML=`<h1 id="t-det">Proyecto</h1><p class="sub">${D.proy?"No encuentro este proyecto. Puede que se haya renombrado o archivado.":(mcp&&notionOk?"Cargando…":"Sin conexión con Notion en esta vista.")}</p>`;["#detInfo","#detBrief","#detDecide","#detLinks"].forEach(s=>$(s).innerHTML="");return}
-  const est=txt(p.Estado);
-  $("#detHead").innerHTML=`<h1 id="t-det" style="margin-top:6px">${esc(projName(p))}</h1><div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="chip s-${COLOR[est]||"gray"}">${esc(est||"Sin estado")}</span>${txt(p.Nivel)?`<span class="chip">${esc(txt(p.Nivel))}</span>`:""}${txt(p.Objetivo)?`<span class="chip">Objetivo: ${esc(txt(p.Objetivo))}</span>`:""}${chk(p["Aprobación concepto"])?`<span class="chip s-green">Concepto aprobado</span>`:""}${chk(p["Aprobación final"])?`<span class="chip s-green">Aprobación final</span>`:""}</div>`;
+  const p=projById(openId);
+  const parts=["#detInfo","#detBrief","#detDecide","#detFotos","#detLinks"];
+  if(!p){$("#detHead").innerHTML=`<h1 id="t-det">Proyecto ${esc(openId)}</h1><p class="sub">${D.proy?"No encuentro este proyecto en la pestaña Proyectos.":(mcp?"Cargando…":"Sin conexión con la hoja en esta vista.")}</p>`;parts.forEach(s=>$(s).innerHTML="");return}
+  const est=p.Estado;const c=cliById(p["Cliente ID"]);
+  $("#detHead").innerHTML=`<p class="hint" style="margin-top:6px">${esc(p.ID)}${c?` · <a href="#c/${esc(c.ID)}">${esc(c.Negocio)}</a>`:""}</p><h1 id="t-det">${esc(nombreP(p))}</h1><div class="meta" style="margin-top:10px"><span class="chip s-${COLOR[est]||"gray"}">${esc(est||"Sin estado")}</span>${p.Nivel?`<span class="chip">${esc(p.Nivel)}</span>`:""}${p.Objetivo?`<span class="chip">Objetivo: ${esc(p.Objetivo)}</span>`:""}${si(p["Aprobación concepto"])?`<span class="chip s-green">Concepto aprobado</span>`:""}${si(p["Aprobación final"])?`<span class="chip s-green">Aprobación final</span>`:""}</div>`;
   const pats=patronesDe(p);
   $("#detInfo").innerHTML=`<div class="kv">
-    <div><h2>Concepto visual</h2><div class="t">${txt(p["Concepto visual"])?conPendientes(txt(p["Concepto visual"])):'<span class="hint">Claude aún no ha escrito el concepto.</span>'}</div></div>
-    <div><h3>Pendientes</h3><div class="t">${txt(p.Pendientes)?conPendientes(txt(p.Pendientes)):'<span class="hint">Nada pendiente.</span>'}</div></div>
-    <div><h3>Patrones elegidos</h3>${pats.length?`<div class="links">${pats.map(x=>`<a class="chip s-blue" href="${esc(x._url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(txt(x["Patrón"]))}${txt(x.Tipo)?" · "+esc(txt(x.Tipo)):""}</a>`).join("")}</div>`:`<span class="hint">${arr(p["Patrones usados"]).length?arr(p["Patrones usados"]).length+" patrón(es) enlazado(s)":"Sin patrones elegidos todavía."}</span>`}</div>
+    <div><h2>Concepto visual</h2><div class="t">${p["Concepto visual"]?conPendientes(p["Concepto visual"]):'<span class="hint">Claude aún no ha escrito el concepto.</span>'}</div></div>
+    <div><h3>Pendientes</h3><div class="t">${p.Pendientes?conPendientes(p.Pendientes):'<span class="hint">Nada pendiente.</span>'}</div></div>
+    <div><h3>Patrones elegidos</h3>${pats.length?`<div class="links">${pats.map(x=>`<a class="chip s-blue" href="#patrones" style="text-decoration:none">${esc(pid(x.ID).padStart(2,"0"))} · ${esc(x["Patrón"])}</a>`).join("")}</div>`:'<span class="hint">Sin patrones elegidos todavía.</span>'}</div>
+    <p class="hint">Actualizado: ${esc(p.Actualizado||"—")}</p>
   </div>`;
-  const L=[["Muestra","Muestra (artefacto)"],["Carpeta de Drive","Carpeta Drive"],["Capturas y vídeo","Capturas y vídeo QA"]];
-  $("#detLinks").innerHTML=`<h2>Enlaces</h2><div class="links">${L.map(([n,k])=>isUrl(p[k])?`<a class="btn btn-g" href="${esc(p[k])}" target="_blank" rel="noopener">${n} ↗</a>`:`<span class="chip">${n}: aún no</span>`).join("")}<a class="btn btn-g" href="${esc(p._url)}" target="_blank" rel="noopener">Abrir en Notion ↗</a></div>`;
-  renderDecide(p,est);
-  const dirty=$("#bform")&&$("#bform").dataset.dirty;
-  if(force||detOpened!==p._id||(briefSinDatos&&D.brief&&!dirty)){renderBrief(p);detOpened=p._id}
+  const drive=p["Carpeta Drive"];
+  $("#detFotos").innerHTML=`<h2>Fotos y archivos</h2>${isUrl(drive)?`<a class="btn btn-p btn-big" href="${esc(drive)}" target="_blank" rel="noopener">Subir fotos a la carpeta del proyecto ↗</a><p class="hint" style="margin-top:10px">Se abre la carpeta de Drive de este proyecto. Deja ahí logo, fotos del local y trabajos: Claude las recoge de ahí al construir la web.</p>`:`<p class="hint">Este proyecto aún no tiene carpeta de Drive. La crea Claude en la próxima pasada.</p>`}`;
+  const L=[["Ver la muestra",p["Muestra (enlace)"]],["Capturas y vídeo",p["Capturas y vídeo QA"]],["Código en GitHub",isUrl(p["Carpeta en GitHub"])?p["Carpeta en GitHub"]:linkGitDir(p["Carpeta en GitHub"])]];
+  $("#detLinks").innerHTML=`<h2>Enlaces</h2><div class="links">${L.map(([n,u])=>isUrl(u)?`<a class="btn btn-g" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`:`<span class="chip">${n}: aún no</span>`).join("")}</div>`;
+  renderDecide(p);
+  if(detOpened!==p.ID||(!$("#bform")&&D.brief)||($("#bform")&&$("#bform").dataset.sinDatos&&D.brief&&!$("#bform").dataset.dirty)){renderBrief(p);detOpened=p.ID}
 }
-function renderDecide(p,est){
-  const ap=chk(p["Aprobación concepto"]), fin=chk(p["Aprobación final"]);
+function renderDecide(p){
+  const est=p.Estado,ap=si(p["Aprobación concepto"]),fin=si(p["Aprobación final"]);
   let h=`<h2>Tu decisión</h2>`;
   if(!ap){h+=`<p class="hint">Si el concepto te convence, apruébalo: Claude empezará a construir. Si no, explica qué cambiarías.</p>
     <div class="actions"><button class="btn btn-ok" id="bAprobar">Aprobar concepto</button></div>
     <div style="margin-top:14px"><label for="cambios">Pedir cambios</label><textarea id="cambios" placeholder="Ej.: menos oscuro, que se vean más las fotos del local, quitar el vídeo…"></textarea></div>
     <div class="actions"><button class="btn btn-g" id="bCambios">Enviar cambios</button></div>`}
-  else h+=`<p class="hint">Concepto aprobado. ${est==="En construcción"?"Claude lo está construyendo.":""}</p>`;
-  if(ap&&!fin){h+=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><h3>Aprobación final</h3><p class="hint">${est==="Revisión Joan"?"Revisa la muestra y las capturas. Si está lista, dale el visto bueno: Claude la entregará como muestra privada y copia en Drive.":"Estará disponible cuando la web llegue a «Revisión Joan»."}</p><div class="actions"><button class="btn btn-ok" id="bFinal"${est==="Revisión Joan"?"":" disabled"}>Aprobación final</button></div></div>`}
+  else h+=`<p class="hint">Concepto aprobado.${est==="En construcción"?" Claude lo está construyendo.":""}</p>`;
+  if(ap&&!fin)h+=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><h3>Aprobación final</h3><p class="hint">${est==="Revisión Joan"?"Revisa la muestra, las capturas y el vídeo. Si está lista, dale el visto bueno: Claude la entregará como muestra privada con copia en Drive.":"Disponible cuando la web llegue a «Revisión Joan»."}</p><div class="actions"><button class="btn btn-ok" id="bFinal"${est==="Revisión Joan"?"":" disabled"}>Aprobación final</button></div></div>`;
   if(fin)h+=`<p class="hint" style="margin-top:8px">Aprobación final dada. Claude se encarga de la entrega.</p>`;
   h+=`<div class="msg" id="dmsg" role="status"></div>`;
-  const keep=$("#cambios")&&$("#cambios").value;
+  const keep=$("#cambios")&&$("#cambios").value;const prevMsg=$("#dmsg")&&$("#dmsg").className.includes("show")?[$("#dmsg").className,$("#dmsg").textContent]:null;
   $("#detDecide").innerHTML=h;
   if(keep&&$("#cambios"))$("#cambios").value=keep;
-  const m=$("#dmsg");
-  if($("#bAprobar"))$("#bAprobar").onclick=async e=>{
-    await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Aprobación concepto":"__YES__","Estado":"En construcción"}},e.currentTarget,m,"Concepto aprobado. El proyecto pasa a «En construcción» y Claude lo construirá con tu briefing.");
-  };
+  const m=$("#dmsg");if(prevMsg){m.className=prevMsg[0];m.textContent=prevMsg[1]}
+  if($("#bAprobar"))$("#bAprobar").onclick=e=>guardarFila("proy","ID",p.ID,{"Aprobación concepto":"SÍ","Estado":"En construcción","Actualizado":ahora()},e.currentTarget,m,"Concepto aprobado. El proyecto pasa a «En construcción» y Claude lo construirá con tu briefing y las fotos de la carpeta.");
   if($("#bCambios"))$("#bCambios").onclick=async e=>{
     const t=$("#cambios").value.trim();if(!t){show(m,"err","Escribe primero qué cambios quieres.");$("#cambios").focus();return}
-    const f=new Date().toLocaleDateString("es-ES");const prev=txt(p.Pendientes);
-    const nuevo=(prev?prev+"\n\n":"")+`Cambios pedidos por Joan (${f}): ${t}`;
-    if(await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Pendientes":nuevo}},e.currentTarget,m,"Cambios guardados en «Pendientes». Claude los tendrá en cuenta en su siguiente pasada."))$("#cambios").value="";
+    const f=new Date().toLocaleDateString("es-ES");const nuevo=(p.Pendientes?p.Pendientes+"\n\n":"")+`CAMBIOS PEDIDOS POR JOAN (${f}): ${t}`;
+    if(await guardarFila("proy","ID",p.ID,{"Pendientes":nuevo,"Actualizado":ahora()},e.currentTarget,m,"Cambios guardados en «Pendientes». Claude los tendrá en cuenta en su siguiente pasada."))$("#cambios").value="";
   };
-  if($("#bFinal"))$("#bFinal").onclick=async e=>{
-    await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Aprobación final":"__YES__"}},e.currentTarget,m,"Aprobación final guardada. Claude hará la entrega (muestra privada + Drive) y la pasará a «Entregada».");
-  };
+  if($("#bFinal"))$("#bFinal").onclick=e=>guardarFila("proy","ID",p.ID,{"Aprobación final":"SÍ","Actualizado":ahora()},e.currentTarget,m,"Aprobación final guardada. Claude hará la entrega (muestra privada + copia en Drive) y la pasará a «Entregada».");
 }
 const BF=[
-  ["Lo que pidió el cliente","ta","Lo que el cliente te dijo que quiere"],
-  ["Información nueva del negocio","ta","Horarios, servicios, teléfono nuevo… (solo datos confirmados)"],
+  ["Lo que pidió el cliente","ta","Lo que el cliente te dijo que quiere",true],
+  ["Información nueva del negocio","ta","Horarios, servicios, teléfono nuevo… (solo datos confirmados)",true],
   ["Mis observaciones","ta","Lo que tú ves del negocio y del cliente"],
   ["Sensación que quiero transmitir","ta","Ej.: cercano y artesanal, moderno y rápido…"],
   ["Lo que NO quiero","ta","Colores, estilos o cosas a evitar"],
   ["Webs de referencia","ta","Enlaces de webs que te gusten (una por línea)"],
-  ["Enlace a carpeta de imágenes","url","https://drive.google.com/…"]
+  ["Carpeta de imágenes (Drive)","url","https://drive.google.com/…",true]
 ];
 function renderBrief(p){
-  briefSinDatos=!D.brief;
-  const b=briefDe(p);
-  const val=k=>b?txt(b[k]):"";
-  $("#detBrief").innerHTML=`<h2>Briefing</h2><p class="hint" style="margin-bottom:14px">${b?`Ficha guardada en Notion · estado <b>${esc(txt(b.Estado)||"—")}</b>.`:"Aún no hay briefing para este proyecto. Al guardar se crea en la base Briefings, enlazado a este proyecto."}</p>
-  <form id="bform" class="formgrid" novalidate>
-    ${BF.map(([k,t,ph],i)=>`<div class="${t==="ta"&&i<2?"full":""}${t==="url"?" full":""}"><label for="bf${i}">${esc(k)}</label>${t==="ta"?`<textarea id="bf${i}" placeholder="${esc(ph)}">${esc(val(k))}</textarea>`:`<input id="bf${i}" type="url" inputmode="url" placeholder="${esc(ph)}" value="${esc(val(k))}">`}</div>`).join("")}
-    <div class="full"><label class="check"><input type="checkbox" id="bfFotos"${b&&chk(b["Las fotos son del cliente y puede usarlas"])?" checked":""}> Las fotos son del cliente y puede usarlas</label></div>
-    <div class="full actions" style="margin-top:0"><button class="btn btn-p" type="submit" id="bGuardar">Guardar briefing</button><a class="btn btn-g" href="${esc(b?b._url:FORM_URL)}" target="_blank" rel="noopener">Subir fotos y archivos en Notion ↗</a></div>
-    <p class="hint full">Los archivos (pack de imágenes, logos, vídeos) se adjuntan en Notion, en el campo «Pack de imágenes y archivos». Desde aquí puedes pegar el enlace a una carpeta de Drive.</p>
+  const b=briefDe(p.ID);const val=k=>b?b[k]||"":"";
+  const sinDatos=!D.brief;
+  $("#detBrief").innerHTML=`<h2>Briefing</h2><p class="hint" style="margin-bottom:14px">${sinDatos?"Leyendo la pestaña Briefings…":b?`Fila de la pestaña Briefings · estado <b>${esc(b.Estado||"—")}</b>${b.Actualizado?" · guardado "+esc(b.Actualizado):""}.`:"Aún no hay briefing para este proyecto. Al guardar se añade una fila en la pestaña Briefings."}</p>
+  <form id="bform" class="formgrid" novalidate${sinDatos?' data-sin-datos="1"':""}>
+    ${BF.map(([k,t,ph,full],i)=>`<div class="${full?"full":""}"><label for="bf${i}">${esc(k)}</label>${t==="ta"?`<textarea id="bf${i}" placeholder="${esc(ph)}">${esc(val(k))}</textarea>`:`<input id="bf${i}" type="url" inputmode="url" placeholder="${esc(ph)}" value="${esc(val(k)||(b?"":p["Carpeta Drive"]||""))}">`}</div>`).join("")}
+    <div class="full"><label class="check"><input type="checkbox" id="bfFotos"${b&&si(b["Las fotos son del cliente y puede usarlas"])?" checked":""}> Las fotos son del cliente y puede usarlas</label></div>
+    <div class="full actions" style="margin-top:0"><button class="btn btn-p" type="submit" id="bGuardar">Guardar briefing</button></div>
     <div class="msg full" id="bmsg" role="status"></div>
   </form>`;
   $("#bform").oninput=()=>$("#bform").dataset.dirty="1";
   $("#bform").onsubmit=async e=>{
     e.preventDefault();const m=$("#bmsg");
-    if(!D.brief){show(m,"info","Todavía estoy leyendo los briefings de Notion. Espera unos segundos y vuelve a pulsar Guardar (así no se crea una ficha repetida).");return}
+    if(!D.brief){show(m,"info","Todavía estoy leyendo la pestaña Briefings. Espera unos segundos y vuelve a pulsar Guardar (así no se crea una fila repetida).");return}
     const props={};BF.forEach(([k],i)=>{props[k]=$("#bf"+i).value.trim()});
-    const u=props["Enlace a carpeta de imágenes"];
+    const u=props["Carpeta de imágenes (Drive)"];
     if(u&&!isUrl(u)){show(m,"err","El enlace a la carpeta debe empezar por https://");$("#bf6").focus();return}
-    if(!u)props["Enlace a carpeta de imágenes"]=null;
-    props["Las fotos son del cliente y puede usarlas"]=$("#bfFotos").checked?"__YES__":"__NO__";
-    const btn=$("#bGuardar");
-    const bb=briefDe(p);
+    props["Las fotos son del cliente y puede usarlas"]=$("#bfFotos").checked?"SÍ":"NO";
+    props.Actualizado=ahora();
+    const bb=briefDe(p.ID);const btn=$("#bGuardar");
     let ok;
-    if(bb){ok=await escribir(T_UPD,{page_id:bb._id,command:"update_properties",properties:props},btn,m,"Briefing guardado en Notion.")}
-    else{
-      const create=Object.assign({"Negocio":projName(p),"Estado":"Nuevo","Proyecto":[p._id]},props);
-      Object.keys(create).forEach(k=>{if(create[k]===null||create[k]==="")delete create[k]});
-      ok=await escribir(T_NEW,{parent:{type:"data_source_id",data_source_id:BRIEF_DS_ID},pages:[{properties:create}]},btn,m,"Briefing creado en Notion y enlazado al proyecto.");
-    }
+    if(bb)ok=await guardarFila("brief","Proyecto ID",p.ID,props,btn,m,"Briefing guardado en la hoja.");
+    else{const c=cliById(p["Cliente ID"]);ok=await anadirFila("Briefings",Object.assign({"Proyecto ID":p.ID,"Negocio":c?c.Negocio:nombreP(p),"Estado":"Nuevo"},props),(D.brief&&D.brief.headers&&D.brief.headers.length)?D.brief.headers:["Proyecto ID","Negocio",...BF.map(x=>x[0]),"Las fotos son del cliente y puede usarlas","Estado","Actualizado","Notas"],btn,m,"Briefing añadido a la hoja.")}
+    if(ok)delete $("#bform").dataset.dirty;
   };
 }
 
-/* ===================== NUEVA WEB (Cola en Google Sheets) ===================== */
+/* ===================== CLIENTES ===================== */
+let cliFiltro="todos";
+const PRIO={Alta:"red",Media:"yellow",Baja:"gray"};
+const telOk=t=>t&&!/^#/.test(t);
+function renderClientes(){
+  const box=$("#cliList");
+  if(!estadoCarga("cli",box,"tus clientes")){$("#cliFilters").innerHTML="";return}
+  const C=D.cli;const est=[...new Set(C.map(c=>c["Estado comercial"]).filter(Boolean))];
+  $("#cliFilters").innerHTML=[["todos","Todos",C.length],...est.map(s=>[s,s,C.filter(c=>c["Estado comercial"]===s).length])].map(([k,l,n])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${cliFiltro===k}">${esc(l)} · ${n}</button>`).join("");
+  $("#cliFilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{cliFiltro=b.dataset.f;renderClientes()});
+  $("#freshC").textContent="Hoja leída a las "+hora(AT.cli);
+  const list=C.filter(c=>cliFiltro==="todos"||c["Estado comercial"]===cliFiltro);
+  if(!list.length){box.innerHTML=cardAviso("Sin clientes","Cuando Claude procese una web de la Cola, el negocio aparecerá aquí.");return}
+  box.innerHTML=list.map(c=>{const ps=proyectos().filter(p=>p["Cliente ID"]===c.ID);
+    return `<a class="card pcard" href="#c/${esc(c.ID)}" style="background:var(--panel)"><span class="id">${esc(c.ID)}</span><b style="font-size:1.05rem">${esc(c.Negocio)}</b><p class="hint">${esc([c.Sector,c.Municipio].filter(Boolean).join(" · "))}</p><div class="meta" style="margin-top:10px">${c["Estado comercial"]?`<span class="chip s-blue">${esc(c["Estado comercial"])}</span>`:""}${c.Prioridad?`<span class="chip s-${PRIO[c.Prioridad]||"gray"}">Prioridad ${esc(c.Prioridad)}</span>`:""}${ps.map(p=>`<span class="chip s-${COLOR[p.Estado]||"gray"}">${esc(p.Estado)}</span>`).join("")}</div></a>`}).join("");
+}
+function renderCliente(){
+  if(current!=="cliente")return;
+  const box=$("#cliDet");
+  if(!estadoCarga("cli",box,"el cliente"))return;
+  const c=cliById(openId);
+  if(!c){box.innerHTML=cardAviso("No encuentro este cliente","Puede que se haya cambiado su ID en la pestaña Clientes.");return}
+  const ps=proyectos().filter(p=>p["Cliente ID"]===c.ID);
+  const tel=c["Teléfono"];
+  const filas=[["Sector",c.Sector],["Municipio",c.Municipio],["Dirección",c["Dirección"]],["Teléfono",telOk(tel)?tel:(tel?"[revisa la celda en la hoja: muestra un error]":"")],["Email",c.Email],["Web actual",c["Web actual"]],["Google Maps",c["Google Maps"]],["Notas",c.Notas]].filter(f=>f[1]);
+  box.innerHTML=`<p class="hint" style="margin-top:6px">${esc(c.ID)}</p><h1 id="t-cl1">${esc(c.Negocio)}</h1><div class="meta" style="margin-top:10px">${c["Estado comercial"]?`<span class="chip s-blue">${esc(c["Estado comercial"])}</span>`:""}${c.Prioridad?`<span class="chip s-${PRIO[c.Prioridad]||"gray"}">Prioridad ${esc(c.Prioridad)}</span>`:""}</div>
+  <div class="grid dgrid" style="margin-top:16px"><div class="card"><h2>Ficha</h2><dl class="datos">${filas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${isUrl(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">Abrir ↗</a>`:conPendientes(v)}</dd>`).join("")}</dl></div>
+  <div class="card"><h2>Proyectos</h2>${ps.length?`<div class="list grid">${ps.map(p=>`<a class="pcard" href="#p/${esc(p.ID)}"><span class="id">${esc(p.ID)}</span><b>${esc(nombreP(p))}</b><div class="meta"><span class="chip s-${COLOR[p.Estado]||"gray"}">${esc(p.Estado)}</span>${p.Nivel?`<span class="chip">${esc(p.Nivel)}</span>`:""}</div></a>`).join("")}</div>`:'<p class="empty">Sin proyectos.</p>'}</div></div>`;
+}
+
+/* ===================== PATRONES ===================== */
+let patFiltro="todos";
+const MED={"Medido con código y vídeo":"green","Estimado a partir de capturas":"yellow","Pendiente de medir":"red"};
+const sectoresDe=x=>String(x["Sectores donde encaja"]||"").split(/,\s*/).map(s=>s.trim()).filter(Boolean);
+function renderPatrones(){
+  const box=$("#patList");
+  if(!estadoCarga("pat",box,"los patrones")){$("#patFilters").innerHTML="";return}
+  const P=D.pat;const secs=[...new Set(P.flatMap(sectoresDe))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("#patFilters").innerHTML=[["todos","Todos los sectores"],...secs.map(s=>[s,s])].map(([k,l])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${patFiltro===k}">${esc(l)}</button>`).join("");
+  $("#patFilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{patFiltro=b.dataset.f;renderPatrones()});
+  const list=P.filter(x=>patFiltro==="todos"||sectoresDe(x).includes(patFiltro));
+  if(!list.length){box.innerHTML=cardAviso("Sin patrones","No hay patrones para este sector todavía.");return}
+  box.innerHTML=list.map(x=>{const usado=proyectos().filter(p=>patronesDe(p).some(q=>pid(q.ID)===pid(x.ID)));const gh=linkGit(x["Archivo en GitHub"]);
+    return `<article class="card"><span class="id hint" style="font-weight:700">${esc(pid(x.ID).padStart(2,"0"))}</span><h2 style="margin:2px 0 8px">${esc(x["Patrón"])}</h2>
+    <div class="meta">${x.Tipo?`<span class="chip s-blue">${esc(x.Tipo)}</span>`:""}${x["Medición"]?`<span class="chip s-${MED[x["Medición"]]||"gray"}">${esc(x["Medición"])}</span>`:""}</div>
+    <p style="margin-top:10px;font-size:.92rem">${esc(x["Composición"])}</p>
+    <details style="margin-top:8px"><summary>Movimiento, móvil y versión sin movimiento</summary><dl class="datos" style="margin-top:6px"><dt>Movimiento</dt><dd>${esc(x["Movimiento (velocidad y curva)"]||"—")}</dd><dt>En móvil</dt><dd>${esc(x["Comportamiento en móvil"]||"—")}</dd><dt>Sin movimiento</dt><dd>${esc(x["Alternativa sin movimiento"]||"—")}</dd><dt>Tipografía</dt><dd>${esc(x["Tipografía"]||"—")}</dd><dt>Color</dt><dd>${esc(x["Color y fondos"]||"—")}</dd></dl></details>
+    <p class="hint" style="margin-top:8px">Sectores: ${esc(sectoresDe(x).join(", ")||"—")}</p>
+    ${usado.length?`<p class="hint">Usado en: ${usado.map(p=>`<a href="#p/${esc(p.ID)}">${esc(nombreP(p))}</a>`).join(", ")}</p>`:""}
+    ${gh?`<a class="btn btn-g" style="margin-top:10px" href="${esc(gh)}" target="_blank" rel="noopener">Ficha completa ↗</a>`:""}</article>`}).join("");
+}
+
+/* ===================== REVISIONES ===================== */
+let revMes=null;
+const COBRO={Pendiente:"yellow",Cobrado:"green","No aplica":"gray"};
+function renderRevisiones(){
+  const box=$("#revList");
+  if(!estadoCarga("rev",box,"las revisiones")){$("#revMeses").innerHTML="";$("#revResumen").innerHTML="";return}
+  const R=D.rev;$("#freshR").textContent="Hoja leída a las "+hora(AT.rev);
+  const meses=[...new Set([mesActual(),...R.map(r=>mesDe(r.Mes)).filter(Boolean)])].sort().reverse();
+  if(!revMes)revMes=mesActual();
+  $("#revMeses").innerHTML=meses.map(m=>`<button type="button" data-m="${esc(m)}" aria-pressed="${revMes===m}">${esc(nombreMes(m))}</button>`).join("");
+  $("#revMeses").querySelectorAll("button").forEach(b=>b.onclick=()=>{revMes=b.dataset.m;renderRevisiones()});
+  const list=R.filter(r=>mesDe(r.Mes)===revMes);
+  const c=s=>list.filter(r=>r["Cobro del mes"]===s).length;
+  $("#revResumen").innerHTML=`<span>Revisiones: <b>${list.length}</b></span><span>Cobro pendiente: <b>${c("Pendiente")}</b></span><span>Cobrado: <b>${c("Cobrado")}</b></span>`;
+  if(!list.length){box.innerHTML=cardAviso("Sin revisiones en "+nombreMes(revMes),"Las revisiones mensuales aparecen aquí cuando un cliente tiene mantenimiento. Las crea Claude en la pestaña Revisiones.");return}
+  box.innerHTML=list.map(r=>{const p=projById(r["Proyecto ID"]);
+    return `<article class="card"><span class="id hint" style="font-weight:700">${esc(r.ID)}</span><h2 style="margin:2px 0 8px">${p?`<a href="#p/${esc(p.ID)}">${esc(nombreP(p))}</a>`:esc(r["Proyecto ID"])}</h2>
+    <div class="meta"><span class="chip s-${r.Estado==="Reunión hecha"?"green":r.Estado==="Preparada"?"blue":"gray"}">${esc(r.Estado||"Por preparar")}</span><span class="chip s-${COBRO[r["Cobro del mes"]]||"gray"}">Cobro: ${esc(r["Cobro del mes"]||"—")}</span>${r["Plan contratado"]?`<span class="chip">${esc(r["Plan contratado"])}</span>`:""}</div>
+    <dl class="datos" style="margin-top:12px">${[["Cambios pedidos",r["Cambios pedidos"]],["Cambios hechos",r["Cambios hechos"]],["Salud técnica",r["Salud técnica"]],["Propuestas",r["Propuestas de mejora"]]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${conPendientes(v)}</dd>`).join("")}</dl>
+    ${r["Cobro del mes"]==="Pendiente"?`<div class="actions"><button class="btn btn-ok" data-cobrar="${esc(r.ID)}">Marcar como cobrado</button></div>`:""}
+    <div class="msg" id="rm-${esc(r.ID)}" role="status"></div></article>`}).join("");
+  box.querySelectorAll("[data-cobrar]").forEach(b=>b.onclick=e=>{const id=b.dataset.cobrar;guardarFila("rev","ID",id,{"Cobro del mes":"Cobrado","Actualizado":ahora()},e.currentTarget,document.getElementById("rm-"+id),"Cobro marcado como cobrado en la hoja.")});
+}
+
+/* ===================== HERRAMIENTAS ===================== */
+const TOOLS=[
+  {n:"Google Sheets",p:"Guarda todos los datos: Cola, clientes, proyectos, briefings, patrones y revisiones. Esta app lee y escribe aquí.",m:"Automática",live:true,fix:"Abre claude.ai → Ajustes → Conectores y comprueba que Google Sheets aparece como conectado (si pone «reconectar», púlsalo). Después recarga esta página."},
+  {n:"Google Drive",p:"Una carpeta por proyecto con tus fotos, el concepto y la copia final de la web.",m:"Automática",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta Google Drive. Si una carpeta no abre, revisa que el enlace de la columna «Carpeta Drive» sea correcto."},
+  {n:"GitHub",p:"Guarda el motor, las muestras y esta Centralita. La tarea programada lee siempre la última versión.",m:"Automática",s:"Conectado en Claude",cfg:true,fix:"Si la versión publicada no cambia tras una mejora, pide en el chat: «revisa que main está al día y republica el panel»."},
+  {n:"Playwright",p:"Hace las capturas y el vídeo del scroll en móvil y escritorio para que revises cada web.",m:"Automática",s:"Se usa en cada revisión",fix:"Si un proyecto llega a «Revisión Joan» sin capturas, pide en el chat: «repite las capturas y el vídeo de WSPRY-…»."},
+  {n:"GSAP · Lenis · Three.js",p:"Animaciones al hacer scroll, desplazamiento suave y escenas 3D de las webs Pro y Cinematográficas.",m:"Automática",s:"Se añade solo en cada web",fix:"No necesita nada tuyo: se incluye dentro de cada web. Si una web va lenta en tu móvil, dilo en «Pedir cambios»."},
+  {n:"TinyFish",p:"Visita webs y fichas de negocios para sacar datos reales (horarios, servicios, precios publicados).",m:"Automática",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta TinyFish. Mientras tanto Claude investiga con la búsqueda normal."},
+  {n:"Higgsfield",p:"Imágenes o vídeos con IA solo cuando faltan fotos reales, siempre marcados para sustituir.",m:"Manual",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta Higgsfield. Revisa también que te quedan créditos."},
+  {n:"Canva",p:"Piezas gráficas sueltas: logo provisional, tarjetas, imágenes para redes del cliente.",m:"Manual",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta Canva."},
+  {n:"Vercel",p:"Publicar la web definitiva en internet cuando el cliente acepte (nunca antes).",m:"Manual",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta Vercel. Publicar siempre lo decides tú."},
+  {n:"Make",p:"Automatizaciones futuras entre herramientas (avisos, formularios). Aún no se usa.",m:"Manual",s:"Conectado en Claude",fix:"En claude.ai → Ajustes → Conectores, reconecta Make."}
+];
+function renderHerramientas(){
+  let sheet;
+  if(!mcp)sheet=["red","Sin conexión: abre la Centralita desde claude.ai"];
+  else if(ERR.proy&&!D.proy)sheet=["red",txtErr(ERR.proy)];
+  else if(D.proy)sheet=["green","Funciona · última lectura "+hora(AT.proy)];
+  else sheet=["yellow","Comprobando…"];
+  const C={green:"var(--ok)",red:"var(--err)",yellow:"var(--warn)",gray:"var(--muted)"};
+  $("#tools").innerHTML=TOOLS.map((t,i)=>{const [col,txt]=t.live?sheet:["gray",t.s];
+    return `<div class="tool"><span class="nm">${esc(t.n)}</span><span class="hint" style="color:var(--text)">${esc(t.p)}</span><span><span class="chip">${esc(t.m)}</span></span><span><span class="dot" style="background:${C[col]}" aria-hidden="true"></span>${esc(txt)}</span>
+    <details${t.live&&col==="red"?" open":""}><summary>Qué hago si está en rojo</summary><p class="hint" style="color:var(--text)">${esc(t.fix)}</p></details></div>`}).join("");
+  const cfg=(D.cfg||[]).find(x=>x.Clave==="panel_commit_publicado");
+  $("#cfgLine").textContent=cfg&&cfg.Valor?`Versión de la Centralita publicada: ${String(cfg.Valor).slice(0,7)} (pestaña Config).`:"";
+}
+
+/* ===================== NUEVA WEB (Cola) ===================== */
 $("#sector").innerHTML+=TPL.map(t=>`<option value="${esc(t.n)}">${esc(t.n)}</option>`).join("");
 $("#url").addEventListener("input",e=>{const v=e.target.value.trim();const g=guess(v);
   $("#det").innerHTML=!v?"":g?`Sector probable: <b>${esc(g.n)}</b> (se confirma al investigar el negocio)`:`El sector se detectará al abrir su ficha de Google Maps.`;
@@ -565,24 +737,14 @@ $("#copy").addEventListener("click",async()=>{
 });
 const CHIPC={Pendiente:"yellow","En curso":"blue",Lista:"green",Revisar:"orange",Error:"red"};
 function renderCola(){
+  const box=$("#rows");
+  if(!mcp){box.innerHTML=`<p class="empty">Abre esta página en claude.ai para ver la Cola de tu hoja.</p>`;return}
+  if(ERR.cola&&!D.cola){box.innerHTML=`<p class="empty">${esc(txtErr(ERR.cola))}</p>`;return}
   if(!D.cola)return;
-  const rows=D.cola;
-  $("#rows").innerHTML=rows.length?rows.slice().reverse().slice(0,30).map(r=>`<div class="qitem"><span class="u">${isUrl(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u)}</a>`:esc(r.u)}</span><span class="chip s-${CHIPC[r.est]||"gray"}">${esc(r.est)}</span><span class="m">${esc([r.f,r.niv,r.sec].filter(Boolean).join(" · "))}${isUrl(r.m)?` · <a href="${esc(r.m)}" target="_blank" rel="noopener">Ver muestra</a>`:""}${r.p||r.n?`<br>${esc(r.p||r.n)}`:""}</span></div>`).join(""):`<p class="empty">La Cola está vacía. Pega el primer enlace arriba.</p>`;
-  $("#fresh").textContent="Actualizado "+hora(AT.cola);
-}
-let unCola=null;
-function watchCola(){
-  if(!mcp)return;if(unCola)unCola();
-  unCola=mcp.watchTool(SHEETS,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"},ev=>{
-    if(ev.type==="data"){hide($("#qmsg"));const p=ev.result.payload||{};const v=p.values||(p.content&&p.content.values)||[];
-      D.cola=v.slice(1).map(r=>({f:r[0],u:r[1],niv:r[2],est:r[5]||"Pendiente",sec:r[6],tpl:r[7],m:r[8],p:r[10],n:r[11]})).filter(r=>r.u);
-      AT.cola=ev.result.cache&&ev.result.cache.storedAt||Date.now();renderCola();if(current==="hoy")renderHoy()}
-    else{const code=ev.error&&ev.error.code;
-      if(DENY.includes(code)){D.cola=null;$("#rows").innerHTML=`<p class="empty">${esc(txtErr(ev.error,SHEETS))}</p>`+(code==="approval_required"?`<button class="btn btn-g" id="ask">Permitir acceso a la hoja</button>`:"");
-        if(code==="approval_required")$("#ask").onclick=async()=>{try{await mcp.callTool(SHEETS,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"});watchCola()}catch(e){show($("#qmsg"),"err",txtErr(e,SHEETS))}}}
-      else show($("#qmsg"),"info",txtErr(ev.error,SHEETS)+" Se muestran los últimos datos cargados.");
-    }
-  },{refetchInterval:60000});
+  const rows=D.cola.filter(r=>r["Enlace o negocio"]);
+  box.innerHTML=rows.length?rows.slice().reverse().slice(0,30).map(r=>{const u=r["Enlace o negocio"],est=r.Estado||"Pendiente",pm=String(r["Enlace muestra"]||"").match(/WSPRY-\d+/);
+    return `<div class="qitem"><span class="u">${isUrl(u)?`<a href="${esc(u.split(" ")[0])}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/\S+\s*/,"")||u)}</a>`:esc(u)}</span><span class="chip s-${CHIPC[est]||(/concepto/i.test(est)?"orange":"gray")}">${esc(est)}</span><span class="m">${esc([r["Fecha alta"],r.Nivel,r["Sector detectado"]].filter(Boolean).join(" · "))}${pm?` · <a href="#p/${pm[0]}">Ver proyecto ${pm[0]}</a>`:isUrl(r["Enlace muestra"])?` · <a href="${esc(r["Enlace muestra"])}" target="_blank" rel="noopener">Ver muestra</a>`:""}</span></div>`}).join(""):`<p class="empty">La Cola está vacía. Pega el primer enlace arriba.</p>`;
+  $("#fresh").textContent="Hoja leída a las "+hora(AT.cola);
 }
 $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -594,38 +756,31 @@ $("#f").addEventListener("submit",async e=>{
   const sec=$("#sector").value;const g=guess(u);
   const row=[f,u,$("#nivel").value,$("#obj").value||"Automático",$("#ref").value.trim(),"Pendiente",sec?(sec+($("#sector").dataset.touched?"":" (probable)")):(g?g.n+" (probable)":""),"","","","","Añadido desde la Centralita",f];
   try{
-    await mcp.callTool(SHEETS,"append_values",{spreadsheetId:SHEET,range:"Cola!A1",values:[row]});
+    await mcp.callTool(SRV,"append_values",{spreadsheetId:SHEET,range:"Cola!A1",values:[row]});
     show($("#msg"),"ok","Añadido a la Cola. En la próxima pasada Claude investigará el negocio y te dejará el concepto en «Hoy» para aprobar.");
     $("#url").value="";$("#ref").value="";$("#det").textContent="";$("#sector").value="";delete $("#sector").dataset.touched;
-    try{await mcp.invalidate(SHEETS,"get_values")}catch(_){}
-    watchCola();
+    await refrescar();
   }catch(err){
     const amb=["server_unavailable","upstream_error"].includes(err&&err.code);
-    show($("#msg"),"err",txtErr(err,SHEETS)+(amb?" Puede que la fila se haya añadido igualmente: revisa la lista antes de repetir.":""));
-    try{await mcp.invalidate(SHEETS,"get_values")}catch(_){}
+    show($("#msg"),"err",txtErr(err)+(amb?" Puede que la fila se haya añadido igualmente: revisa la lista antes de repetir.":""));
+    await refrescar();
   }finally{b.disabled=false;b.textContent="Añadir a la Cola"}
 });
 
 /* ===================== PLANTILLAS ===================== */
 $("#tpl").innerHTML=TPL.map(t=>`<article class="card tcard"><img src="miniaturas/${t.id}.jpg" alt="Vista previa de la plantilla ${esc(t.n)}" loading="lazy" width="640" height="400"><div class="b"><h2 style="margin:0 0 4px">${esc(t.n)}</h2><p>Acción principal por defecto: ${t.cta}</p><a href="plantillas/${t.id}.html" target="_blank" rel="noopener">Abrir vista previa →</a></div></article>`).join("");
 
-/* ===================== Render global y arranque ===================== */
+/* ===================== Arranque ===================== */
 function renderAll(){
-  const nb=$("#noNotion");
-  if(mcp&&!notionOk){nb.innerHTML="Notion aún no está conectado a la Centralita. Pide a Claude en el chat del proyecto: <b>«republica el panel declarando Notion»</b>. La Cola y las plantillas funcionan igual.";nb.classList.add("show")}else nb.classList.remove("show");
-  renderHoy();renderProyectos();renderDetalle(false);
+  avisoHoja();
+  const r={hoy:renderHoy,nueva:renderCola,proyectos:renderProyectos,detalle:renderDetalle,clientes:renderClientes,cliente:renderCliente,patrones:renderPatrones,revisiones:renderRevisiones,herramientas:renderHerramientas};
+  renderHoy();(r[current]||(()=>{}))();
 }
-route();renderAll();
+route();
 (async()=>{
   try{mcp=window.claude&&await window.claude.use("mcp")}catch(_){mcp=null}
-  if(!mcp){$("#noMcp").classList.add("show");$("#rows").innerHTML=`<p class="empty">Abre esta página en claude.ai para ver la Cola de tu hoja.</p>`;$("#add").disabled=true;renderAll();return}
-  try{
-    const lt=await mcp.listTools();
-    const s=(lt.servers||[]).find(x=>/notion/i.test(x.server));
-    if(s){NOTION=s.server;notionOk=true}
-  }catch(_){notionOk=true /* no se pudo listar: se intenta igualmente y los errores se muestran por sección */}
-  watchCola();
-  if(notionOk)["proy","brief","rev","pat"].forEach(watchNotion);
+  if(!mcp){$("#noMcp").classList.add("show");$("#add").disabled=true;renderAll();return}
+  Object.keys(TABS).forEach(watchTab);
   renderAll();
 })();
 </script>
