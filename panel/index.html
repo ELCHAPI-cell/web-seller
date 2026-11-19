@@ -5,166 +5,275 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centralita WEB SELLER</title>
 <style>
-:root{--bg:#0f1012;--panel:#17191c;--panel2:#1e2125;--line:#2a2e33;--text:#f1f1ee;--muted:#9ba1a8;--accent:#ff8a1f;--ok:#4cc38a;--warn:#f2c94c;--err:#ef5b5b;--info:#6aa7ff;--r:12px}
+:root{--bg:#0f1012;--panel:#17191c;--panel2:#1e2125;--line:#2a2e33;--text:#f1f1ee;--muted:#a3a9b0;--accent:#ff8a1f;--ok:#4cc38a;--warn:#f2c94c;--err:#ef5b5b;--info:#6aa7ff;--pur:#b48cff;--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,16,18,.92);backdrop-filter:blur(10px);z-index:10}
-.top{display:flex;align-items:center;gap:18px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,16,18,.95);z-index:10}
+.top{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#141414;font-style:normal;font-size:.8rem}
-nav{display:flex;gap:4px;margin-left:auto}
-nav a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:600;font-size:.92rem}
-nav a[aria-current="page"]{color:var(--text);background:var(--panel2)}
-main{padding:28px 0 80px}
-h1{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15}
-h2{font-size:1.15rem;margin-bottom:14px}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs a{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:8px;font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center;gap:6px}
+nav.tabs a[aria-current="page"]{color:var(--text);background:var(--panel2)}
+nav.tabs .ic{display:none}
+.badge{background:var(--accent);color:#141414;border-radius:999px;font-size:.7rem;font-weight:800;padding:0 6px;line-height:18px;min-width:18px;text-align:center}
+.badge:empty{display:none}
+@media(max-width:760px){
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:rgba(18,19,22,.98);border-top:1px solid var(--line);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:20}
+  nav.tabs a{flex:1;flex-direction:column;gap:2px;font-size:.7rem;padding:6px 2px;min-height:52px;justify-content:center;position:relative}
+  nav.tabs .ic{display:block;font-size:1.15rem;line-height:1}
+  nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px)}
+  main{padding-bottom:110px!important}
+}
+main{padding:24px 0 80px}
+h1{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15}
+h2{font-size:1.1rem;margin-bottom:12px;line-height:1.3}
+h3{font-size:.95rem;margin-bottom:6px}
 .sub{color:var(--muted);margin-top:6px;max-width:70ch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(4,1fr);margin:22px 0}
-.stat b{display:block;font-size:1.8rem;line-height:1.1}
-.stat span{color:var(--muted);font-size:.85rem}
-@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}nav a{padding:8px}}
-form .row{display:grid;gap:12px;grid-template-columns:2.2fr 1fr 1fr}
-@media(max-width:820px){form .row{grid-template-columns:1fr}}
-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:600}
-input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;font:inherit}
-input::placeholder{color:#6d737a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:14px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;font:inherit;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7a8087}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--text);font-weight:500;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--accent)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
 .btn-p{background:var(--accent);color:#141414}
+.btn-ok{background:var(--ok);color:#0d1a13}
 .btn-g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.actions .btn{flex:1 1 100%}}
 .hint{font-size:.85rem;color:var(--muted)}
-.detect{margin-top:12px;font-size:.88rem;color:var(--muted)}
-.detect b{color:var(--text)}
-.msg{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.9rem;display:none}
+.msg{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.9rem;display:none;white-space:pre-line}
 .msg.show{display:block}
 .msg.ok{background:rgba(76,195,138,.12);color:#9fe3c2}
-.msg.err{background:rgba(239,91,91,.12);color:#ffb1b1}
-.msg.info{background:rgba(106,167,255,.12);color:#bcd6ff}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-td.url{max-width:360px;word-break:break-word}
-.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
-.c-Pendiente{background:rgba(242,201,76,.15);color:var(--warn)}
-.c-En{background:rgba(106,167,255,.15);color:var(--info)}
-.c-Lista{background:rgba(76,195,138,.15);color:var(--ok)}
-.c-Revisar{background:rgba(255,138,31,.15);color:var(--accent)}
-.c-Error{background:rgba(239,91,91,.15);color:var(--err)}
-.tablewrap{overflow-x:auto}
+.msg.err{background:rgba(239,91,91,.12);color:#ffb9b9}
+.msg.info{background:rgba(106,167,255,.12);color:#c3dbff}
+.banner{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:8px;margin-top:16px;font-size:.9rem;display:none}
+.banner.show{display:block}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap;background:var(--panel2);color:var(--muted)}
+.s-gray{background:rgba(155,161,168,.14);color:#c4c9ce}
+.s-yellow{background:rgba(242,201,76,.15);color:var(--warn)}
+.s-orange{background:rgba(255,138,31,.16);color:var(--accent)}
+.s-blue{background:rgba(106,167,255,.15);color:var(--info)}
+.s-purple{background:rgba(180,140,255,.16);color:var(--pur)}
+.s-green{background:rgba(76,195,138,.15);color:var(--ok)}
+.s-red{background:rgba(239,91,91,.15);color:var(--err)}
+.view{display:none}.view.on{display:block}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em}
 .fresh{font-size:.8rem;color:var(--muted)}
-.empty{color:var(--muted);text-align:center;padding:30px}
-.tpl{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.empty{color:var(--muted);padding:14px 0;font-size:.92rem}
+.pend{background:rgba(242,201,76,.18);color:#ffe28a;padding:0 3px;border-radius:3px}
+
+/* ---- Hoy ---- */
+.today{grid-template-columns:repeat(2,1fr);margin-top:20px}
+@media(max-width:760px){.today{grid-template-columns:1fr}}
+.tcardH{display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--line)}
+.tcardH.c-orange{border-top-color:var(--accent)}.tcardH.c-yellow{border-top-color:var(--warn)}.tcardH.c-purple{border-top-color:var(--pur)}.tcardH.c-blue{border-top-color:var(--info)}
+.tcardH .n{font-size:2.4rem;font-weight:800;line-height:1}
+.tcardH .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tcardH ul{list-style:none;display:grid;gap:6px}
+.tcardH li a,.tcardH li span{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel2);border-radius:8px;text-decoration:none;font-size:.92rem;min-height:44px;align-items:center}
+.tcardH li a:hover{background:#262a2f}
+.tcardH .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:520px){.tcardH .btn{align-self:stretch}}
+.statusline{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+.statusline b{color:var(--text)}
+
+/* ---- Nueva web ---- */
+form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:820px){form .row{grid-template-columns:1fr}}
+.detect{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.detect b{color:var(--text)}
+.qlist{display:grid;gap:8px}
+.qitem{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;background:var(--panel2);border-radius:10px}
+.qitem .u{word-break:break-word;font-weight:600}
+.qitem .m{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+
+/* ---- Proyectos ---- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:16px -2px 4px;scrollbar-width:thin}
+.filters button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--text);color:#141414;border-color:var(--text)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(205px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;margin-top:8px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:120px}
+.col h2{font-size:.88rem;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.col .list{display:grid;gap:8px}
+.pcard{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
+.pcard:hover{border-color:#3a3f45}
+.pcard b{display:block;line-height:1.3}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcard .chip{background:var(--panel)}
+@media(max-width:760px){.board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}.col.vacia{display:none}}
+
+/* ---- Detalle ---- */
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-weight:600;min-height:44px}
+.dgrid{grid-template-columns:1.25fr 1fr;align-items:start;margin-top:16px}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dgrid>.grid{display:contents}#detInfo{order:1}#detDecide{order:2}#detBrief{order:3}#detLinks{order:4}}
+.kv{display:grid;gap:14px}
+.kv .t{white-space:pre-line;word-break:break-word}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.decide{border:1px solid rgba(255,138,31,.45)}
+.formgrid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.formgrid .full{grid-column:1/-1}
+@media(max-width:700px){.formgrid{grid-template-columns:1fr}}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+
+/* ---- Plantillas / ayuda ---- */
+.tpl{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .tcard{overflow:hidden;padding:0}
-.tcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.tcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line);background:var(--panel2)}
 .tcard .b{padding:14px 16px}
 .tcard .b p{color:var(--muted);font-size:.85rem}
-.tcard .b a{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent);text-decoration:none}
+.tcard .b a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:none}
 .steps{counter-reset:s;display:grid;gap:12px}
 .steps li{list-style:none;counter-increment:s;padding-left:44px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent)}
-.view{display:none}.view.on{display:block}
-.banner{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:8px;margin-top:16px;font-size:.9rem;display:none}
-.banner.show{display:block}
-code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.88em}
+.legend p{margin-bottom:10px}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
-  <div class="logo"><i>WS</i>Centralita WEB SELLER</div>
-  <nav aria-label="Secciones">
-    <a href="#cola" data-v="cola">Cola</a>
-    <a href="#plantillas" data-v="plantillas">Plantillas</a>
-    <a href="#ayuda" data-v="ayuda">Cómo funciona</a>
+  <div class="logo"><i>WS</i>Centralita</div>
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#hoy" data-v="hoy"><span class="ic" aria-hidden="true">◎</span>Hoy<span class="badge" id="bHoy"></span></a>
+    <a href="#nueva" data-v="nueva"><span class="ic" aria-hidden="true">＋</span>Nueva web</a>
+    <a href="#proyectos" data-v="proyectos"><span class="ic" aria-hidden="true">▦</span>Proyectos</a>
+    <a href="#plantillas" data-v="plantillas"><span class="ic" aria-hidden="true">▤</span>Plantillas</a>
+    <a href="#ayuda" data-v="ayuda"><span class="ic" aria-hidden="true">?</span>Cómo va</a>
   </nav>
 </div></header>
 
 <main class="wrap">
-<!-- ===================== COLA ===================== -->
-<section class="view" id="v-cola" aria-labelledby="t-cola">
-  <h1 id="t-cola">Pega un enlace y la web se construye sola</h1>
-  <p class="sub">Web actual del cliente, ficha de Google Maps o nombre + ciudad. El encargo entra en la cola de tu hoja de leads y la tarea automática lo construye en su siguiente pasada.</p>
+<div class="banner" id="noMcp">Esta vista no puede conectar con Notion ni con tu hoja de Google. Ábrela desde claude.ai con tu sesión iniciada para ver tus datos. Mientras tanto puedes usar <b>Nueva web → Copiar pedido para el chat</b>.</div>
+<div class="banner" id="noNotion"></div>
 
-  <div class="banner" id="noMcp">Esta vista no puede conectar con tu hoja de Google ahora mismo. Ábrela desde claude.ai con tu sesión iniciada. Mientras tanto, usa <b>Copiar pedido para el chat</b> y pégalo en el proyecto WEB SELLER: se construye al momento.</div>
+<!-- ===================== HOY ===================== -->
+<section class="view" id="v-hoy" aria-labelledby="t-hoy">
+  <h1 id="t-hoy">Lo que te espera hoy</h1>
+  <p class="sub" id="hoySub">Cada tarjeta es algo que solo puedes decidir tú. Lo demás lo hace Claude solo.</p>
+  <div class="grid today" id="hoyCards"></div>
+  <div class="statusline" id="hoyStatus"></div>
+</section>
 
-  <form class="card" id="f" style="margin-top:20px" novalidate>
-    <div class="row">
-      <div><label for="url">Enlace o negocio *</label><input id="url" required placeholder="https://… · enlace de Google Maps · Peluquería Ana, Cornellà" autocomplete="off"></div>
-      <div><label for="nivel">Nivel</label><select id="nivel"><option>Pro</option><option>Esencial</option><option>Cinematográfica 3D</option></select></div>
-      <div><label for="obj">Objetivo</label><select id="obj"><option value="">Automático (según sector)</option><option>Reservas</option><option>WhatsApp</option><option>Llamadas</option><option>Catálogo</option><option>Pedidos</option></select></div>
-    </div>
-    <div style="margin-top:12px"><label for="ref">Web de referencia (opcional)</label><input id="ref" placeholder="Una web que te guste para este cliente"></div>
+<!-- ===================== NUEVA WEB ===================== -->
+<section class="view" id="v-nueva" aria-labelledby="t-nueva">
+  <h1 id="t-nueva">Nueva web</h1>
+  <p class="sub">Pega la web actual del cliente, su ficha de Google Maps o «nombre + ciudad». Entra en la Cola y, en la siguiente pasada (cada hora, 8–22 h), Claude investiga el negocio y te prepara el concepto para aprobar. No se construye nada sin tu visto bueno.</p>
+
+  <form class="card" id="f" style="margin-top:18px" novalidate>
+    <div><label for="url">Enlace o negocio *</label><input id="url" required placeholder="https://… · Google Maps · Peluquería Ana, Cornellà" autocomplete="off"></div>
     <p class="detect" id="det" aria-live="polite"></p>
-    <div class="actions">
-      <button class="btn btn-p" type="submit" id="add">Añadir a la cola</button>
-      <button class="btn btn-g" type="button" id="copy">Copiar pedido para el chat</button>
-      <span class="hint">Cola = automático (tarea programada). Chat = inmediato.</span>
+    <div class="row" style="margin-top:12px">
+      <div><label for="sector">Sector</label><select id="sector"><option value="">Detectar automáticamente</option></select></div>
+      <div><label for="obj">Objetivo de la web</label><select id="obj"><option value="">Automático (según sector)</option><option>Reservas</option><option>WhatsApp</option><option>Llamadas</option><option>Catálogo</option><option>Pedidos</option></select></div>
+      <div><label for="nivel">Nivel</label><select id="nivel"><option>Pro</option><option>Esencial</option><option>Cinematográfica 3D</option></select></div>
     </div>
+    <div style="margin-top:12px"><label for="ref">Web de referencia (opcional)</label><input id="ref" placeholder="Una web cuyo estilo te guste para este cliente" autocomplete="off"></div>
+    <div class="actions">
+      <button class="btn btn-p" type="submit" id="add">Añadir a la Cola</button>
+      <button class="btn btn-g" type="button" id="copy">Copiar pedido para el chat</button>
+    </div>
+    <p class="hint" style="margin-top:8px">Cola = automático, en la próxima pasada. Chat = al momento, pegándolo en el proyecto WEB SELLER.</p>
     <div class="msg" id="msg" role="status"></div>
   </form>
 
-  <div class="grid stats">
-    <div class="card stat"><b id="sP">–</b><span>Pendientes</span></div>
-    <div class="card stat"><b id="sC">–</b><span>En curso</span></div>
-    <div class="card stat"><b id="sL">–</b><span>Listas</span></div>
-    <div class="card stat"><b id="sR">–</b><span>Revisar / error</span></div>
-  </div>
-
-  <div class="card">
+  <div class="card" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-      <h2>Encargos</h2>
-      <span class="fresh" id="fresh"></span>
+      <h2>En la Cola</h2><span class="fresh" id="fresh"></span>
     </div>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Fecha</th><th>Negocio</th><th>Estado</th><th>Sector · plantilla</th><th>Muestra</th><th>Pendientes</th></tr></thead>
-      <tbody id="rows"><tr><td colspan="6" class="empty">Cargando la cola…</td></tr></tbody>
-    </table></div>
+    <div class="qlist" id="rows"><p class="empty">Cargando la Cola…</p></div>
     <div class="msg" id="qmsg" role="status"></div>
+  </div>
+</section>
+
+<!-- ===================== PROYECTOS ===================== -->
+<section class="view" id="v-proyectos" aria-labelledby="t-proy">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <h1 id="t-proy">Proyectos</h1><span class="fresh" id="freshP"></span>
+  </div>
+  <p class="sub">Una ficha por web. El estado dice quién tiene la pelota: tú o Claude.</p>
+  <div class="filters" role="group" aria-label="Filtrar por estado" id="filters"></div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- ===================== DETALLE ===================== -->
+<section class="view" id="v-detalle" aria-labelledby="t-det">
+  <a class="back" href="#proyectos">← Proyectos</a>
+  <div id="detHead"></div>
+  <div class="grid dgrid">
+    <div class="grid">
+      <div class="card" id="detInfo"></div>
+      <div class="card" id="detBrief"></div>
+    </div>
+    <div class="grid">
+      <div class="card decide" id="detDecide"></div>
+      <div class="card" id="detLinks"></div>
+    </div>
   </div>
 </section>
 
 <!-- ===================== PLANTILLAS ===================== -->
 <section class="view" id="v-plantillas" aria-labelledby="t-tpl">
-  <h1 id="t-tpl">Biblioteca de plantillas</h1>
-  <p class="sub">10 plantillas propias (diseño nuestro, sin código de terceros). Las vistas previas usan datos de ejemplo: los huecos en amarillo se rellenan con datos reales de cada cliente.</p>
-  <div class="grid tpl" id="tpl" style="margin-top:22px"></div>
+  <h1 id="t-tpl">Plantillas de partida</h1>
+  <p class="sub">El motor de datos y estructura (SEO, horarios, acción principal). Sirven para muestras rápidas de nivel Esencial; en Pro y Cinematográfica cada web tiene su propia dirección visual.</p>
+  <div class="grid tpl" id="tpl" style="margin-top:20px"></div>
 </section>
 
 <!-- ===================== AYUDA ===================== -->
 <section class="view" id="v-ayuda" aria-labelledby="t-ayuda">
   <h1 id="t-ayuda">Cómo funciona</h1>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:22px">
-    <div class="card"><h2>Flujo automático</h2><ol class="steps">
-      <li>Pegas el enlace aquí → se añade una fila en la pestaña <b>Cola</b> de tu hoja de leads con estado <b>Pendiente</b>.</li>
-      <li>La tarea programada revisa la cola cada hora (de 8:00 a 22:00) y coge hasta 2 encargos por pasada.</li>
-      <li>Investiga el negocio (web, Google Maps, redes), detecta el sector y elige la plantilla.</li>
-      <li>Rellena la plantilla solo con datos verificados; lo dudoso queda marcado en amarillo.</li>
-      <li>Control de calidad (móvil, enlaces, datos, accesibilidad), publica la muestra privada y la guarda en Drive.</li>
-      <li>Actualiza la fila: estado <b>Lista</b>, enlace de la muestra y lista de pendientes.</li>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px">
+    <div class="card"><h2>El camino de una web</h2><ol class="steps">
+      <li><b>Tú</b> pegas el enlace en <b>Nueva web</b>. Entra en la Cola de la hoja de leads.</li>
+      <li><b>Claude</b> (tarea programada, cada hora de 8 a 22 h) investiga el negocio, prepara los datos, propone el concepto visual y crea el proyecto en Notion: <b>Concepto para aprobar</b>.</li>
+      <li><b>Tú</b> rellenas el briefing (lo que pidió el cliente, fotos, lo que no quieres…) y pulsas <b>Aprobar concepto</b> o <b>Pedir cambios</b>.</li>
+      <li><b>Claude</b> lee el briefing y construye la web con su diseño propio: <b>En construcción</b>.</li>
+      <li><b>Claude</b> hace capturas y vídeo en móvil y escritorio: <b>Revisión Joan</b>.</li>
+      <li><b>Tú</b> pulsas <b>Aprobación final</b> → Claude la entrega como muestra privada y copia en Drive: <b>Entregada</b>.</li>
     </ol></div>
-    <div class="card"><h2>Estados</h2>
-      <p><span class="chip c-Pendiente">Pendiente</span> en cola, sin empezar</p><br>
-      <p><span class="chip c-En">En curso</span> se está construyendo</p><br>
-      <p><span class="chip c-Lista">Lista</span> muestra publicada, lista para enseñar</p><br>
-      <p><span class="chip c-Revisar">Revisar</span> necesita una decisión tuya (p. ej. dos negocios con el mismo nombre)</p><br>
-      <p><span class="chip c-Error">Error</span> no se pudo completar; el motivo está en Notas</p>
+    <div class="card legend"><h2>Estados de un proyecto</h2>
+      <p><span class="chip s-gray">Análisis</span> Claude está investigando</p>
+      <p><span class="chip s-yellow">Briefing pendiente</span> falta información tuya</p>
+      <p><span class="chip s-orange">Concepto para aprobar</span> te toca decidir</p>
+      <p><span class="chip s-blue">En construcción</span> Claude la está construyendo</p>
+      <p><span class="chip s-purple">Revisión Joan</span> te toca revisarla</p>
+      <p><span class="chip s-green">Entregada / Publicada</span> terminada</p>
+      <p><span class="chip s-red">Pausada</span> en espera</p>
     </div>
-    <div class="card"><h2>Reglas que no se saltan</h2>
-      <p class="hint" style="font-size:.92rem">Nada inventado: ni reseñas, ni precios, ni horarios. Las muestras son privadas hasta que el cliente acepte. Nunca se copia código, texto ni fotos de otras webs. Lo pendiente se marca <code>[POR VERIFICAR: …]</code> o <code>[PENDIENTE CLIENTE: …]</code>.</p>
+    <div class="card"><h2>Lo que esta app nunca hace</h2>
+      <p class="hint" style="font-size:.92rem">No publica webs, no envía nada a clientes y no borra datos. Solo lee y escribe en tu Notion y en tu hoja de leads, y siempre te confirma qué ha guardado.</p>
+      <h2 style="margin-top:16px">Reglas de las webs</h2>
+      <p class="hint" style="font-size:.92rem">Nada inventado: ni reseñas, ni precios, ni horarios. Lo dudoso se marca <span class="pend">[POR VERIFICAR]</span>. Muestras privadas hasta que el cliente acepte. Nunca se copia código, texto ni fotos de otras webs.</p>
     </div>
   </div>
 </section>
 </main>
 
 <script>
-const SHEET = "17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM";
-const SERVER = "Google Sheets";
-const TPL = [
+/* ===================== Configuración ===================== */
+const SHEET="17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM";
+const SHEETS="Google Sheets";
+let NOTION="Notion"; // se confirma al arrancar con listTools()
+const DS={
+  proy:"collection://41d2fdc7-19cd-8125-b94c-000bf4a3a0cb",
+  brief:"collection://41d2fdc7-19cd-814c-95e7-000bb9d4d8e4",
+  rev:"collection://41d2fdc7-19cd-81b8-a20c-000b73c81de9",
+  pat:"collection://41d2fdc7-19cd-8198-934e-000b35a1e4bc"
+};
+const BRIEF_DS_ID="41d2fdc7-19cd-814c-95e7-000bb9d4d8e4";
+const T_Q="notion-query-data-sources", T_UPD="notion-update-page", T_NEW="notion-create-pages";
+const FORM_URL="https://www.notion.so/41d2fdc719cd81538f2fdc84e4658a04?v=41d2fdc719cd8168a1a4000cf5a2d6ed";
+const ESTADOS=[
+  ["Análisis","gray"],["Briefing pendiente","yellow"],["Concepto para aprobar","orange"],["En construcción","blue"],
+  ["Revisión Joan","purple"],["Entregada","green"],["Publicada","green"],["Pausada","red"]];
+const COLOR=Object.fromEntries(ESTADOS);
+const TPL=[
   {id:"taller-mecanico",n:"Taller mecánico",cta:"Llamadas",k:["taller","mecanic","mecánic","auto repair","automoción","automocion","neumátic","motor","itv","chapa"]},
   {id:"peluqueria",n:"Peluquería",cta:"Reservas",k:["peluquer","perruquer","hair","estilist","salon","beauty"]},
   {id:"barberia",n:"Barbería",cta:"Reservas",k:["barber"]},
@@ -177,102 +286,347 @@ const TPL = [
   {id:"clinica",n:"Clínica dental / fisioterapia",cta:"Reservas",k:["dental","dentist","odontolog","fisio","physio","clínica","clinica","podolog","psicolog","estétic"]}
 ];
 const ORDER=["barberia","peluqueria","aluminio","carpinteria","fontaneria-electricidad","ferreteria","clinica","reformas","restauracion","taller-mecanico"];
+
+/* ===================== Utilidades ===================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
+const isUrl=s=>/^https?:\/\//i.test(String(s||"").trim());
 function guess(t){t=(t||"").toLowerCase();for(const id of ORDER){const x=TPL.find(z=>z.id===id);if(x.k.some(k=>t.includes(k)))return x}return null}
-
-/* ---------- vistas ---------- */
-function route(){const v=(location.hash||"#cola").slice(1);const ok=["cola","plantillas","ayuda"].includes(v)?v:"cola";
-  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+ok));
-  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});}
-addEventListener("hashchange",route);route();
-
-/* ---------- plantillas ---------- */
-$("#tpl").innerHTML=TPL.map(t=>`<article class="card tcard"><img src="miniaturas/${t.id}.jpg" alt="Vista previa de la plantilla ${esc(t.n)}" loading="lazy"><div class="b"><h2 style="margin:0 0 4px">${esc(t.n)}</h2><p>Acción principal por defecto: ${t.cta}</p><a href="plantillas/${t.id}.html" target="_blank" rel="noopener">Abrir vista previa →</a></div></article>`).join("");
-
-/* ---------- detección en vivo ---------- */
-$("#url").addEventListener("input",e=>{const v=e.target.value.trim();const g=guess(v);
-  $("#det").innerHTML=!v?"":g?`Plantilla probable: <b>${esc(g.n)}</b> (se confirma al investigar el negocio)`:`El sector se detectará al abrir su ficha de Google Maps.`});
-
 function show(el,cls,text){el.className="msg show "+cls;el.textContent=text}
-function pedidoTexto(){return `WEB: ${$("#url").value.trim()}\nNIVEL: ${$("#nivel").value}\nOBJETIVO: ${$("#obj").value||"(automático según sector)"}\nREFERENCIA: ${$("#ref").value.trim()||"(la eliges tú)"}`}
+function hide(el){el.className="msg"}
+const hora=ts=>new Date(ts).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
 
+/* Lectura tolerante de filas de Notion (modo "rows": valores planos en texto) */
+function txt(v){
+  if(v==null)return "";
+  if(typeof v==="string"){ if(/^\[.*\]$/s.test(v.trim())){try{const a=JSON.parse(v);if(Array.isArray(a))return a.map(txt).join(", ")}catch(_){}} return v.replace(/\[([^\]]*)\]\((?:https?:\/\/)?[^)]*\)/g,"$1"); }
+  if(typeof v==="number"||typeof v==="boolean")return String(v);
+  if(Array.isArray(v))return v.map(txt).filter(Boolean).join(", ");
+  return txt(v.name??v.plain_text??v.text??v.title??v.content??v.start??v.url??"");
+}
+const chk=v=>v===true||v==="__YES__"||v==="Yes"||v==="true";
+function arr(v){
+  if(v==null||v==="")return [];
+  if(Array.isArray(v))return v.map(x=>typeof x==="string"?x:(x.url||x.id||txt(x)));
+  if(typeof v==="string"){const s=v.trim();if(s.startsWith("[")){try{return arr(JSON.parse(s))}catch(_){}}return [s]}
+  return [txt(v)];
+}
+const hexId=s=>{const m=String(s||"").replace(/-/g,"").match(/[0-9a-f]{32}/i);return m?m[0].toLowerCase():""};
+const fecha=(r,name)=>r["date:"+name+":start"]||(r[name]&&typeof r[name]==="object"?r[name].start:r[name])||"";
+function rowsOf(payload){
+  const p=payload||{};const list=p.results||p.rows||p.data||(Array.isArray(p)?p:[]);
+  return list.map(r=>{const o=Object.assign({},r.properties||r);o._url=r.url||o.url||r.id||"";o._id=hexId(o._url);return o});
+}
+const projName=p=>txt(p["Proyecto"])||"(sin nombre)";
+
+/* ===================== Rutas ===================== */
+const VIEWS=["hoy","nueva","proyectos","plantillas","ayuda"];
+let current="hoy", openId=null;
+function route(){
+  const h=decodeURIComponent((location.hash||"#hoy").slice(1));
+  if(h.startsWith("p/")){current="detalle";openId=h.slice(2)}
+  else{current=VIEWS.includes(h)?h:"hoy";openId=null}
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+current));
+  const tab=current==="detalle"?"proyectos":current;
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(current==="detalle")renderDetalle(true);
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* ===================== Estado de datos ===================== */
+const D={proy:null,brief:null,rev:null,pat:null,cola:null};
+const ERR={};const AT={};
+let mcp=null, notionOk=false;
+const unw={};
+
+const MSG=srv=>({
+  needs_reauth:`Tu conexión con ${srv} ha caducado. Vuelve a conectarla en claude.ai → Ajustes → Conectores.`,
+  server_not_connected:`${srv} no está conectado en tu cuenta. Añádelo en claude.ai → Ajustes → Conectores.`,
+  selection_required:`Tienes más de un conector de ${srv}: elige cuál usar en el aviso de Claude.`,
+  not_in_manifest:`Esta página aún no tiene permiso para usar ${srv}. Pide en el chat del proyecto: «republica el panel declarando Notion».`,
+  blocked_by_policy:`Tu organización bloquea esta acción de ${srv}.`,
+  approval_required:`Hace falta tu aprobación para que la página use ${srv}. Pulsa «Permitir» y acepta el aviso de Claude.`,
+  server_unavailable:`${srv} no responde ahora mismo. Inténtalo en unos segundos.`,
+  tool_error:`${srv} no aceptó la operación.`
+});
+function txtErr(e,srv){const m=MSG(srv||(e&&e.server)||"el conector");return m[e&&e.code]||("No se pudo completar: "+((e&&e.message)||"error desconocido")+".")}
+const DENY=["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required"];
+
+function watchNotion(key){
+  if(!mcp||!notionOk)return;
+  if(unw[key])unw[key]();
+  const input={data:{mode:"rows",data_source_url:DS[key],limit:100}};
+  unw[key]=mcp.watchTool(NOTION,T_Q,input,ev=>{
+    if(ev.type==="data"){D[key]=rowsOf(ev.result.payload);AT[key]=ev.result.cache&&ev.result.cache.storedAt||Date.now();delete ERR[key]}
+    else{ERR[key]=ev.error;if(DENY.includes(ev.error&&ev.error.code))D[key]=null}
+    renderAll();
+  },{refetchInterval:60000});
+}
+async function permitirNotion(btn){
+  btn.disabled=true;
+  try{const r=await mcp.callTool(NOTION,T_Q,{data:{mode:"rows",data_source_url:DS.proy,limit:100}});D.proy=rowsOf(r.payload);AT.proy=Date.now();delete ERR.proy;["brief","rev","pat"].forEach(watchNotion)}
+  catch(e){ERR.proy=e}
+  finally{btn.disabled=false;renderAll()}
+}
+
+/* Escribir en Notion: confirma, avisa y refresca */
+async function escribir(tool,input,btn,msgEl,okText){
+  if(!mcp||!notionOk){show(msgEl,"info","Sin conexión con Notion en esta vista: no se ha guardado nada.");return false}
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Guardando…";
+  try{
+    await mcp.callTool(NOTION,tool,input);
+    show(msgEl,"ok",okText);
+    try{await mcp.invalidate(NOTION,T_Q)}catch(_){}
+    return true;
+  }catch(e){
+    const amb=["server_unavailable","upstream_error"].includes(e&&e.code);
+    show(msgEl,"err",txtErr(e,NOTION)+(amb?" Puede que se haya guardado igualmente: espera un minuto y revisa la ficha antes de repetir.":"")+(e&&e.code==="tool_error"&&e.message?"\nDetalle: "+e.message:""));
+    try{await mcp.invalidate(NOTION,T_Q)}catch(_){}
+    return false;
+  }finally{btn.disabled=false;btn.textContent=old}
+}
+
+/* ===================== HOY ===================== */
+function renderHoy(){
+  const box=$("#hoyCards");
+  if(!mcp){box.innerHTML=cardAviso("Sin conexión","Abre la Centralita desde claude.ai para ver lo que te espera.");$("#bHoy").textContent="";$("#hoyStatus").innerHTML="";return}
+  if(!notionOk||ERR.proy&&!D.proy){box.innerHTML=cardNotionError();bindPermitir();return}
+  if(!D.proy){box.innerHTML=`<div class="card"><p class="empty">Cargando desde Notion…</p></div>`;return}
+  const P=D.proy, B=D.brief||[], R=D.rev||[];
+  const conc=P.filter(p=>txt(p.Estado)==="Concepto para aprobar");
+  const rev=P.filter(p=>txt(p.Estado)==="Revisión Joan");
+  const brief=B.filter(b=>txt(b.Estado)==="Nuevo");
+  const mes=new Date().toISOString().slice(0,7);
+  const revis=R.filter(r=>txt(r.Estado)==="Por preparar"&&String(fecha(r,"Mes")).startsWith(mes));
+  const byId=Object.fromEntries(P.map(p=>[p._id,p]));
+  const projOfBrief=b=>byId[hexId(arr(b.Proyecto)[0])];
+  const projOfRev=r=>byId[hexId(arr(r.Proyecto)[0])];
+  const cards=[
+    {c:"orange",t:"Conceptos para aprobar",d:"Claude ha preparado la idea visual. Apruébala o pide cambios.",items:conc.map(p=>({n:projName(p),h:"#p/"+p._id,x:txt(p.Nivel)})),btn:conc.length?["Revisar el primero","#p/"+conc[0]._id]:null,err:null},
+    {c:"yellow",t:"Briefings sin rellenar",d:"Fichas de briefing en estado «Nuevo»: completa lo que pidió el cliente y las fotos.",items:brief.map(b=>{const p=projOfBrief(b);return {n:txt(b.Negocio)||(p?projName(p):"(sin nombre)"),h:p?"#p/"+p._id:b._url,ext:!p}}),btn:brief.length?["Rellenar el primero",(projOfBrief(brief[0])?"#p/"+projOfBrief(brief[0])._id:brief[0]._url)]:null,err:ERR.brief},
+    {c:"purple",t:"Webs para revisar",d:"Construidas y con capturas. Dales el visto bueno final.",items:rev.map(p=>({n:projName(p),h:"#p/"+p._id,x:txt(p.Nivel)})),btn:rev.length?["Revisar la primera","#p/"+rev[0]._id]:null,err:null},
+    {c:"blue",t:"Revisiones de este mes",d:"Revisiones mensuales «Por preparar» de "+new Date().toLocaleDateString("es-ES",{month:"long"})+".",items:revis.map(r=>{const p=projOfRev(r);return {n:txt(r["Revisión"])||(p?projName(p):"(sin nombre)"),h:r._url,ext:true,x:txt(r["Cobro del mes"])}}),btn:null,err:ERR.rev}
+  ];
+  const total=conc.length+brief.length+rev.length+revis.length;
+  $("#bHoy").textContent=total||"";
+  $("#hoySub").textContent=total?`Tienes ${total} ${total===1?"cosa":"cosas"} esperando una decisión tuya.`:"Nada pendiente por tu parte. Claude sigue trabajando con la Cola.";
+  box.innerHTML=cards.map(c=>`<article class="card tcardH c-${c.c}">
+    <div class="row1"><div><h2 style="margin:0">${esc(c.t)}</h2><p class="hint">${esc(c.d)}</p></div><span class="n">${c.err?"!":c.items.length}</span></div>
+    ${c.err?`<p class="msg show err">${esc(txtErr(c.err,NOTION))}</p>`:c.items.length?`<ul>${c.items.slice(0,4).map(i=>`<li><a href="${esc(i.h)}"${i.ext?' target="_blank" rel="noopener"':""}><span>${esc(i.n)}</span><span class="hint">${esc(i.x||"")}${i.ext?" ↗":" →"}</span></a></li>`).join("")}${c.items.length>4?`<li class="hint">y ${c.items.length-4} más</li>`:""}</ul>`:`<p class="empty">Nada por aquí.</p>`}
+    ${c.btn?`<a class="btn btn-p" href="${esc(c.btn[1])}">${esc(c.btn[0])}</a>`:""}
+  </article>`).join("");
+  const cola=D.cola||[];const enCola=cola.filter(r=>r.est==="Pendiente").length;
+  const cuenta=s=>P.filter(p=>txt(p.Estado)===s).length;
+  $("#hoyStatus").innerHTML=`<span>En la Cola: <b>${D.cola?enCola:"–"}</b></span><span>En análisis: <b>${cuenta("Análisis")}</b></span><span>En construcción: <b>${cuenta("En construcción")}</b></span><span>Entregadas: <b>${cuenta("Entregada")+cuenta("Publicada")}</b></span><span class="fresh">Actualizado ${hora(AT.proy||Date.now())}</span>`;
+}
+const cardAviso=(t,d)=>`<div class="card"><h2>${esc(t)}</h2><p class="hint">${esc(d)}</p></div>`;
+function cardNotionError(){
+  const e=ERR.proy;const code=e&&e.code;
+  const t=!notionOk?"La Centralita aún no puede leer Notion":"No se pudo leer Notion";
+  const d=!notionOk?"Pide a Claude en el chat del proyecto: «republica el panel declarando Notion». Hasta entonces, Nueva web y Plantillas funcionan igual.":txtErr(e,NOTION);
+  return `<div class="card" style="grid-column:1/-1"><h2>${esc(t)}</h2><p class="hint">${esc(d)}</p>${code==="approval_required"?`<div class="actions"><button class="btn btn-p" data-permitir>Permitir acceso a Notion</button></div>`:""}</div>`;
+}
+function bindPermitir(){document.querySelectorAll("[data-permitir]").forEach(b=>b.onclick=()=>permitirNotion(b))}
+
+/* ===================== PROYECTOS ===================== */
+let filtro="activos";
+const ACTIVOS=["Análisis","Briefing pendiente","Concepto para aprobar","En construcción","Revisión Joan"];
+function renderFiltros(){
+  const P=D.proy||[];const n=s=>P.filter(p=>txt(p.Estado)===s).length;
+  const opts=[["activos","En marcha",P.filter(p=>ACTIVOS.includes(txt(p.Estado))).length],["todos","Todos",P.length],...ESTADOS.map(([s])=>[s,s,n(s)])];
+  $("#filters").innerHTML=opts.map(([k,l,c])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${filtro===k}">${esc(l)} · ${c}</button>`).join("");
+  $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;renderProyectos()});
+}
+function renderProyectos(){
+  if(!mcp||!notionOk||(ERR.proy&&!D.proy)){$("#filters").innerHTML="";$("#board").innerHTML=mcp?cardNotionError():cardAviso("Sin conexión","Abre la Centralita desde claude.ai para ver tus proyectos.");bindPermitir();return}
+  if(!D.proy){$("#board").innerHTML=`<div class="card"><p class="empty">Cargando proyectos…</p></div>`;return}
+  renderFiltros();
+  $("#freshP").textContent="Actualizado "+hora(AT.proy);
+  const cols=ESTADOS.map(e=>e[0]).filter(s=>filtro==="todos"||(filtro==="activos"?ACTIVOS.includes(s):s===filtro));
+  const P=D.proy;
+  if(!P.length){$("#board").innerHTML=cardAviso("Aún no hay proyectos","Cuando Claude procese una web de la Cola, aparecerá aquí en «Concepto para aprobar».");return}
+  $("#board").innerHTML=cols.map(s=>{const list=P.filter(p=>txt(p.Estado)===s);
+    return `<section class="col${list.length?"":" vacia"}" aria-label="${esc(s)}"><h2><span class="chip s-${COLOR[s]}">${esc(s)}</span><span class="hint">${list.length}</span></h2>
+    <div class="list">${list.length?list.map(p=>`<a class="pcard" href="#p/${p._id}"><b>${esc(projName(p))}</b><div class="meta">${txt(p.Nivel)?`<span class="chip">${esc(txt(p.Nivel))}</span>`:""}${txt(p.Objetivo)?`<span class="chip">${esc(txt(p.Objetivo))}</span>`:""}${txt(p.Pendientes)?`<span class="chip s-yellow">Pendientes</span>`:""}</div></a>`).join(""):`<p class="empty">Vacío</p>`}</div></section>`}).join("");
+}
+
+/* ===================== DETALLE ===================== */
+let detOpened=null, briefSinDatos=false;
+function briefDe(p){
+  const B=D.brief||[];const ids=arr(p.Briefings).map(hexId);
+  const m=B.filter(b=>ids.includes(b._id)||arr(b.Proyecto).map(hexId).includes(p._id));
+  return m.sort((a,b)=>String(b.createdTime||"").localeCompare(String(a.createdTime||"")))[0]||null;
+}
+function patronesDe(p){
+  const ids=arr(p["Patrones usados"]).map(hexId);const PT=D.pat||[];
+  return ids.map(id=>PT.find(x=>x._id===id)).filter(Boolean);
+}
+function conPendientes(s){return esc(s).replace(/\[(POR VERIFICAR|PENDIENTE CLIENTE)[^\]]*\]/g,m=>`<span class="pend">${m}</span>`)}
+function renderDetalle(force){
+  if(current!=="detalle")return;
+  const p=(D.proy||[]).find(x=>x._id===openId);
+  if(!p){$("#detHead").innerHTML=`<h1 id="t-det">Proyecto</h1><p class="sub">${D.proy?"No encuentro este proyecto. Puede que se haya renombrado o archivado.":(mcp&&notionOk?"Cargando…":"Sin conexión con Notion en esta vista.")}</p>`;["#detInfo","#detBrief","#detDecide","#detLinks"].forEach(s=>$(s).innerHTML="");return}
+  const est=txt(p.Estado);
+  $("#detHead").innerHTML=`<h1 id="t-det" style="margin-top:6px">${esc(projName(p))}</h1><div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="chip s-${COLOR[est]||"gray"}">${esc(est||"Sin estado")}</span>${txt(p.Nivel)?`<span class="chip">${esc(txt(p.Nivel))}</span>`:""}${txt(p.Objetivo)?`<span class="chip">Objetivo: ${esc(txt(p.Objetivo))}</span>`:""}${chk(p["Aprobación concepto"])?`<span class="chip s-green">Concepto aprobado</span>`:""}${chk(p["Aprobación final"])?`<span class="chip s-green">Aprobación final</span>`:""}</div>`;
+  const pats=patronesDe(p);
+  $("#detInfo").innerHTML=`<div class="kv">
+    <div><h2>Concepto visual</h2><div class="t">${txt(p["Concepto visual"])?conPendientes(txt(p["Concepto visual"])):'<span class="hint">Claude aún no ha escrito el concepto.</span>'}</div></div>
+    <div><h3>Pendientes</h3><div class="t">${txt(p.Pendientes)?conPendientes(txt(p.Pendientes)):'<span class="hint">Nada pendiente.</span>'}</div></div>
+    <div><h3>Patrones elegidos</h3>${pats.length?`<div class="links">${pats.map(x=>`<a class="chip s-blue" href="${esc(x._url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(txt(x["Patrón"]))}${txt(x.Tipo)?" · "+esc(txt(x.Tipo)):""}</a>`).join("")}</div>`:`<span class="hint">${arr(p["Patrones usados"]).length?arr(p["Patrones usados"]).length+" patrón(es) enlazado(s)":"Sin patrones elegidos todavía."}</span>`}</div>
+  </div>`;
+  const L=[["Muestra","Muestra (artefacto)"],["Carpeta de Drive","Carpeta Drive"],["Capturas y vídeo","Capturas y vídeo QA"]];
+  $("#detLinks").innerHTML=`<h2>Enlaces</h2><div class="links">${L.map(([n,k])=>isUrl(p[k])?`<a class="btn btn-g" href="${esc(p[k])}" target="_blank" rel="noopener">${n} ↗</a>`:`<span class="chip">${n}: aún no</span>`).join("")}<a class="btn btn-g" href="${esc(p._url)}" target="_blank" rel="noopener">Abrir en Notion ↗</a></div>`;
+  renderDecide(p,est);
+  const dirty=$("#bform")&&$("#bform").dataset.dirty;
+  if(force||detOpened!==p._id||(briefSinDatos&&D.brief&&!dirty)){renderBrief(p);detOpened=p._id}
+}
+function renderDecide(p,est){
+  const ap=chk(p["Aprobación concepto"]), fin=chk(p["Aprobación final"]);
+  let h=`<h2>Tu decisión</h2>`;
+  if(!ap){h+=`<p class="hint">Si el concepto te convence, apruébalo: Claude empezará a construir. Si no, explica qué cambiarías.</p>
+    <div class="actions"><button class="btn btn-ok" id="bAprobar">Aprobar concepto</button></div>
+    <div style="margin-top:14px"><label for="cambios">Pedir cambios</label><textarea id="cambios" placeholder="Ej.: menos oscuro, que se vean más las fotos del local, quitar el vídeo…"></textarea></div>
+    <div class="actions"><button class="btn btn-g" id="bCambios">Enviar cambios</button></div>`}
+  else h+=`<p class="hint">Concepto aprobado. ${est==="En construcción"?"Claude lo está construyendo.":""}</p>`;
+  if(ap&&!fin){h+=`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><h3>Aprobación final</h3><p class="hint">${est==="Revisión Joan"?"Revisa la muestra y las capturas. Si está lista, dale el visto bueno: Claude la entregará como muestra privada y copia en Drive.":"Estará disponible cuando la web llegue a «Revisión Joan»."}</p><div class="actions"><button class="btn btn-ok" id="bFinal"${est==="Revisión Joan"?"":" disabled"}>Aprobación final</button></div></div>`}
+  if(fin)h+=`<p class="hint" style="margin-top:8px">Aprobación final dada. Claude se encarga de la entrega.</p>`;
+  h+=`<div class="msg" id="dmsg" role="status"></div>`;
+  const keep=$("#cambios")&&$("#cambios").value;
+  $("#detDecide").innerHTML=h;
+  if(keep&&$("#cambios"))$("#cambios").value=keep;
+  const m=$("#dmsg");
+  if($("#bAprobar"))$("#bAprobar").onclick=async e=>{
+    await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Aprobación concepto":"__YES__","Estado":"En construcción"}},e.currentTarget,m,"Concepto aprobado. El proyecto pasa a «En construcción» y Claude lo construirá con tu briefing.");
+  };
+  if($("#bCambios"))$("#bCambios").onclick=async e=>{
+    const t=$("#cambios").value.trim();if(!t){show(m,"err","Escribe primero qué cambios quieres.");$("#cambios").focus();return}
+    const f=new Date().toLocaleDateString("es-ES");const prev=txt(p.Pendientes);
+    const nuevo=(prev?prev+"\n\n":"")+`Cambios pedidos por Joan (${f}): ${t}`;
+    if(await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Pendientes":nuevo}},e.currentTarget,m,"Cambios guardados en «Pendientes». Claude los tendrá en cuenta en su siguiente pasada."))$("#cambios").value="";
+  };
+  if($("#bFinal"))$("#bFinal").onclick=async e=>{
+    await escribir(T_UPD,{page_id:p._id,command:"update_properties",properties:{"Aprobación final":"__YES__"}},e.currentTarget,m,"Aprobación final guardada. Claude hará la entrega (muestra privada + Drive) y la pasará a «Entregada».");
+  };
+}
+const BF=[
+  ["Lo que pidió el cliente","ta","Lo que el cliente te dijo que quiere"],
+  ["Información nueva del negocio","ta","Horarios, servicios, teléfono nuevo… (solo datos confirmados)"],
+  ["Mis observaciones","ta","Lo que tú ves del negocio y del cliente"],
+  ["Sensación que quiero transmitir","ta","Ej.: cercano y artesanal, moderno y rápido…"],
+  ["Lo que NO quiero","ta","Colores, estilos o cosas a evitar"],
+  ["Webs de referencia","ta","Enlaces de webs que te gusten (una por línea)"],
+  ["Enlace a carpeta de imágenes","url","https://drive.google.com/…"]
+];
+function renderBrief(p){
+  briefSinDatos=!D.brief;
+  const b=briefDe(p);
+  const val=k=>b?txt(b[k]):"";
+  $("#detBrief").innerHTML=`<h2>Briefing</h2><p class="hint" style="margin-bottom:14px">${b?`Ficha guardada en Notion · estado <b>${esc(txt(b.Estado)||"—")}</b>.`:"Aún no hay briefing para este proyecto. Al guardar se crea en la base Briefings, enlazado a este proyecto."}</p>
+  <form id="bform" class="formgrid" novalidate>
+    ${BF.map(([k,t,ph],i)=>`<div class="${t==="ta"&&i<2?"full":""}${t==="url"?" full":""}"><label for="bf${i}">${esc(k)}</label>${t==="ta"?`<textarea id="bf${i}" placeholder="${esc(ph)}">${esc(val(k))}</textarea>`:`<input id="bf${i}" type="url" inputmode="url" placeholder="${esc(ph)}" value="${esc(val(k))}">`}</div>`).join("")}
+    <div class="full"><label class="check"><input type="checkbox" id="bfFotos"${b&&chk(b["Las fotos son del cliente y puede usarlas"])?" checked":""}> Las fotos son del cliente y puede usarlas</label></div>
+    <div class="full actions" style="margin-top:0"><button class="btn btn-p" type="submit" id="bGuardar">Guardar briefing</button><a class="btn btn-g" href="${esc(b?b._url:FORM_URL)}" target="_blank" rel="noopener">Subir fotos y archivos en Notion ↗</a></div>
+    <p class="hint full">Los archivos (pack de imágenes, logos, vídeos) se adjuntan en Notion, en el campo «Pack de imágenes y archivos». Desde aquí puedes pegar el enlace a una carpeta de Drive.</p>
+    <div class="msg full" id="bmsg" role="status"></div>
+  </form>`;
+  $("#bform").oninput=()=>$("#bform").dataset.dirty="1";
+  $("#bform").onsubmit=async e=>{
+    e.preventDefault();const m=$("#bmsg");
+    if(!D.brief){show(m,"info","Todavía estoy leyendo los briefings de Notion. Espera unos segundos y vuelve a pulsar Guardar (así no se crea una ficha repetida).");return}
+    const props={};BF.forEach(([k],i)=>{props[k]=$("#bf"+i).value.trim()});
+    const u=props["Enlace a carpeta de imágenes"];
+    if(u&&!isUrl(u)){show(m,"err","El enlace a la carpeta debe empezar por https://");$("#bf6").focus();return}
+    if(!u)props["Enlace a carpeta de imágenes"]=null;
+    props["Las fotos son del cliente y puede usarlas"]=$("#bfFotos").checked?"__YES__":"__NO__";
+    const btn=$("#bGuardar");
+    const bb=briefDe(p);
+    let ok;
+    if(bb){ok=await escribir(T_UPD,{page_id:bb._id,command:"update_properties",properties:props},btn,m,"Briefing guardado en Notion.")}
+    else{
+      const create=Object.assign({"Negocio":projName(p),"Estado":"Nuevo","Proyecto":[p._id]},props);
+      Object.keys(create).forEach(k=>{if(create[k]===null||create[k]==="")delete create[k]});
+      ok=await escribir(T_NEW,{parent:{type:"data_source_id",data_source_id:BRIEF_DS_ID},pages:[{properties:create}]},btn,m,"Briefing creado en Notion y enlazado al proyecto.");
+    }
+  };
+}
+
+/* ===================== NUEVA WEB (Cola en Google Sheets) ===================== */
+$("#sector").innerHTML+=TPL.map(t=>`<option value="${esc(t.n)}">${esc(t.n)}</option>`).join("");
+$("#url").addEventListener("input",e=>{const v=e.target.value.trim();const g=guess(v);
+  $("#det").innerHTML=!v?"":g?`Sector probable: <b>${esc(g.n)}</b> (se confirma al investigar el negocio)`:`El sector se detectará al abrir su ficha de Google Maps.`;
+  if(g&&!$("#sector").dataset.touched)$("#sector").value=g.n;});
+$("#sector").addEventListener("change",e=>e.target.dataset.touched="1");
+function pedidoTexto(){return `WEB: ${$("#url").value.trim()}\nSECTOR: ${$("#sector").value||"(detectar)"}\nNIVEL: ${$("#nivel").value}\nOBJETIVO: ${$("#obj").value||"(automático según sector)"}\nREFERENCIA: ${$("#ref").value.trim()||"(la eliges tú)"}`}
 $("#copy").addEventListener("click",async()=>{
   if(!$("#url").value.trim()){show($("#msg"),"err","Escribe primero el enlace o el negocio.");$("#url").focus();return}
   try{await navigator.clipboard.writeText(pedidoTexto());show($("#msg"),"ok","Pedido copiado. Pégalo en el chat del proyecto WEB SELLER.")}
   catch(e){show($("#msg"),"info","No se pudo copiar automáticamente. Copia este texto:\n"+pedidoTexto())}
 });
-
-/* ---------- conexión con Google Sheets ---------- */
-let mcp=null, unwatch=null;
-const MSG={
-  needs_reauth:"Tu conexión con Google Sheets ha caducado. Vuelve a conectarla en claude.ai → Ajustes → Conectores.",
-  server_not_connected:"Google Sheets no está conectado en tu cuenta. Añádelo en claude.ai → Ajustes → Conectores.",
-  selection_required:"Tienes más de un conector de Google Sheets: elige cuál usar en el aviso de Claude.",
-  not_in_manifest:"Esta página no tiene permiso para usar Google Sheets en esta vista.",
-  blocked_by_policy:"Tu organización bloquea esta acción de Google Sheets.",
-  approval_required:"Hace falta tu aprobación para que la página use Google Sheets. Pulsa de nuevo el botón y acepta el aviso.",
-  server_unavailable:"Google Sheets no responde ahora mismo. Inténtalo en unos segundos."
-};
-const txtErr=e=>MSG[e&&e.code]||("No se pudo completar: "+((e&&e.message)||"error desconocido"));
-
-function render(values,cache){
-  const rows=(values||[]).slice(1).map((r,i)=>({i,f:r[0],u:r[1],niv:r[2],est:r[5]||"Pendiente",sec:r[6],tpl:r[7],m:r[8],p:r[10],n:r[11]})).filter(r=>r.u);
-  const c=s=>rows.filter(r=>r.est===s).length;
-  $("#sP").textContent=c("Pendiente");$("#sC").textContent=c("En curso");$("#sL").textContent=c("Lista");$("#sR").textContent=c("Revisar")+c("Error");
-  $("#rows").innerHTML=rows.length?rows.reverse().map(r=>{
-    const isUrl=/^https?:\/\//.test(r.u||"");const mUrl=/^https?:\/\//.test(r.m||"");
-    return `<tr><td>${esc(r.f)}</td><td class="url">${isUrl?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u)}</a>`:esc(r.u)}</td>
-      <td><span class="chip c-${esc((r.est||"").split(" ")[0])}">${esc(r.est)}</span></td>
-      <td>${esc(r.sec||"—")}${r.tpl?`<br><span class="hint">${esc(r.tpl)}</span>`:""}</td>
-      <td>${mUrl?`<a href="${esc(r.m)}" target="_blank" rel="noopener">Ver muestra</a>`:"—"}</td>
-      <td class="hint">${esc(r.p||r.n||"")}</td></tr>`}).join(""):`<tr><td colspan="6" class="empty">La cola está vacía. Pega el primer enlace arriba.</td></tr>`;
-  const t=cache&&cache.storedAt?new Date(cache.storedAt):new Date();
-  $("#fresh").textContent="Actualizado "+t.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+const CHIPC={Pendiente:"yellow","En curso":"blue",Lista:"green",Revisar:"orange",Error:"red"};
+function renderCola(){
+  if(!D.cola)return;
+  const rows=D.cola;
+  $("#rows").innerHTML=rows.length?rows.slice().reverse().slice(0,30).map(r=>`<div class="qitem"><span class="u">${isUrl(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u)}</a>`:esc(r.u)}</span><span class="chip s-${CHIPC[r.est]||"gray"}">${esc(r.est)}</span><span class="m">${esc([r.f,r.niv,r.sec].filter(Boolean).join(" · "))}${isUrl(r.m)?` · <a href="${esc(r.m)}" target="_blank" rel="noopener">Ver muestra</a>`:""}${r.p||r.n?`<br>${esc(r.p||r.n)}`:""}</span></div>`).join(""):`<p class="empty">La Cola está vacía. Pega el primer enlace arriba.</p>`;
+  $("#fresh").textContent="Actualizado "+hora(AT.cola);
 }
-
-function watch(){
-  if(!mcp)return;
-  if(unwatch)unwatch();
-  unwatch=mcp.watchTool(SERVER,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"},ev=>{
-    if(ev.type==="data"){$("#qmsg").className="msg";const p=ev.result.payload||{};render(p.values||(p.content&&p.content.values)||[],ev.result.cache)}
+let unCola=null;
+function watchCola(){
+  if(!mcp)return;if(unCola)unCola();
+  unCola=mcp.watchTool(SHEETS,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"},ev=>{
+    if(ev.type==="data"){hide($("#qmsg"));const p=ev.result.payload||{};const v=p.values||(p.content&&p.content.values)||[];
+      D.cola=v.slice(1).map(r=>({f:r[0],u:r[1],niv:r[2],est:r[5]||"Pendiente",sec:r[6],tpl:r[7],m:r[8],p:r[10],n:r[11]})).filter(r=>r.u);
+      AT.cola=ev.result.cache&&ev.result.cache.storedAt||Date.now();renderCola();if(current==="hoy")renderHoy()}
     else{const code=ev.error&&ev.error.code;
-      if(["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required"].includes(code)){
-        $("#rows").innerHTML=`<tr><td colspan="6" class="empty">${esc(txtErr(ev.error))}</td></tr>`;
-        if(code==="approval_required"){$("#rows").innerHTML+=`<tr><td colspan="6" class="empty"><button class="btn btn-g" id="ask">Permitir acceso a la hoja</button></td></tr>`;
-          $("#ask").onclick=async()=>{try{const r=await mcp.callTool(SERVER,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"});render((r.payload||{}).values||[],r.cache)}catch(e){show($("#qmsg"),"err",txtErr(e))}}}
-      } else show($("#qmsg"),"info",txtErr(ev.error)+" Se muestran los últimos datos cargados.");
+      if(DENY.includes(code)){D.cola=null;$("#rows").innerHTML=`<p class="empty">${esc(txtErr(ev.error,SHEETS))}</p>`+(code==="approval_required"?`<button class="btn btn-g" id="ask">Permitir acceso a la hoja</button>`:"");
+        if(code==="approval_required")$("#ask").onclick=async()=>{try{await mcp.callTool(SHEETS,"get_values",{spreadsheetId:SHEET,range:"Cola!A1:M500"});watchCola()}catch(e){show($("#qmsg"),"err",txtErr(e,SHEETS))}}}
+      else show($("#qmsg"),"info",txtErr(ev.error,SHEETS)+" Se muestran los últimos datos cargados.");
     }
   },{refetchInterval:60000});
 }
-
 $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
   const u=$("#url").value.trim();
   if(!u){show($("#msg"),"err","Escribe el enlace o el nombre del negocio.");$("#url").focus();return}
   if(!mcp){show($("#msg"),"info","Sin conexión a la hoja en esta vista. Usa «Copiar pedido para el chat».");return}
   const b=$("#add");b.disabled=true;b.textContent="Añadiendo…";
-  const now=new Date();const f=now.toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"});
-  const g=guess(u);
-  const row=[f,u,$("#nivel").value,$("#obj").value||"Automático",$("#ref").value.trim(),"Pendiente",g?g.n+" (probable)":"","","","","","Añadido desde la centralita",f];
+  const f=new Date().toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"});
+  const sec=$("#sector").value;const g=guess(u);
+  const row=[f,u,$("#nivel").value,$("#obj").value||"Automático",$("#ref").value.trim(),"Pendiente",sec?(sec+($("#sector").dataset.touched?"":" (probable)")):(g?g.n+" (probable)":""),"","","","","Añadido desde la Centralita",f];
   try{
-    await mcp.callTool(SERVER,"append_values",{spreadsheetId:SHEET,range:"Cola!A1",values:[row]});
-    show($("#msg"),"ok","Añadido a la cola. La tarea automática lo construirá en su siguiente pasada (cada hora, 8:00–22:00). ¿Lo quieres ya? Usa «Copiar pedido para el chat».");
-    $("#url").value="";$("#ref").value="";$("#det").textContent="";
-    try{await mcp.invalidate(SERVER,"get_values")}catch(_){}
-    watch();
+    await mcp.callTool(SHEETS,"append_values",{spreadsheetId:SHEET,range:"Cola!A1",values:[row]});
+    show($("#msg"),"ok","Añadido a la Cola. En la próxima pasada Claude investigará el negocio y te dejará el concepto en «Hoy» para aprobar.");
+    $("#url").value="";$("#ref").value="";$("#det").textContent="";$("#sector").value="";delete $("#sector").dataset.touched;
+    try{await mcp.invalidate(SHEETS,"get_values")}catch(_){}
+    watchCola();
   }catch(err){
     const amb=["server_unavailable","upstream_error"].includes(err&&err.code);
-    show($("#msg"),"err",txtErr(err)+(amb?" Puede que la fila se haya añadido igualmente: revisa la tabla antes de repetir.":""));
-    try{await mcp.invalidate(SERVER,"get_values")}catch(_){}
-  }finally{b.disabled=false;b.textContent="Añadir a la cola"}
+    show($("#msg"),"err",txtErr(err,SHEETS)+(amb?" Puede que la fila se haya añadido igualmente: revisa la lista antes de repetir.":""));
+    try{await mcp.invalidate(SHEETS,"get_values")}catch(_){}
+  }finally{b.disabled=false;b.textContent="Añadir a la Cola"}
 });
 
+/* ===================== PLANTILLAS ===================== */
+$("#tpl").innerHTML=TPL.map(t=>`<article class="card tcard"><img src="miniaturas/${t.id}.jpg" alt="Vista previa de la plantilla ${esc(t.n)}" loading="lazy" width="640" height="400"><div class="b"><h2 style="margin:0 0 4px">${esc(t.n)}</h2><p>Acción principal por defecto: ${t.cta}</p><a href="plantillas/${t.id}.html" target="_blank" rel="noopener">Abrir vista previa →</a></div></article>`).join("");
+
+/* ===================== Render global y arranque ===================== */
+function renderAll(){
+  const nb=$("#noNotion");
+  if(mcp&&!notionOk){nb.innerHTML="Notion aún no está conectado a la Centralita. Pide a Claude en el chat del proyecto: <b>«republica el panel declarando Notion»</b>. La Cola y las plantillas funcionan igual.";nb.classList.add("show")}else nb.classList.remove("show");
+  renderHoy();renderProyectos();renderDetalle(false);
+}
+route();renderAll();
 (async()=>{
   try{mcp=window.claude&&await window.claude.use("mcp")}catch(_){mcp=null}
-  if(!mcp){$("#noMcp").classList.add("show");$("#rows").innerHTML=`<tr><td colspan="6" class="empty">Abre esta página en claude.ai para ver la cola de tu hoja.</td></tr>`;$("#add").disabled=true;return}
-  watch();
+  if(!mcp){$("#noMcp").classList.add("show");$("#rows").innerHTML=`<p class="empty">Abre esta página en claude.ai para ver la Cola de tu hoja.</p>`;$("#add").disabled=true;renderAll();return}
+  try{
+    const lt=await mcp.listTools();
+    const s=(lt.servers||[]).find(x=>/notion/i.test(x.server));
+    if(s){NOTION=s.server;notionOk=true}
+  }catch(_){notionOk=true /* no se pudo listar: se intenta igualmente y los errores se muestran por sección */}
+  watchCola();
+  if(notionOk)["proy","brief","rev","pat"].forEach(watchNotion);
+  renderAll();
 })();
 </script>
 </body>
