@@ -35,7 +35,8 @@ No se usa Supabase ni otra base de datos: Notion ya es la base de datos.
 4. **Patrones**: galería de la Biblioteca de patrones (tipo, sectores, medición) con filtro por sector.
 5. **Clientes**: lista con estado comercial y prioridad; ficha con sus proyectos.
 6. **Revisiones**: mes en curso, cobro pendiente/cobrado.
-7. **Cómo funciona**: el flujo en 6 pasos (ya existe; actualízalo al flujo de CLAUDE.md).
+7. **Herramientas**: tabla con cada herramienta (Notion, Google Sheets/Drive, GitHub, Vercel, Higgsfield, Canva, TinyFish, Make, GSAP/Lenis/Three.js, Playwright), para qué sirve, si es automática o manual y su estado. El estado de Notion y Sheets se comprueba en vivo (una lectura de prueba: verde si responde, rojo con el motivo si no); el resto se muestra como "conectado en Claude" o "se añade solo en cada web". Botón "Qué hago si está en rojo" con el paso exacto.
+8. **Cómo funciona**: el flujo en 6 pasos (ya existe; actualízalo al flujo de CLAUDE.md).
 
 ## Reglas
 - Móvil primero (Joan también lo mirará desde el móvil): todo usable a 375 px, botones de 44 px mínimo.
