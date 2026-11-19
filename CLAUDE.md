@@ -35,6 +35,9 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 5. **Muestras privadas** (`muestra_privada: true` → noindex y aviso de propuesta). En artefactos de Claude: `mapa_modo: "enlace"` (los iframes externos y las imágenes remotas no cargan).
 6. Antes de dar algo por bueno: `shots.py` en verde, contraste legible, navegación con teclado.
 
+## Referencias de diseño
+Antes de mejorar una plantilla, lee su fila en `docs/referencias.md` (referencia principal, patrón a aplicar y plan B). Solo patrones: nunca código, textos ni imágenes de esas webs. Si añades o cambias una referencia, actualiza también la hoja "Referencias" de Drive con el conector de Google Sheets.
+
 ## Cómo añadir un sector
 Copia una entrada de `SECTORES` en `sectores.py`, cambia paleta/tipos/claves, añade su ilustración en `ART` si hace falta, añade su ejemplo en `gen_ejemplos.py`, añádelo a la lista `prioridad` de `detectar_sector()` y a `TPL` en `panel/index.html`. Prueba en local; al terminar se sube solo y la Action regenera el panel.
 
