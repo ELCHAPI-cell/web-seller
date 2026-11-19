@@ -6,7 +6,7 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 - **Al abrir Claude Code** en esta carpeta, un hook (`.claude/settings.json`, SessionStart) trae lo último de GitHub.
 - **Al terminar cada respuesta**, el hook Stop ejecuta `scripts/autosync.sh`: guarda los cambios, trae lo último y sube a GitHub (rama `main`). Joan nunca tiene que hacer commit ni push.
 - **En GitHub**, una Action (`.github/workflows/build.yml`) se dispara cuando cambian `plantillas/` o `scripts/`: regenera datos de ejemplo, vistas previas, `panel/plantillas` y `panel/miniaturas`, revisa móvil y escritorio, y guarda el resultado en el repositorio.
-- **La tarea programada de Claude** ("WEB SELLER — procesar cola de webs", cada hora de 8 a 22 h) clona este repositorio en cada pasada (siempre la última versión), vuelve a publicar el panel si `panel/` cambió y, para cada fila nueva de la Cola, solo investiga, prepara `datos.json` y el concepto visual y crea el proyecto en Notion. **No construye el diseño final** (eso pasa por la aprobación de Joan).
+- **La tarea programada de Claude** ("WEB SELLER — procesar cola de webs", cada hora de 8 a 22 h) clona este repositorio en cada pasada (siempre la última versión), vuelve a publicar el panel si `panel/` cambió y, para cada fila nueva de la Cola, solo investiga, prepara `datos.json` y el concepto visual y crea el proyecto en la hoja (pestaña Proyectos). **No construye el diseño final** (eso pasa por la aprobación de Joan).
 - Si `autosync.sh` avisa de un error (no puede subir o hay conflicto), resuélvelo tú: explica a Joan qué ha pasado en una frase y arréglalo.
 
 ## Primera vez en un Mac (hazlo tú si falta algo; Joan solo aprueba)
@@ -35,11 +35,11 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 5. **Muestras privadas** (`muestra_privada: true` → noindex y aviso de propuesta). En artefactos de Claude: `mapa_modo: "enlace"` (los iframes externos y las imágenes remotas no cargan).
 6. Antes de dar algo por bueno: `shots.py` en verde, contraste legible, navegación con teclado.
 7. **Dirección visual propia en cada web.** No uses una plantilla visual genérica como resultado final. Cada web tiene una dirección visual basada en el negocio, su público, su objetivo y las referencias aportadas. El objetivo NO es añadir productos ni contenido nuevo: es cambiar por completo cómo se ve la web del cliente (más atractiva, dinámica e interactiva) con sus datos reales.
-8. **Concepto antes de programar.** Presenta a Joan el concepto visual, la estructura de la página, la paleta, la tipografía, la propuesta de portada y las animaciones previstas (qué se mueve, cómo y en qué momento del scroll). Sin su aprobación (casilla "Aprobación concepto" del proyecto en Notion) no se construye el diseño final.
+8. **Concepto antes de programar.** Presenta a Joan el concepto visual, la estructura de la página, la paleta, la tipografía, la propuesta de portada y las animaciones previstas (qué se mueve, cómo y en qué momento del scroll). Sin su aprobación (columna "Aprobación concepto" = SÍ en la pestaña Proyectos) no se construye el diseño final.
 9. **Nada de bloques repetidos.** Evita filas de tarjetas y bloques de texto iguales. Prioriza composición distintiva, imágenes adecuadas, jerarquía tipográfica clara y animaciones que apoyen el mensaje.
 10. **Faltan recursos → se avisa antes.** Si faltan fotos, vídeos o referencias suficientes, dilo antes de sustituirlos por recursos genéricos o de IA.
 11. **Móvil primero y versión ligera.** La mayoría de clientes compran desde el móvil: diseña y revisa primero a 375 px, luego escritorio al mismo nivel. Siempre una alternativa ligera para móviles lentos y para `prefers-reduced-motion` (sin anclajes, sin desenfoques, imágenes fijas).
-12. **Revisión real.** Tras construir: capturas de escritorio y móvil, y vídeo del scroll en ambos (ver "Medir el movimiento"). Estado "Revisión Joan" en Notion; la aprobación final es de Joan.
+12. **Revisión real.** Tras construir: capturas de escritorio y móvil, y vídeo del scroll en ambos (ver "Medir el movimiento"). Estado "Revisión Joan" en la pestaña Proyectos; la aprobación final es de Joan.
 
 ## Motor actual vs. dirección visual (cómo encajan)
 - `plantillas/base.html.j2` + `sectores.py` son ahora **solo el punto de partida de datos y estructura** (SEO, Schema, horarios, pendientes, acción principal). Sirven para muestras rápidas de nivel Esencial.
@@ -47,20 +47,38 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 - Si una regla visual choca con la plantilla, gana la regla visual; la plantilla se adapta, no al revés.
 
 ## Flujo de una web (quién hace qué)
-1. Joan pega la URL (panel de Claude → pestaña Cola de la hoja de leads).
-2. **Tarea programada**: investiga el negocio, prepara `datos.json`, propone concepto visual y elige 1–3 patrones. Crea el Proyecto en Notion (base "Proyectos web", estado "Concepto para aprobar") y NO construye el diseño final.
-3. Joan rellena el **Formulario de briefing** en Notion (observaciones, lo que pidió el cliente, información nueva, pack de imágenes) y marca "Aprobación concepto".
-4. **Claude Code** lee el proyecto y su briefing en Notion (conector de Notion), integra todo y construye en `muestras/<negocio>/`.
+1. Joan pega la URL (Centralita → Nueva web → pestaña Cola de la hoja de leads).
+2. **Tarea programada**: investiga el negocio, prepara `muestras/<negocio>/datos.json` y `concepto.md`, propone concepto visual y elige 1–3 patrones. Crea la fila en Clientes, en Proyectos (estado "Concepto para aprobar") y una fila vacía en Briefings, más una carpeta de Drive del proyecto. NO construye el diseño final.
+3. Joan revisa el concepto en la Centralita, rellena el briefing (observaciones, lo que pidió el cliente, información nueva) y sube sus fotos a la carpeta de Drive del proyecto. Aprueba el concepto.
+4. **Claude Code** lee el proyecto y su briefing en la hoja, baja las fotos de la carpeta de Drive, integra todo y construye en `muestras/<negocio>/`.
 5. Capturas + vídeo de scroll móvil y escritorio → estado "Revisión Joan".
 6. Joan aprueba → artefacto privado + copia en Drive → estado "Entregada".
 
-Panel de Notion: página "WEB SELLER — Sistema" (id 41d2fdc719cd81ba8d20d801f57334a0). Bases: Clientes `collection://41d2fdc7-19cd-8110-8000-000bac52dbe3`, Proyectos web `collection://41d2fdc7-19cd-8125-b94c-000bf4a3a0cb`, Briefings `collection://41d2fdc7-19cd-814c-95e7-000bb9d4d8e4`, Biblioteca de patrones `collection://41d2fdc7-19cd-8198-934e-000b35a1e4bc`, Revisiones mensuales `collection://41d2fdc7-19cd-81b8-a20c-000b73c81de9`.
+## Dónde viven los datos (sin Notion)
+**Todo está en la hoja de leads** `17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM` (conector Google Sheets) y los archivos en **Google Drive** (carpeta WEB SELLER/Muestras/<Negocio>). Notion ya no se usa (se dejó de usar el 19/11/2026 por los límites de consulta del plan gratis); no leas ni escribas en él.
+
+| Pestaña | Una fila por | Clave | Columnas clave |
+|---|---|---|---|
+| Leads | negocio prospectado | Negocio | Prioridad, Sector, Municipio, Ficha Google Maps, Estado contacto |
+| Cola | pedido de web nueva | fila | Enlace o negocio, Nivel, Objetivo, Estado, Enlace muestra (aquí: ID de proyecto) |
+| Clientes | negocio con proyecto | ID `WSCLI-n` | Estado comercial, Prioridad |
+| Proyectos | web | ID `WSPRY-n`, Cliente ID | Estado (Análisis / Concepto para aprobar / En construcción / Revisión Joan / Entregada / Publicada / Pausada), Concepto visual, Pendientes, Patrones (IDs), Aprobación concepto (SÍ/NO), Aprobación final (SÍ/NO), Muestra, Carpeta Drive, Carpeta en GitHub, Actualizado |
+| Briefings | proyecto | Proyecto ID | Lo que pidió el cliente, Información nueva, Mis observaciones, Sensación, Lo que NO quiero, Webs de referencia, Carpeta de imágenes (Drive), fotos con permiso (SÍ/NO), Estado (Nuevo / Integrado en la web) |
+| Patrones | patrón visual | ID `01`… | espejo de `docs/patrones/` |
+| Revisiones | cliente y mes | ID `WSREV-n`, Proyecto ID | Cobro del mes, Estado |
+| Config | ajustes | — | B2 = commit del panel publicado |
+
+Si la tarea programada no pudo subir a GitHub, deja `datos.json` y `concepto.md` en la carpeta de Drive del proyecto: al empezar a trabajar en un proyecto, si faltan en `muestras/<negocio>/`, cópialos desde esa carpeta.
+
+Si trabajas en una rama `claude/...` (sesión web), al terminar fusiona en `main` sin preguntar: la Centralita y la tarea solo leen `main`.
+
+Reglas de escritura: busca la fila por su ID (columna A) antes de escribir; nunca borres filas; el ID nuevo es el siguiente número; rellena siempre "Actualizado" (AAAA-MM-DD HH:MM).
 
 ## El sistema interno (Centralita)
-Encargo completo en `docs/encargo-sistema.md`: app web interna en `panel/index.html` que lee y escribe Notion y la hoja de leads. Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por ese archivo.
+Encargo completo en `docs/encargo-sistema.md`: app web interna en `panel/index.html` que lee y escribe la hoja de leads (y enlaza a las carpetas de Drive). Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por ese archivo.
 
 ## Biblioteca de patrones
-- Cada web de ejemplo que mande Joan se convierte en una ficha `docs/patrones/NN-nombre.md` + una fila en la base "Biblioteca de patrones" de Notion. Método en `docs/patrones/README.md`.
+- Cada web de ejemplo que mande Joan se convierte en una ficha `docs/patrones/NN-nombre.md` + una fila en la pestaña Patrones de la hoja. Método en `docs/patrones/README.md`.
 - Se guarda: composición, tipografía, color y fondos, tipo de imágenes, qué se mueve, **velocidad y curva medidas**, comportamiento en móvil y alternativa sin movimiento. Nunca código, textos ni imágenes del ejemplo.
 
 ## Medir el movimiento (no adivinar)
@@ -77,4 +95,4 @@ Antes de mejorar una plantilla, lee su fila en `docs/referencias.md` (referencia
 Copia una entrada de `SECTORES` en `sectores.py`, cambia paleta/tipos/claves, añade su ilustración en `ART` si hace falta, añade su ejemplo en `gen_ejemplos.py`, añádelo a la lista `prioridad` de `detectar_sector()` y a `TPL` en `panel/index.html`. Prueba en local; al terminar se sube solo y la Action regenera el panel.
 
 ## Referencias externas
-Hoja de leads (pestañas Leads, Cola, Config): 17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM · Panel publicado: artefacto dc2673b0-4608-401a-adbe-ff37f3752df3 · Drive: WEB SELLER/Muestras.
+Hoja de leads (pestañas Leads, Cola, Clientes, Proyectos, Briefings, Patrones, Revisiones, Config): 17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM · Panel publicado: artefacto dc2673b0-4608-401a-adbe-ff37f3752df3 · Drive: WEB SELLER/Muestras.
