@@ -56,6 +56,9 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 
 Panel de Notion: página "WEB SELLER — Sistema" (id 41d2fdc719cd81ba8d20d801f57334a0). Bases: Clientes `collection://41d2fdc7-19cd-8110-8000-000bac52dbe3`, Proyectos web `collection://41d2fdc7-19cd-8125-b94c-000bf4a3a0cb`, Briefings `collection://41d2fdc7-19cd-814c-95e7-000bb9d4d8e4`, Biblioteca de patrones `collection://41d2fdc7-19cd-8198-934e-000b35a1e4bc`, Revisiones mensuales `collection://41d2fdc7-19cd-81b8-a20c-000b73c81de9`.
 
+## El sistema interno (Centralita)
+Encargo completo en `docs/encargo-sistema.md`: app web interna en `panel/index.html` que lee y escribe Notion y la hoja de leads. Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por ese archivo.
+
 ## Biblioteca de patrones
 - Cada web de ejemplo que mande Joan se convierte en una ficha `docs/patrones/NN-nombre.md` + una fila en la base "Biblioteca de patrones" de Notion. Método en `docs/patrones/README.md`.
 - Se guarda: composición, tipografía, color y fondos, tipo de imágenes, qué se mueve, **velocidad y curva medidas**, comportamiento en móvil y alternativa sin movimiento. Nunca código, textos ni imágenes del ejemplo.
