@@ -50,3 +50,6 @@ No se usa Supabase ni otra base de datos.
 1. Capturas a 375 px y 1440 px de cada pestaña (`qa/panel-*.png`) sin desbordes ni errores de consola.
 2. Lista a Joan de qué funciona ya, y qué queda pendiente.
 3. Después, y solo cuando Joan lo apruebe: pase de diseño (colores, tipografía, movimiento sutil).
+
+## Fase 2 (20/11/2026): centro de control de todos los negocios
+La Centralita deja de ser solo de WEB SELLER: ahora tiene Vista general, panel por negocio y, dentro, Administrar / Espacio de trabajo. WEB SELLER (NEG-1) conserva todas las pantallas de arriba dentro de su espacio de trabajo y su administración. Estructura, datos y conexión con Claude: `docs/centro-de-control.md`.

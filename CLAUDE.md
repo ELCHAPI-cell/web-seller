@@ -21,7 +21,7 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 - `scripts/gen_ejemplos.py` — genera `datos-ejemplo/*.json` (demostración, sin negocio real).
 - `scripts/build_all.py` — regenera todo lo derivado (lo usa la Action; también a mano).
 - `scripts/shots.py nombre…` — capturas 1440 px y 375 px en `qa/`; sale con error si algo se desborda o da errores de consola.
-- `panel/` — la centralita publicada en Claude. **No edites a mano** `panel/plantillas/` ni `panel/miniaturas/`: los genera la Action. `panel/index.html` sí se edita aquí.
+- `panel/` — la Centralita (centro de control de todos los negocios de Joan; ver `docs/centro-de-control.md`), publicada en Claude. **No edites a mano** `panel/plantillas/` ni `panel/miniaturas/`: los genera la Action. `panel/index.html` sí se edita aquí.
 - `muestras/` — muestras reales de clientes (datos.json + index.html).
 
 ## Para ver un cambio al momento
@@ -67,6 +67,13 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 | Patrones | patrón visual | ID `01`… | espejo de `docs/patrones/` |
 | Revisiones | cliente y mes | ID `WSREV-n`, Proyecto ID | Cobro del mes, Estado |
 | Config | ajustes | — | B2 = commit del panel publicado |
+| Negocios | negocio de Joan | ID `NEG-n` | Negocio, Tipo (Webs / General / Tienda / Servicios), Descripción, Módulos, Color, Estado (Activo / Archivado), Carpeta Drive. NEG-1 = WEB SELLER (sus datos propios siguen en Cola, Clientes, Proyectos, Briefings y Revisiones) |
+| Tareas | tarea | ID `TAR-n`, Negocio ID | Título, Detalle, Relacionado (p. ej. WSPRY-1), Fecha límite, Prioridad, Estado (Pendiente / En curso / Hecha / Archivada) |
+| Movimientos | venta, gasto o plan | ID `MOV-n`, Negocio ID | Tipo (Venta / Gasto / Ingreso recurrente / Gasto recurrente), Concepto, Importe (número), Fecha, Estado (Previsto / Pendiente / Cobrado / Pagado; Activo / Pausado en recurrentes), Frecuencia, Cliente o proveedor, Relacionado |
+| Agenda | fecha importante | ID `AGE-n`, Negocio ID | Fecha, Hora, Título, Tipo (Entrega / Revisión / Cobro / Pago / Reunión / Otro), Relacionado, Estado |
+| Documentos | enlace a documento | ID `DOC-n`, Negocio ID | Nombre, Tipo, Enlace, Relacionado, Estado |
+| Registros | fila de un módulo propio (productos, proveedores, pedidos…) | ID `REG-n`, Negocio ID, Módulo | Nombre, Estado, Importe, Fecha, Contacto, Enlace, Notas |
+| Encargos | trabajo pedido a Claude desde la Centralita | ID `ENC-n`, Negocio ID | Tipo, Relacionado, Instrucciones, Estado (Pendiente / En curso / Hecho / Error), Resultado |
 
 Si la tarea programada no pudo subir a GitHub, deja `datos.json` y `concepto.md` en la carpeta de Drive del proyecto: al empezar a trabajar en un proyecto, si faltan en `muestras/<negocio>/`, cópialos desde esa carpeta.
 
@@ -75,7 +82,9 @@ Si trabajas en una rama `claude/...` (sesión web), al terminar fusiona en `main
 Reglas de escritura: busca la fila por su ID (columna A) antes de escribir; nunca borres filas; el ID nuevo es el siguiente número; rellena siempre "Actualizado" (AAAA-MM-DD HH:MM).
 
 ## El sistema interno (Centralita)
-Encargo completo en `docs/encargo-sistema.md`: app web interna en `panel/index.html` que lee y escribe la hoja de leads (y enlaza a las carpetas de Drive). Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por ese archivo.
+Encargo completo en `docs/encargo-sistema.md` y estructura actual en `docs/centro-de-control.md`: app web interna en `panel/index.html` que lee y escribe la hoja de leads (y enlaza a las carpetas de Drive). Tres niveles: Vista general → Panel de cada negocio → Administrar / Espacio de trabajo. WEB SELLER es un negocio más (NEG-1) con herramientas propias. Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por esos dos archivos.
+
+**Encargos (pestaña Encargos).** Al empezar a trabajar en el proyecto (y en cada pasada de la tarea programada), lee las filas con Estado "Pendiente": ponlas en "En curso", haz lo que piden respetando todas las reglas de este archivo (sin construir el diseño final si el concepto no está aprobado), y al terminar pon "Hecho" o "Error" con una frase en "Resultado" y rellena "Actualizado".
 
 ## Biblioteca de patrones
 - Cada web de ejemplo que mande Joan se convierte en una ficha `docs/patrones/NN-nombre.md` + una fila en la pestaña Patrones de la hoja. Método en `docs/patrones/README.md`.
