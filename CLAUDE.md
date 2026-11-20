@@ -47,10 +47,11 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 - Si una regla visual choca con la plantilla, gana la regla visual; la plantilla se adapta, no al revés.
 
 ## Flujo de una web (quién hace qué)
-1. Joan pega la URL (Centralita → Nueva web → pestaña Cola de la hoja de leads).
-2. **Tarea programada**: investiga el negocio, prepara `muestras/<negocio>/datos.json` y `concepto.md`, propone concepto visual y elige 1–3 patrones. Crea la fila en Clientes, en Proyectos (estado "Concepto para aprobar") y una fila vacía en Briefings, más una carpeta de Drive del proyecto. NO construye el diseño final.
-3. Joan revisa el concepto en la Centralita, rellena el briefing (observaciones, lo que pidió el cliente, información nueva) y sube sus fotos a la carpeta de Drive del proyecto. Aprueba el concepto.
-4. **Claude Code** lee el proyecto y su briefing en la hoja, baja las fotos de la carpeta de Drive, integra todo y construye en `muestras/<negocio>/`.
+Siempre partimos de un negocio real: su web antigua y pobre, o ninguna web. Nunca se inventa el negocio ni su contenido.
+1. Joan pega la URL (Centralita → Nueva web → pestaña Cola).
+2. **Tarea programada — análisis**: investiga el negocio, prepara `muestras/<negocio>/datos.json` y `concepto.md`, propone concepto visual y 1–3 patrones, crea Clientes/Proyectos/Briefings, la carpeta de Drive con subcarpetas (01-logo, 02-local, 03-trabajos, 04-equipo, 05-producto, 06-video) y **genera el formulario exigente del proyecto** (pestaña Formulario, catálogo `docs/formulario-campos.json`): una fila por campo que aplique al sector, prellenada con lo encontrado, su fuente y su estado (Encontrado / Por verificar / No encontrado / No aplica). NO construye el diseño final.
+3. **Joan** abre el formulario en la Centralita, responde lo que falta (sobre todo lo "No encontrado"), sube fotos a las subcarpetas de Drive, revisa el concepto y marca "Formulario completado" y "Aprobación concepto".
+4. **Claude Code** (terminal del Mac) construye solo si ambas están en SÍ: usa como datos la respuesta de Joan cuando existe y si no el valor encontrado (los "Por verificar" sin respuesta se marcan `[POR VERIFICAR: …]`; los "No encontrado" sin respuesta, `[PENDIENTE CLIENTE: …]`). Sigue la sección J (dirección visual y movimiento) y los patrones elegidos.
 5. Capturas + vídeo de scroll móvil y escritorio → estado "Revisión Joan".
 6. Joan aprueba → artefacto privado + copia en Drive → estado "Entregada".
 
@@ -62,8 +63,9 @@ Proyecto de Joan: webs de muestra para negocios locales (Baix Llobregat / Barcel
 | Leads | negocio prospectado | Negocio | Prioridad, Sector, Municipio, Ficha Google Maps, Estado contacto |
 | Cola | pedido de web nueva | fila | Enlace o negocio, Nivel, Objetivo, Estado, Enlace muestra (aquí: ID de proyecto) |
 | Clientes | negocio con proyecto | ID `WSCLI-n` | Estado comercial, Prioridad |
-| Proyectos | web | ID `WSPRY-n`, Cliente ID | Estado (Análisis / Concepto para aprobar / En construcción / Revisión Joan / Entregada / Publicada / Pausada), Concepto visual, Pendientes, Patrones (IDs), Aprobación concepto (SÍ/NO), Aprobación final (SÍ/NO), Muestra, Carpeta Drive, Carpeta en GitHub, Actualizado |
+| Proyectos | web | ID `WSPRY-n`, Cliente ID | Estado (Análisis / Concepto para aprobar / En construcción / Revisión Joan / Entregada / Publicada / Pausada), Concepto visual, Pendientes, Patrones (IDs), Aprobación concepto (SÍ/NO), Aprobación final (SÍ/NO), Muestra, Carpeta Drive, Carpeta en GitHub, Actualizado, Formulario completado (SÍ/NO, columna S) |
 | Briefings | proyecto | Proyecto ID | Lo que pidió el cliente, Información nueva, Mis observaciones, Sensación, Lo que NO quiero, Webs de referencia, Carpeta de imágenes (Drive), fotos con permiso (SÍ/NO), Estado (Nuevo / Integrado en la web) |
+| Formulario | campo de un proyecto | Proyecto ID + Campo ID | Sección, Campo, Tipo, Valor encontrado, Fuente, Estado (Encontrado / Por verificar / No encontrado / No aplica), Respuesta de Joan, Actualizado |
 | Patrones | patrón visual | ID `01`… | espejo de `docs/patrones/` |
 | Revisiones | cliente y mes | ID `WSREV-n`, Proyecto ID | Cobro del mes, Estado |
 | Config | ajustes | — | B2 = commit del panel publicado |
@@ -80,6 +82,10 @@ Si la tarea programada no pudo subir a GitHub, deja `datos.json` y `concepto.md`
 Si trabajas en una rama `claude/...` (sesión web), al terminar fusiona en `main` sin preguntar: la Centralita y la tarea solo leen `main`.
 
 Reglas de escritura: busca la fila por su ID (columna A) antes de escribir; nunca borres filas; el ID nuevo es el siguiente número; rellena siempre "Actualizado" (AAAA-MM-DD HH:MM).
+
+## Piezas 3D y medios
+- Fábrica principal: **Higgsfield** (conector de Claude): imágenes, vídeo, modelos 3D. **Antes de generar, di a Joan cuántos créditos se van a gastar y espera su sí.** Alternativa gratis: **Blender** instalado en el Mac, manejado por scripts (`blender -b -P script.py`).
+- Primero se usan las fotos y vídeos del cliente (carpetas de Drive). Lo generado con IA es solo ambiente o recurso genérico, nunca se presenta como el local, los trabajos o el equipo reales, y va marcado `[FOTO IA — sustituir por foto real]`.
 
 ## El sistema interno (Centralita)
 Encargo completo en `docs/encargo-sistema.md` y estructura actual en `docs/centro-de-control.md`: app web interna en `panel/index.html` que lee y escribe la hoja de leads (y enlaza a las carpetas de Drive). Tres niveles: Vista general → Panel de cada negocio → Administrar / Espacio de trabajo. WEB SELLER es un negocio más (NEG-1) con herramientas propias. Si Joan dice "construye el sistema" o "sigue con la centralita", empieza por esos dos archivos.
@@ -104,4 +110,4 @@ Antes de mejorar una plantilla, lee su fila en `docs/referencias.md` (referencia
 Copia una entrada de `SECTORES` en `sectores.py`, cambia paleta/tipos/claves, añade su ilustración en `ART` si hace falta, añade su ejemplo en `gen_ejemplos.py`, añádelo a la lista `prioridad` de `detectar_sector()` y a `TPL` en `panel/index.html`. Prueba en local; al terminar se sube solo y la Action regenera el panel.
 
 ## Referencias externas
-Hoja de leads (pestañas Leads, Cola, Clientes, Proyectos, Briefings, Patrones, Revisiones, Config): 17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM · Panel publicado: artefacto dc2673b0-4608-401a-adbe-ff37f3752df3 · Drive: WEB SELLER/Muestras.
+Hoja de leads (pestañas Leads, Cola, Clientes, Proyectos, Briefings, Formulario, Patrones, Revisiones, Config): 17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM · Panel publicado: artefacto dc2673b0-4608-401a-adbe-ff37f3752df3 · Drive: WEB SELLER/Muestras.

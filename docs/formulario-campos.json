@@ -1,0 +1,744 @@
+{
+ "version": "1.0",
+ "campos": [
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "nombre_comercial",
+   "campo": "Nombre comercial (como lo dice el cliente)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "razon_social",
+   "campo": "Razón social y NIF de la empresa",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Para el aviso legal"
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "eslogan",
+   "campo": "Eslogan o frase propia",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Solo si ya la usan"
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "anio_apertura",
+   "campo": "Año de apertura",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Nunca se deduce: solo si el cliente lo confirma"
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "historia",
+   "campo": "Historia del negocio (cómo empezó, quién lo fundó)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "diferencia",
+   "campo": "Qué les diferencia de la competencia (según el cliente)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "valores",
+   "campo": "Valores o forma de trabajar",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "logo",
+   "campo": "Logo en buena calidad (SVG o PNG)",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Súbelo a la carpeta 01-logo"
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "colores_marca",
+   "campo": "Colores de marca (rótulo, uniforme, local)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "A · Identidad y marca",
+   "id": "tipografia_marca",
+   "campo": "Tipografía que usan (rótulo, tarjetas)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "direccion",
+   "campo": "Dirección exacta",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "otras_sedes",
+   "campo": "Otras sedes o locales",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "telefono",
+   "campo": "Teléfono fijo",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "movil_whatsapp",
+   "campo": "Móvil / WhatsApp (¿atienden por WhatsApp?)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Solo se pone botón de WhatsApp si el cliente lo confirma"
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "email",
+   "campo": "Email de contacto",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "horario",
+   "campo": "Horario por día (L a D)",
+   "tipo": "horario",
+   "sectores": "todos",
+   "ayuda": "Ej.: L–V 9:00–14:00 / 16:00–20:00"
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "horario_especial",
+   "campo": "Festivos, vacaciones, horario de verano",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "zona_servicio",
+   "campo": "Zona a la que dan servicio (municipios)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "aparcamiento",
+   "campo": "Aparcamiento propio o cercano",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "accesibilidad",
+   "campo": "Accesibilidad (silla de ruedas, ascensor)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "B · Contacto y ubicación",
+   "id": "transporte",
+   "campo": "Cómo llegar en transporte público",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "servicios",
+   "campo": "Lista completa de servicios (uno por línea: nombre · descripción · duración · precio «desde»)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Lo más importante del formulario"
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "categorias",
+   "campo": "Categorías de servicios",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "servicio_estrella",
+   "campo": "Servicio estrella (el que más quieren vender)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "packs_bonos",
+   "campo": "Packs, bonos o tarifas planas",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "productos_venta",
+   "campo": "Productos que venden",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "marcas",
+   "campo": "Marcas con las que trabajan",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "a_domicilio",
+   "campo": "¿Servicio a domicilio?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "urgencias",
+   "campo": "¿Urgencias o atención el mismo día?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "presupuesto",
+   "campo": "¿Presupuesto gratis / sin compromiso?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "C · Servicios y productos",
+   "id": "garantias",
+   "campo": "Garantías que ofrecen",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "sistema_reservas",
+   "campo": "Sistema de reservas que ya usan (Booksy, Treatwell, Fresha, teléfono…)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "enlace_reservas",
+   "campo": "Enlace de reservas que debe usar la web",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "pedido_online",
+   "campo": "¿Pedidos o compra online?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "pagos",
+   "campo": "Métodos de pago (tarjeta, Bizum, efectivo…)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "financiacion",
+   "campo": "Financiación",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "tarjeta_regalo",
+   "campo": "Tarjetas regalo",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "D · Reservas, pedidos y pagos",
+   "id": "promociones",
+   "campo": "Promociones actuales (con fecha de fin)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "E · Equipo",
+   "id": "equipo",
+   "campo": "Personas del equipo: nombre · cargo · especialidad",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Solo con permiso de cada persona"
+  },
+  {
+   "seccion": "E · Equipo",
+   "id": "permiso_equipo",
+   "campo": "¿Hay permiso para mostrar nombres y fotos del equipo?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "E · Equipo",
+   "id": "formacion",
+   "campo": "Formación, títulos, colegiaciones",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "E · Equipo",
+   "id": "idiomas_atencion",
+   "campo": "Idiomas en los que atienden",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "E · Equipo",
+   "id": "fotos_equipo",
+   "campo": "Fotos del equipo",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 04-equipo"
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "nota_google",
+   "campo": "Nota y nº de reseñas de Google (con fecha)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Lo rellena Claude con la fecha de consulta"
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "otras_valoraciones",
+   "campo": "Otras plataformas con nota (Booksy, TripAdvisor…)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "premios",
+   "campo": "Premios, certificaciones, sellos (con documento)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Sin documento no se publica"
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "clientes_destacados",
+   "campo": "Clientes o empresas destacadas (con permiso)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "antes_despues",
+   "campo": "Trabajos antes/después",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 03-trabajos"
+  },
+  {
+   "seccion": "F · Confianza y prueba social",
+   "id": "prensa",
+   "campo": "Apariciones en prensa o medios",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "fotos_exterior",
+   "campo": "Fachada / exterior",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 02-local"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "fotos_interior",
+   "campo": "Interior del local",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 02-local"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "fotos_trabajos",
+   "campo": "Trabajos realizados",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 03-trabajos"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "fotos_producto",
+   "campo": "Productos",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 05-producto"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "videos",
+   "campo": "Vídeos (local, proceso, equipo)",
+   "tipo": "archivo",
+   "sectores": "todos",
+   "ayuda": "Carpeta 06-video"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "derechos_fotos",
+   "campo": "¿Las fotos son del cliente y puede usarlas en la web?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": "Sin un sí, solo se usan en la muestra privada"
+  },
+  {
+   "seccion": "G · Fotos y vídeos",
+   "id": "imagenes_ia",
+   "campo": "¿Acepta imágenes de ambiente generadas con IA donde falten?",
+   "tipo": "si_no",
+   "sectores": "todos",
+   "ayuda": "Siempre marcadas para sustituir"
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "web_actual",
+   "campo": "Web actual",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "google_business",
+   "campo": "Ficha de Google",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "instagram",
+   "campo": "Instagram",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "facebook",
+   "campo": "Facebook",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "tiktok",
+   "campo": "TikTok",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "youtube",
+   "campo": "YouTube",
+   "tipo": "enlace",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "H · Redes y presencia online",
+   "id": "otras_redes",
+   "campo": "Otras (LinkedIn, Pinterest, directorios)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "I · Público y objetivo",
+   "id": "cliente_ideal",
+   "campo": "Cliente ideal (edad, zona, tipo)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "I · Público y objetivo",
+   "id": "objetivo_web",
+   "campo": "Objetivo principal de la web",
+   "tipo": "eleccion:Llamadas|WhatsApp|Reservas|Pedidos|Presupuestos|Catálogo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "I · Público y objetivo",
+   "id": "accion_principal",
+   "campo": "Botón principal (texto exacto si lo tienen claro)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "I · Público y objetivo",
+   "id": "competidores",
+   "campo": "Competidores que quiere superar",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "I · Público y objetivo",
+   "id": "lo_que_pidio",
+   "campo": "Lo que pidió el cliente (literal)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "nivel",
+   "campo": "Nivel",
+   "tipo": "eleccion:Esencial|Pro|Cinematográfica 3D",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "sensacion",
+   "campo": "Sensación en 3 palabras",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Ej.: cálida, precisa, de barrio"
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "referencias",
+   "campo": "Webs o vídeos de referencia (de la biblioteca o nuevos)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Indica también qué te gusta de cada uno"
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "protagonista_3d",
+   "campo": "Protagonista del 3D (objeto, local, proceso, producto)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "portada_movimiento",
+   "campo": "Qué debe pasar en la portada al bajar",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Ej.: la tijera gira y se abre; el coche golpeado queda reparado"
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "intensidad",
+   "campo": "Intensidad del movimiento",
+   "tipo": "eleccion:Suave|Media|Cinematográfica",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "velocidad",
+   "campo": "Velocidad",
+   "tipo": "eleccion:Lenta y elegante|Normal|Rápida y enérgica",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "movil_preferencia",
+   "campo": "Cómo debe ser en el móvil",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": "Por defecto: más simple, un elemento cada vez, botón principal fijo"
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "no_quiero",
+   "campo": "Lo que NO quiere (colores, estilos, efectos)",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "J · Dirección visual y movimiento (web 3D)",
+   "id": "idiomas_web",
+   "campo": "Idiomas de la web",
+   "tipo": "eleccion:Castellano|Català|Castellano + Català|+ Inglés",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "K · Legal y técnico",
+   "id": "aviso_legal",
+   "campo": "¿Tienen aviso legal / privacidad / cookies?",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": "Si no, quedan como PENDIENTE CLIENTE"
+  },
+  {
+   "seccion": "K · Legal y técnico",
+   "id": "dominio",
+   "campo": "Dominio actual y quién lo gestiona",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "K · Legal y técnico",
+   "id": "correo_corporativo",
+   "campo": "Correo corporativo (@sudominio)",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "K · Legal y técnico",
+   "id": "analitica",
+   "campo": "Analítica o píxeles actuales",
+   "tipo": "texto",
+   "sectores": "todos",
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "taller_marcas",
+   "campo": "Marcas de coche que atienden; ¿coche de sustitución?; ¿recogida a domicilio?; ¿trabajan con aseguradoras?",
+   "tipo": "texto_largo",
+   "sectores": [
+    "taller-mecanico"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "pelu_tecnicas",
+   "campo": "Técnicas de color, tratamientos, novias/eventos, marcas de producto",
+   "tipo": "texto_largo",
+   "sectores": [
+    "peluqueria",
+    "barberia"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "barberia_academia",
+   "campo": "Academia: cursos, duración, precio, fechas",
+   "tipo": "texto_largo",
+   "sectores": [
+    "barberia",
+    "peluqueria"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "clinica_especialidades",
+   "campo": "Especialidades, mutuas/aseguradoras, nº de colegiado, registro sanitario",
+   "tipo": "texto_largo",
+   "sectores": [
+    "clinica"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "restauracion_carta",
+   "campo": "Carta (archivo), menú del día, alérgenos, reservas de mesa, para llevar/a domicilio",
+   "tipo": "texto_largo",
+   "sectores": [
+    "restauracion"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "oficios_obras",
+   "campo": "Tipos de obra, zona, plazos medios, certificados, seguros",
+   "tipo": "texto_largo",
+   "sectores": [
+    "reformas",
+    "carpinteria",
+    "aluminio",
+    "fontaneria-electricidad"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "L · Específico del sector",
+   "id": "ferreteria_catalogo",
+   "campo": "Familias de producto, marcas, servicio de copia de llaves/corte, pedidos",
+   "tipo": "texto_largo",
+   "sectores": [
+    "ferreteria"
+   ],
+   "ayuda": ""
+  },
+  {
+   "seccion": "M · Notas",
+   "id": "notas_joan",
+   "campo": "Otras notas para Claude",
+   "tipo": "texto_largo",
+   "sectores": "todos",
+   "ayuda": ""
+  }
+ ]
+}

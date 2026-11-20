@@ -26,13 +26,20 @@ No se usa Supabase ni otra base de datos.
    - Briefings sin rellenar (Briefings, estado "Nuevo").
    - Webs en "Revisión Joan".
    - Revisiones mensuales "Por preparar" este mes.
-2. **Nueva web**: pegar URL + sector + objetivo + nivel + referencia opcional → fila en la Cola (lo que ya existe, mejor presentado).
+2. **Nueva web** (solo pegar URL + nivel + objetivo opcional; todo lo demás va en el formulario): pegar URL + sector + objetivo + nivel + referencia opcional → fila en la Cola (lo que ya existe, mejor presentado).
 3. **Proyectos**: tablero por estado. Al abrir uno:
    - concepto visual, pendientes, patrones elegidos, enlaces (muestra, Drive, capturas);
    - botón **Aprobar concepto** (pone "SÍ" en Aprobación concepto, Estado "En construcción" y Actualizado) y botón **Pedir cambios** (texto libre → se guarda en Pendientes);
    - **briefing integrado**: los campos de la pestaña Briefings (lo que pidió el cliente, información nueva, observaciones, sensación, lo que NO quiere, webs de referencia, enlace a carpeta de imágenes, casilla de derechos de fotos). Guarda en la base Briefings.
    - Fotos: botón grande "Subir fotos a la carpeta del proyecto" que abre la carpeta de Drive (columna Carpeta Drive); explica en una línea que Claude las recoge de ahí.
    - botón **Aprobación final**.
+### Pantalla prioritaria: **Formulario del proyecto** (dentro de Proyectos)
+- Lee la pestaña **Formulario** filtrada por Proyecto ID y la agrupa por Sección (A–M), en acordeones.
+- Arriba: contador "X campos sin leer (No encontrado) · Y por verificar · Z respondidos" y un filtro rápido **"Solo lo que falta"** (No encontrado + Por verificar sin respuesta), activado por defecto.
+- Cada campo: etiqueta, ayuda, lo que encontró Claude (con su fuente como enlace), insignia de estado (amarillo = No encontrado, naranja = Por verificar, verde = Encontrado, gris = No aplica) y un campo "Tu respuesta" según el tipo (texto, texto largo, sí/no, elección, enlace, horario). Tipo **archivo**: botón "Subir a la carpeta" que abre la subcarpeta de Drive correspondiente (las subcarpetas están dentro de "Carpeta Drive" del proyecto).
+- Guardar: escribe "Respuesta de Joan" y "Actualizado" en esa fila (busca la fila por Proyecto ID + Campo ID). Guardado por campo, sin perder lo escrito si falla.
+- Botón final **"Formulario completado"** (columna S de Proyectos = SÍ) y, al lado, **"Aprobar concepto"**. Si ambos están en SÍ, mensaje: "Listo para construir en Claude Code" con el texto exacto que Joan debe pegar: «Construye la web de <Proyecto> (<ID>) siguiendo CLAUDE.md».
+- El catálogo de campos está en `docs/formulario-campos.json` (cópialo dentro de la app para pintar ayudas y tipos).
 4. **Patrones**: galería de la Biblioteca de patrones (tipo, sectores, medición) con filtro por sector.
 5. **Clientes**: lista con estado comercial y prioridad; ficha con sus proyectos.
 6. **Revisiones**: mes en curso, cobro pendiente/cobrado.
