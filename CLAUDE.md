@@ -11,7 +11,7 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 1. **Análisis del negocio real**: su web actual (todas sus páginas), su ficha de Google, plataformas de reservas y redes públicas. Lista lo encontrado con su fuente y lo que **no** has podido ver bien.
 2. **Lee `docs/aprendizajes/indice.md`** e identifica qué problemas de la lista tiene esta empresa.
 3. **Concepto** para Joan: estructura, paleta, tipografía, portada, qué se mueve y cómo (escritorio y móvil), qué piezas 3D o medios hacen falta y de dónde saldrán. Sin su aprobación no se construye.
-4. **Construcción** desde cero en `webs/<negocio>/`.
+4. **Construcción** desde cero en `webs/<negocio>/` con las herramientas de construcción (abajo).
 5. **Revisión real**: capturas a 375 y 1440 px y vídeo del scroll en ambos (`scripts/shots.py ruta/al/index.html`), con y sin `prefers-reduced-motion`.
 6. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
 
@@ -29,6 +29,12 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 11. **Móvil primero y versión ligera.** Diseña y revisa primero a 375 px, luego escritorio al mismo nivel. Siempre una alternativa ligera para móviles lentos y para `prefers-reduced-motion`.
 12. **Revisión real.** Capturas y vídeo de scroll en móvil y escritorio antes de enseñar nada.
 
+## Herramientas de construcción (ver `docs/herramientas-web.md`)
+- Cada web es un proyecto **React (Vite) + Tailwind + GSAP (con ScrollTrigger) + Lenis**, compilado a archivos estáticos.
+- Efectos listos como piezas de partida: **React Bits** (MIT) y **21st.dev** (MIT). Siempre adaptados a la empresa (colores, textos, ritmo); nunca una web hecha solo pegando componentes.
+- Objetos 3D: **Three.js / React Three Fiber** con modelos del cliente, Blender o Higgsfield.
+- Son bibliotecas de código, no conexiones de GitHub: no se conecta nada a la cuenta de Joan.
+
 ## Medir el movimiento (no adivinar)
 1. En referencias en vivo: leer en el código cargado duraciones, curvas (`ease`) y tramos de scroll.
 2. Grabar el scroll con Playwright a 60 fps en escritorio (1440 px) y móvil emulado (390 px, táctil), con y sin `prefers-reduced-motion`.
@@ -42,7 +48,7 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 ## Sincronización con GitHub
 - Repositorio `ELCHAPI-cell/web-seller`, rama `main`. Al abrir Claude Code un hook trae lo último; al terminar cada respuesta `scripts/autosync.sh` guarda y sube. Si avisa de un error, resuélvelo y explícalo a Joan en una frase.
 - Si trabajas en una rama `claude/...` (sesión web), al terminar fusiona en `main`.
-- **Pendiente (23/11):** revisar con Joan las conexiones GitHub ↔ Claude Code del vídeo que va a enviar antes de cambiar nada de esta sección.
+- Revisado 23/11: el vídeo de Joan no añade conexiones de GitHub (sus tres enlaces son bibliotecas de código). La sincronización actual se mantiene.
 
 ## Primera vez en un Mac
 1. Comprueba `git --version` y `python3 --version`.
