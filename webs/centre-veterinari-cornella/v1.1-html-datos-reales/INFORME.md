@@ -1,5 +1,7 @@
 # INFORME — Muestra web · Centre Veterinari de Cornellà
 
+> **Ubicación:** `webs/centre-veterinari-cornella/v1.1-html-datos-reales/`. No es la v2 (React + GSAP, en el Mac): es la v1 rehecha con los datos y fotos reales. La tabla de datos del punto 2 sirve de base para la v2.
+
 Versión 2 · 24-11-2026 · Muestra **privada** (`noindex, nofollow` + aviso visible). No publicada en ningún dominio.
 Abrir: doble clic en `index.html` (funciona sin servidor).
 
