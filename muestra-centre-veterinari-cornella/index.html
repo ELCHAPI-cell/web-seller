@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veterinario en Cornellà de Llobregat | Centre Veterinari de Cornellà</title>
-<meta name="description" content="Clínica veterinaria en Cornellà de Llobregat desde 1990: perros, gatos y exóticos. Vacunas, cirugía, ecografía, dermatología, peluquería y tienda.">
+<meta name="description" content="Clínica veterinaria en Cornellà de Llobregat desde 1990: perros, gatos y exóticos. Vacunas, cirugía, ecografía, rayos X, peluquería y tienda. Cita: 934 740 404.">
 <!-- MUESTRA PRIVADA: quitar noindex solo cuando el cliente apruebe y se publique en su dominio -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f5ede1">
+<meta name="theme-color" content="#263a30">
 <link rel="canonical" href="https://www.veterinario.es/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -22,15 +22,17 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" as="image" href="assets/img/recepcion-800.webp" imagesrcset="assets/img/recepcion-480.webp 480w, assets/img/recepcion-800.webp 800w" imagesizes="(min-width:1024px) 420px, 88vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/styles.css">
 <!-- Fuentes sin bloquear el primer pintado -->
 <link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="assets/css/fonts.css"></noscript>
 
 <!--
-  Schema.org: sin aggregateRating (regla del proyecto + directrices de Google sobre reseñas
-  "propias" en LocalBusiness). La nota de Google se muestra visible con su fecha de consulta.
-  Sin openingHours (horario no verificado), sin geo ni postalCode (no verificados).
+  Schema.org: sin aggregateRating (regla 3 del proyecto + directrices de Google sobre reseñas
+  de terceros marcadas en la propia web). La nota de Google se muestra visible con su fecha.
+  Horario normal verificado en veterinario.es/contacto-y-horarios (24-11-2026). En agosto
+  abren a las 10:00 de lunes a viernes (no se marca en Schema; ver INFORME). Sin geo (no verificado).
 -->
 <script type="application/ld+json">
 {
@@ -38,20 +40,31 @@
   "@type": "VeterinaryCare",
   "@id": "https://www.veterinario.es/#clinica",
   "name": "Centre Veterinari de Cornellà",
+  "slogan": "Medicina y cirugía para tu mascota",
   "url": "https://www.veterinario.es/",
+  "sameAs": ["https://www.veterinariocornella.com/"],
   "telephone": "+34934740404",
+  "email": "veterinari.cornella@gmail.com",
   "foundingDate": "1990",
+  "image": "https://www.veterinario.es/wp-content/uploads/2015/04/clinica-veterinaria-cornella-sala-espera-recepcio.jpg",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Carrer de Marcelino Menéndez Pelayo, 37",
+    "streetAddress": "Carrer de Marcelino Menéndez y Pelayo, 37, local 5",
+    "postalCode": "08940",
     "addressLocality": "Cornellà de Llobregat",
     "addressRegion": "Barcelona",
     "addressCountry": "ES"
   },
   "hasMap": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a4995a4710715d:0x66602c14d2242c0e",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "14:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "17:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+  ],
   "areaServed": ["Cornellà de Llobregat", "Sant Boi de Llobregat", "Sant Joan Despí", "El Prat de Llobregat", "L'Hospitalet de Llobregat", "Esplugues de Llobregat"],
   "numberOfEmployees": { "@type": "QuantitativeValue", "value": 7 },
-  "knowsAbout": ["Medicina general y pediatría", "Medicina preventiva", "Vacunas", "Chequeos geriátricos", "Medicina interna", "Odontología veterinaria", "Dermatología", "Oftalmología", "Oncología", "Cirugía", "Radiología", "Electrocardiograma", "Ecografía", "Análisis clínicos", "Peluquería de mascotas"]
+  "amenityFeature": { "@type": "LocationFeatureSpecification", "name": "Párking para clientes", "value": true },
+  "knowsAbout": ["Medicina general y pediatría", "Medicina preventiva", "Vacunas", "Chequeos geriátricos", "Medicina interna", "Odontología veterinaria", "Dermatología", "Oftalmología", "Oncología", "Cirugía", "Hospitalización", "Radiología", "Electrocardiograma", "Ecografía", "Análisis clínicos", "Peluquería de mascotas"]
 }
 </script>
 </head>
@@ -64,18 +77,17 @@
 
 <header class="site-header" id="top">
   <div class="wrap header-in">
-    <a class="brand" href="#top" aria-label="Centre Veterinari de Cornellà, inicio">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V18L20 6l14 12v18z" fill="var(--terra)"/><circle cx="15.5" cy="22" r="2.6" fill="var(--cream)"/><circle cx="24.5" cy="22" r="2.6" fill="var(--cream)"/><circle cx="12" cy="27.5" r="2.2" fill="var(--cream)"/><circle cx="28" cy="27.5" r="2.2" fill="var(--cream)"/><path d="M20 26.5c-3 0-5 2.6-5 4.4 0 1.6 1.6 2.1 5 2.1s5-.5 5-2.1c0-1.8-2-4.4-5-4.4z" fill="var(--cream)"/></svg>
-      <span class="brand-txt"><span class="brand-small">Centre Veterinari</span><span class="brand-big">de Cornellà</span></span>
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="assets/img/logo-centre-veterinari-cornella.webp" width="250" height="40" alt="Centre Veterinari de Cornellà · Medicina y cirugía para tu mascota">
     </a>
-    <!-- [PENDIENTE CLIENTE: logo oficial en SVG; este símbolo es provisional] -->
+    <!-- Logo tomado de su web (JPG 500×80). [PENDIENTE CLIENTE: logo en SVG o en alta resolución] -->
     <nav class="nav" id="nav" aria-label="Principal">
       <ul>
+        <li><a href="#clinica">La clínica</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#club-salud">Club Salud</a></li>
-        <li><a href="#etapas">Etapas</a></li>
         <li><a href="#consejos">Consejos</a></li>
-        <li><a href="#visitanos">Horario y mapa</a></li>
+        <li><a href="#visitanos">Horario</a></li>
       </ul>
     </nav>
     <a class="btn btn-sm btn-ink header-call" href="tel:+34934740404" aria-label="Llamar al 934 740 404"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>934 740 404</span></a>
@@ -89,18 +101,17 @@
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow reveal">Clínica veterinaria en Cornellà de Llobregat</p>
+      <p class="eyebrow reveal">Medicina y cirugía para tu mascota · Cornellà de Llobregat</p>
       <h1 id="h1" class="hero-title">
         <span class="line"><span>Tu mascota,</span></span>
         <span class="line"><span><em>como en casa.</em></span></span>
         <span class="line small"><span>Desde 1990.</span></span>
       </h1>
-      <p class="hero-lead reveal">Más de 35 años cuidando perros, gatos y exóticos en Cornellà, con el trato de una clínica de barrio y los medios de una clínica completa.</p>
+      <p class="hero-lead reveal">Más de 35 años en Cornellà con quirófano, rayos X, laboratorio y hospitalización propios, y el trato cercano de una clínica de tamaño mediano.</p>
       <div class="cta-row reveal">
-        <a class="btn btn-terra btn-lg" href="tel:+34934740404"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llamar · 934 740 404</a>
-        <a class="btn btn-wa btn-lg js-wa" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Cita por WhatsApp</a>
+        <a class="btn btn-leaf btn-lg" href="tel:+34934740404"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llamar · 934 740 404</a>
+        <a class="btn btn-ghost btn-lg js-wa" href="https://wa.me/34625140582" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp · 625 140 582<span class="sr"> (abre WhatsApp)</span></a>
       </div>
-      <p class="wa-note reveal"><mark class="pend">[POR VERIFICAR: número de WhatsApp]</mark></p>
       <a class="rating-chip reveal" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a4995a4710715d:0x66602c14d2242c0e" target="_blank" rel="noopener">
         <span class="rc-score">4,5</span>
         <span class="rc-stars" aria-hidden="true"><span style="--fill:90%">★★★★★</span></span>
@@ -109,50 +120,20 @@
       </a>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art">
       <div class="arch">
-        <svg class="arch-svg" viewBox="0 0 400 480">
-          <defs>
-            <clipPath id="archClip"><path d="M0 480V200C0 89.5 89.5 0 200 0s200 89.5 200 200v280z"/></clipPath>
-          </defs>
-          <g clip-path="url(#archClip)">
-            <rect width="400" height="480" fill="var(--terra)"/>
-            <circle class="sun" cx="300" cy="120" r="70" fill="var(--sun)"/>
-            <path d="M0 360c80-30 160-30 240-8s120 20 160 6v122H0z" fill="var(--terra-d)"/>
-            <!-- perro -->
-            <g class="pet dog">
-              <path d="M95 268c0-52 36-86 82-86s82 34 82 86v58c0 40-36 66-82 66s-82-26-82-66z" fill="var(--cream)"/>
-              <path class="ear-l" d="M100 214c-30 4-46 40-40 86 4 28 26 32 38 14 8-14 10-60 2-100z" fill="var(--ink)"/>
-              <path class="ear-r" d="M254 214c30 4 46 40 40 86-4 28-26 32-38 14-8-14-10-60-2-100z" fill="var(--ink)"/>
-              <path d="M177 182c-14 0-26 8-30 22 12 6 48 6 60 0-4-14-16-22-30-22z" fill="var(--sand)"/>
-              <ellipse cx="177" cy="330" rx="50" ry="40" fill="var(--sand)"/>
-              <g class="blink"><circle cx="146" cy="276" r="8" fill="var(--ink)"/><circle cx="208" cy="276" r="8" fill="var(--ink)"/></g>
-              <path d="M163 312c0-8 28-8 28 0 0 9-8 15-14 15s-14-6-14-15z" fill="var(--ink)"/>
-              <path d="M177 327v12m-14 6c8 8 20 8 28 0" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
-            </g>
-            <!-- gato -->
-            <g class="pet cat">
-              <path d="M262 320l6-62 36 30z" fill="var(--sage)"/>
-              <path d="M362 320l-6-62-36 30z" fill="var(--sage)"/>
-              <ellipse cx="312" cy="352" rx="62" ry="54" fill="var(--sage)"/>
-              <path d="M272 300l4-30 18 18z M352 300l-4-30-18 18z" fill="var(--sage-l)"/>
-              <g class="blink"><ellipse cx="290" cy="346" rx="7" ry="9" fill="var(--ink)"/><ellipse cx="334" cy="346" rx="7" ry="9" fill="var(--ink)"/></g>
-              <path d="M305 364h14l-7 8z" fill="var(--terra-d)"/>
-              <path d="M268 368l-24-4m24 12l-24 4m112-12l24-4m-24 12l24 4" stroke="var(--cream)" stroke-width="2.5" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
-        <span class="arch-tag t1">Perros</span>
-        <span class="arch-tag t2">Gatos</span>
-        <span class="arch-tag t3">Exóticos</span>
+        <img class="arch-img" src="assets/img/recepcion-800.webp" srcset="assets/img/recepcion-480.webp 480w, assets/img/recepcion-800.webp 800w" sizes="(min-width:1024px) 420px, 88vw" width="800" height="600" alt="Recepción del Centre Veterinari de Cornellà, con el mostrador verde y el rótulo del centro" fetchpriority="high">
+        <!-- Foto de su web (subida en 2015). [POR VERIFICAR: que la recepción siga igual] -->
+        <p class="status-chip" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="js-status">L–V 9–14 h y 17–21 h · S 10–14 h</span></p>
+        <span class="arch-tag t1">Párking para clientes</span>
+        <span class="arch-tag t2">Perros · Gatos · Exóticos</span>
       </div>
-      <!-- Ilustración propia (no IA). [PENDIENTE CLIENTE: fotos reales del centro para sustituir o acompañar] -->
     </div>
   </div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Medicina preventiva</span><span>Vacunas</span><span>Ecografía</span><span>Dermatología</span><span>Oftalmología</span><span>Cirugía</span><span>Odontología</span><span>Peluquería</span><span>Tienda</span>
-      <span>Medicina preventiva</span><span>Vacunas</span><span>Ecografía</span><span>Dermatología</span><span>Oftalmología</span><span>Cirugía</span><span>Odontología</span><span>Peluquería</span><span>Tienda</span>
+      <span>Medicina preventiva</span><span>Vacunas</span><span>Ecografía</span><span>Rayos X</span><span>Dermatología</span><span>Oftalmología</span><span>Cirugía</span><span>Odontología</span><span>Peluquería</span><span>Tienda</span>
+      <span>Medicina preventiva</span><span>Vacunas</span><span>Ecografía</span><span>Rayos X</span><span>Dermatología</span><span>Oftalmología</span><span>Cirugía</span><span>Odontología</span><span>Peluquería</span><span>Tienda</span>
     </div>
   </div>
 </section>
@@ -164,26 +145,64 @@
     <div class="why-grid">
       <div class="fact f-year reveal">
         <span class="fact-num">1990</span>
-        <span class="fact-lbl">Abierto desde 1990 en Cornellà de Llobregat.</span>
+        <span class="fact-lbl">De una consulta con un microscopio, un fonendoscopio y un veterinario, a la clínica de hoy.</span>
       </div>
-      <div class="fact f-team reveal">
-        <ul class="team-dots" aria-label="Equipo: 3 veterinarios, 3 auxiliares y 1 profesional de peluquería">
-          <li class="d-vet"></li><li class="d-vet"></li><li class="d-vet"></li><li class="d-aux"></li><li class="d-aux"></li><li class="d-aux"></li><li class="d-pel"></li>
-        </ul>
-        <p class="fact-lbl"><strong>3</strong> veterinarios, <strong>3</strong> auxiliares y <strong>1</strong> profesional de peluquería.</p>
-      </div>
+      <figure class="fact f-team reveal">
+        <img src="assets/img/equipo-2022-640.webp" srcset="assets/img/equipo-2022-640.webp 640w, assets/img/equipo-2022-1280.webp 1280w" sizes="(min-width:1024px) 560px, 92vw" width="1280" height="444" loading="lazy" alt="Foto de grupo del equipo del Centre Veterinari de Cornellà con sus uniformes">
+        <figcaption>
+          <ul class="team-dots" aria-hidden="true">
+            <li class="d-vet"></li><li class="d-vet"></li><li class="d-vet"></li><li class="d-aux"></li><li class="d-aux"></li><li class="d-aux"></li><li class="d-pel"></li>
+          </ul>
+          <span class="fact-lbl"><strong>3</strong> veterinarios, <strong>3</strong> auxiliares y <strong>1</strong> profesional de peluquería. <span class="muted">Foto del equipo publicada en su web (2022).</span></span>
+        </figcaption>
+      </figure>
       <div class="fact f-hours reveal">
         <span class="fact-num"><span class="js-count" data-to="49">49</span><small> h</small></span>
-        <span class="fact-lbl">abiertos cada semana.</span>
+        <span class="fact-lbl">abiertos cada semana, sábados por la mañana incluidos.</span>
       </div>
       <div class="fact f-species reveal">
         <p class="species"><span>Perros</span><span>Gatos</span><span>Exóticos</span></p>
         <span class="fact-lbl">Especies que atendemos.</span>
       </div>
-      <div class="fact f-shop reveal">
-        <svg class="fact-ico" aria-hidden="true"><use href="#i-scissors"/></svg>
-        <span class="fact-lbl"><strong>Peluquería y tienda</strong> en el mismo centro.</span>
-      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2b · LA CLÍNICA POR DENTRO (scroll horizontal) -->
+<section class="tour" id="clinica" aria-labelledby="tour-h">
+  <div class="tour-pin">
+    <div class="wrap tour-head">
+      <p class="eyebrow light reveal">La clínica por dentro</p>
+      <h2 id="tour-h" class="sec-title light reveal">Medios de clínica completa, <em>trato de barrio</em></h2>
+      <p class="tour-note reveal"><mark class="pend">[POR VERIFICAR: fotos de su web subidas en 2015 — confirmar que el local sigue así]</mark></p>
+    </div>
+    <div class="tour-viewport">
+      <ol class="tour-track" tabindex="0" aria-label="Galería de las instalaciones (desliza para ver más)">
+        <li class="room">
+          <img src="assets/img/tienda-800.webp" srcset="assets/img/tienda-480.webp 480w, assets/img/tienda-800.webp 800w, assets/img/tienda-1200.webp 1200w" sizes="(min-width:1024px) 46vw, 82vw" width="1600" height="1067" loading="lazy" alt="Recepción y tienda con estanterías de alimentación y accesorios">
+          <p class="room-n">01</p><h3>Recepción y tienda</h3>
+        </li>
+        <li class="room">
+          <img src="assets/img/consulta-750.webp" srcset="assets/img/consulta-480.webp 480w, assets/img/consulta-750.webp 750w" sizes="(min-width:1024px) 46vw, 82vw" width="750" height="500" loading="lazy" alt="Veterinarios en una de las consultas revisando una radiografía">
+          <p class="room-n">02</p><h3>Dos consultas</h3>
+        </li>
+        <li class="room">
+          <img src="assets/img/laboratorio-800.webp" srcset="assets/img/laboratorio-480.webp 480w, assets/img/laboratorio-800.webp 800w, assets/img/laboratorio-1200.webp 1200w" sizes="(min-width:1024px) 46vw, 82vw" width="1600" height="1067" loading="lazy" alt="Laboratorio de la clínica con microscopio y equipos de análisis">
+          <p class="room-n">03</p><h3>Laboratorio</h3>
+        </li>
+        <li class="room">
+          <img src="assets/img/hospitalizacion-800.webp" srcset="assets/img/hospitalizacion-480.webp 480w, assets/img/hospitalizacion-800.webp 800w, assets/img/hospitalizacion-1200.webp 1200w" sizes="(min-width:1024px) 46vw, 82vw" width="1600" height="1067" loading="lazy" alt="Zona de hospitalización con jaulas y un perro con gotero">
+          <p class="room-n">04</p><h3>Rayos X y hospitalización</h3>
+        </li>
+        <li class="room">
+          <img src="assets/img/quirofano-800.webp" srcset="assets/img/quirofano-480.webp 480w, assets/img/quirofano-800.webp 800w, assets/img/quirofano-1200.webp 1200w" sizes="(min-width:1024px) 46vw, 82vw" width="1600" height="1067" loading="lazy" alt="Dos veterinarios operando en el quirófano">
+          <p class="room-n">05</p><h3>Quirófano</h3>
+        </li>
+        <li class="room">
+          <img src="assets/img/peluqueria-800.webp" srcset="assets/img/peluqueria-480.webp 480w, assets/img/peluqueria-800.webp 800w, assets/img/peluqueria-1200.webp 1200w" sizes="(min-width:1024px) 46vw, 82vw" width="1600" height="1067" loading="lazy" alt="Peluquería: un perro blanco en la mesa de arreglo">
+          <p class="room-n">06</p><h3>Peluquería</h3>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -208,7 +227,7 @@
       <div class="panel" role="tabpanel" id="p-prev" aria-labelledby="t-prev" tabindex="0">
         <svg class="panel-ico" aria-hidden="true"><use href="#i-shield"/></svg>
         <h3>Prevención</h3>
-        <p>Lo que evita sustos: revisiones periódicas y un plan pensado para cada etapa.</p>
+        <p>Revisiones periódicas, vacunas y antiparasitarios para anticiparse a los problemas.</p>
         <ul class="chips">
           <li>Medicina general y pediatría</li><li>Medicina preventiva</li><li>Revisión semestral</li><li>Vacunas</li><li>Planes de salud</li><li>Manejo de la obesidad</li>
         </ul>
@@ -216,7 +235,7 @@
       <div class="panel" role="tabpanel" id="p-diag" aria-labelledby="t-diag" tabindex="0" hidden>
         <svg class="panel-ico" aria-hidden="true"><use href="#i-pulse"/></svg>
         <h3>Diagnóstico</h3>
-        <p>Pruebas de imagen y laboratorio para saber qué pasa y decidir con datos.</p>
+        <p>Pruebas de imagen y laboratorio en la propia clínica para saber qué pasa y decidir con datos.</p>
         <ul class="chips">
           <li>Radiología</li><li>Electrocardiograma (ECG)</li><li>Ecografía</li><li>Análisis clínicos</li>
         </ul>
@@ -232,15 +251,16 @@
       <div class="panel" role="tabpanel" id="p-cir" aria-labelledby="t-cir" tabindex="0" hidden>
         <svg class="panel-ico" aria-hidden="true"><use href="#i-cross"/></svg>
         <h3>Cirugía</h3>
-        <p>Servicio de cirugía del centro.</p>
+        <p>Quirófano y zona de hospitalización en la propia clínica.</p>
+        <ul class="chips"><li>Cirugía</li><li>Hospitalización</li></ul>
         <p class="small"><mark class="pend">[PENDIENTE CLIENTE: tipos de cirugía que quiere destacar]</mark></p>
       </div>
       <div class="panel" role="tabpanel" id="p-pel" aria-labelledby="t-pel" tabindex="0" hidden>
         <svg class="panel-ico" aria-hidden="true"><use href="#i-scissors"/></svg>
         <h3>Peluquería y tienda</h3>
-        <p>El equipo incluye 1 profesional de peluquería, y hay tienda en el propio centro.</p>
-        <ul class="chips"><li>Peluquería</li><li>Tienda</li></ul>
-        <p class="small"><mark class="pend">[PENDIENTE CLIENTE: servicios de peluquería y productos de la tienda]</mark></p>
+        <p>El equipo incluye 1 profesional de peluquería. En la tienda: alimentación, accesorios y antiparasitarios.</p>
+        <ul class="chips"><li>Peluquería</li><li>Alimentación</li><li>Accesorios</li><li>Antiparasitarios</li></ul>
+        <p class="small"><mark class="pend">[PENDIENTE CLIENTE: servicios de peluquería que quiere destacar]</mark></p>
       </div>
     </div>
   </div>
@@ -250,23 +270,53 @@
 <section class="club" id="club-salud" aria-labelledby="club-h">
   <div class="wrap">
     <div class="club-head">
-      <p class="eyebrow light reveal">Prevención con plan</p>
-      <h2 id="club-h" class="sec-title light reveal">Cuidarle antes de que haga falta</h2>
+      <p class="eyebrow light reveal">Planes de Prevención Avanzada</p>
+      <h2 id="club-h" class="sec-title light reveal">Club Salud: <em>cuidarle antes de que haga falta</em></h2>
+      <p class="club-lead reveal">Cuota mensual, prevención incluida y descuentos. Pide una <strong>cita informativa gratuita</strong> y te preparan un presupuesto personalizado.</p>
     </div>
     <div class="club-grid">
-      <article class="pass p-club reveal tilt">
-        <div class="pass-top"><span class="pass-kicker">Planes de Prevención Avanzada</span><svg class="pass-ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3>Club Salud</h3>
-        <p>El programa de prevención propio del centro.</p>
-        <p class="pass-meta"><mark class="pend">[PENDIENTE CLIENTE: qué incluye y precio del Club Salud]</mark></p>
-        <a class="btn btn-cream" href="tel:+34934740404">Pregunta por el Club Salud</a>
+      <article class="pass p-dog reveal tilt">
+        <div class="pass-top"><span class="pass-kicker">Club Salud · Perros de cualquier edad</span><svg class="pass-ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>Salud para tu perro</h3>
+        <div class="seg" role="radiogroup" aria-label="Elige el plan">
+          <button type="button" role="radio" aria-checked="true" data-plan="basic">Basic</button>
+          <button type="button" role="radio" aria-checked="false" data-plan="plus">Plus</button>
+          <span class="seg-pill" aria-hidden="true"></span>
+        </div>
+        <ul class="incl" aria-live="polite">
+          <li>Visitas por enfermedad</li>
+          <li>Vacunas (polivalente, rabia, gripe canina)</li>
+          <li>Revisiones trimestrales</li>
+          <li>Control de la presión arterial y control urinario</li>
+          <li>Comprimidos antiparasitarios</li>
+          <li class="only-plus">Análisis de sangre y ECG anual</li>
+          <li class="only-plus">Higiene dental bajo anestesia inhalatoria cuando sea necesaria</li>
+          <li>Descuentos en cirugía, medicación, pruebas, accesorios, peluquería y alimentación</li>
+          <li>Un gestor de salud que coordina todo</li>
+        </ul>
+        <p class="pass-meta">Cuota según presupuesto personalizado.</p>
+        <a class="btn btn-cream" href="tel:+34934740404">Pedir cita informativa gratuita</a>
+      </article>
+      <article class="pass p-cat reveal tilt">
+        <div class="pass-top"><span class="pass-kicker">Club Salud · Gatos</span><svg class="pass-ico" aria-hidden="true"><use href="#i-cat"/></svg></div>
+        <h3>Salud para tu gato</h3>
+        <ul class="incl">
+          <li>Revisiones y consultas incluidas en la cuota*</li>
+          <li>Dos revisiones al año con antiparasitarios internos y externos</li>
+          <li>Análisis de orina anual y control de la presión arterial</li>
+          <li>10&nbsp;% en la tienda con la tarifa VIP</li>
+          <li>Opcional: Plus Outdoor, Plus Chequeo anual, Plus Dental</li>
+        </ul>
+        <p class="pass-meta"><mark class="pend">[POR VERIFICAR: cuota vigente — su web indica 15,20 €/mes (2022)]</mark></p>
+        <p class="pass-foot">* Con cita previa y en horario de la clínica.</p>
+        <a class="btn btn-ink" href="tel:+34934740404">Pedir cita informativa gratuita</a>
       </article>
       <article class="pass p-pup reveal tilt">
         <div class="pass-top"><span class="pass-kicker">Hasta los 7 meses</span><svg class="pass-ico" aria-hidden="true"><use href="#i-paw"/></svg></div>
         <h3>Pack Cachorro</h3>
-        <p>Salud y prevención para tu cachorro hasta los 7 meses de edad.</p>
-        <p class="pass-meta"><mark class="pend">[PENDIENTE CLIENTE: qué incluye y precio del Pack Cachorro]</mark></p>
-        <a class="btn btn-ink" href="tel:+34934740404">Pregunta por el Pack Cachorro</a>
+        <p>Servicios y productos para cachorros con todo lo necesario en salud y prevención hasta los 7 meses de edad.</p>
+        <p class="pass-meta"><mark class="pend">[PENDIENTE CLIENTE: qué incluye exactamente y precio]</mark></p>
+        <a class="btn btn-ink" href="https://wa.me/34625140582?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20del%20Pack%20Cachorro." target="_blank" rel="noopener">Pedir info por WhatsApp<span class="sr"> (abre WhatsApp)</span></a>
       </article>
     </div>
   </div>
@@ -347,27 +397,27 @@
     </div>
     <div class="tips-grid">
       <article class="tip reveal">
-        <a href="https://www.veterinario.es/" target="_blank" rel="noopener">
-          <div class="tip-art t-leish" aria-hidden="true"><svg><use href="#i-mosquito"/></svg></div>
+        <a href="https://www.veterinario.es/la-prevencion-la-leishmaniosis/" target="_blank" rel="noopener">
+          <div class="tip-img"><img src="assets/img/blog-leishmaniosis-400.webp" srcset="assets/img/blog-leishmaniosis-400.webp 400w, assets/img/blog-leishmaniosis-700.webp 700w" sizes="(min-width:1024px) 400px, 92vw" width="700" height="464" loading="lazy" alt="Mosquito flebotomo, transmisor de la leishmaniosis, sobre la piel"></div>
           <p class="tip-cat">Perros · Prevención</p>
-          <h3>Leishmaniosis</h3>
-          <p class="small"><mark class="pend">[POR VERIFICAR: título exacto y URL del artículo]</mark></p>
+          <h3>La prevención de la leishmaniosis</h3>
+          <p class="small muted">Mosquiteras, repelentes, collares y vacunas: cómo combinar barreras según el riesgo de tu perro.</p>
           <span class="tip-more">Leer en su blog <span aria-hidden="true">→</span><span class="sr"> (abre en otra pestaña)</span></span>
         </a>
       </article>
       <article class="tip reveal">
-        <a href="https://www.veterinario.es/" target="_blank" rel="noopener">
-          <div class="tip-art t-pup" aria-hidden="true"><svg><use href="#i-paw"/></svg></div>
+        <a href="https://www.veterinario.es/la-llegada-de-un-nuevo-cachorro-de-perro-a-casa/" target="_blank" rel="noopener">
+          <div class="tip-img"><img src="assets/img/blog-cachorro-400.webp" srcset="assets/img/blog-cachorro-400.webp 400w, assets/img/blog-cachorro-700.webp 700w" sizes="(min-width:1024px) 400px, 92vw" width="700" height="640" loading="lazy" alt="Cachorro de bulldog francés gris"></div>
           <p class="tip-cat">Cachorros</p>
-          <h3>La llegada de un cachorro a casa</h3>
-          <p class="small"><mark class="pend">[POR VERIFICAR: título exacto y URL del artículo]</mark></p>
+          <h3>La llegada de un nuevo cachorro de perro a casa</h3>
+          <p class="small muted">El viaje, el primer día y la primera visita al veterinario.</p>
           <span class="tip-more">Leer en su blog <span aria-hidden="true">→</span><span class="sr"> (abre en otra pestaña)</span></span>
         </a>
       </article>
       <div class="news reveal">
-        <h3 id="news-h">Newsletter por especie</h3>
+        <h3>Newsletter por especie</h3>
         <ul class="species-pills"><li>Bulldogs</li><li>Caninos</li><li>Felinos</li><li>Exóticos</li></ul>
-        <p class="small"><mark class="pend">[PENDIENTE CLIENTE: enlace o formulario de alta]</mark></p>
+        <a class="btn btn-cream" href="https://www.veterinario.es/conocenos-mejor/boletin-informativo/" target="_blank" rel="noopener">Suscribirme<span class="sr"> (abre en otra pestaña)</span></a>
       </div>
     </div>
   </div>
@@ -380,28 +430,36 @@
       <p class="eyebrow reveal">Visítanos</p>
       <h2 id="visit-h" class="sec-title reveal">Horario y cómo llegar</h2>
       <div class="hours reveal">
-        <p class="hours-big"><strong>49 h</strong> abiertos a la semana</p>
-        <p><mark class="pend">[POR VERIFICAR: horario de lunes a domingo]</mark></p>
-        <p class="small"><mark class="pend">[PENDIENTE CLIENTE: ¿atienden urgencias? ¿en qué horario?]</mark></p>
+        <p class="hours-big"><strong>49 h</strong> a la semana · siempre con cita previa</p>
+        <table class="hours-table">
+          <caption class="sr">Horario de la clínica</caption>
+          <tbody>
+            <tr data-days="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>9:00 – 14:00 · 17:00 – 21:00</td></tr>
+            <tr data-days="6"><th scope="row">Sábados</th><td>10:00 – 14:00</td></tr>
+            <tr class="aug"><th scope="row">Agosto (L–V)</th><td>10:00 – 14:00 · 17:00 – 21:00</td></tr>
+          </tbody>
+        </table>
+        <p class="small"><mark class="pend">[POR VERIFICAR: sábados de agosto y festivos]</mark></p>
+        <p class="small urg"><strong>Urgencias fuera de horario:</strong> la clínica indica acudir a un hospital veterinario de urgencias.</p>
       </div>
       <address class="addr reveal">
-        Carrer de Marcelino Menéndez Pelayo, 37<br>
-        Cornellà de Llobregat (Barcelona) <mark class="pend">[POR VERIFICAR: código postal]</mark>
+        C/ Marcelino Menéndez y Pelayo, 37 (local 5)<br>
+        08940 Cornellà de Llobregat (Barcelona)
       </address>
-      <p class="near reveal">Cerca de Sant Boi, Sant Joan Despí, El Prat, L'Hospitalet y Esplugues.</p>
+      <p class="near reveal"><strong>Párking para clientes.</strong> Cerca de Sant Boi, Sant Joan Despí, El Prat, L'Hospitalet y Esplugues.</p>
       <div class="cta-row reveal">
-        <a class="btn btn-terra" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrer%20de%20Marcelino%20Men%C3%A9ndez%20Pelayo%2037%2C%20Cornell%C3%A0%20de%20Llobregat" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar<span class="sr"> (Google Maps, abre en otra pestaña)</span></a>
+        <a class="btn btn-leaf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrer%20de%20Marcelino%20Men%C3%A9ndez%20y%20Pelayo%2037%2C%2008940%20Cornell%C3%A0%20de%20Llobregat" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar<span class="sr"> (Google Maps, abre en otra pestaña)</span></a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x12a4995a4710715d:0x66602c14d2242c0e" target="_blank" rel="noopener">Ver ficha en Google<span class="sr"> (abre en otra pestaña)</span></a>
       </div>
     </div>
     <div class="map reveal" id="map">
       <div class="map-facade">
-        <svg class="map-art" viewBox="0 0 400 300" aria-hidden="true">
+        <svg class="map-art" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
           <rect width="400" height="300" fill="var(--sand)"/>
-          <path d="M-10 210L410 120M60-10l90 320M250-10l-40 320M-10 60l420 40" stroke="var(--cream)" stroke-width="14" fill="none"/>
-          <path d="M-10 250L410 220M330-10l30 320" stroke="var(--cream)" stroke-width="7" fill="none"/>
-          <path d="M200 92c-20 0-34 15-34 33 0 25 34 57 34 57s34-32 34-57c0-18-14-33-34-33z" fill="var(--terra)"/>
-          <circle cx="200" cy="125" r="11" fill="var(--cream)"/>
+          <path d="M-10 210L410 120M60-10l90 320M250-10l-40 320M-10 60l420 40" stroke="var(--paper)" stroke-width="14" fill="none"/>
+          <path d="M-10 250L410 220M330-10l30 320" stroke="var(--paper)" stroke-width="7" fill="none"/>
+          <path d="M200 92c-20 0-34 15-34 33 0 25 34 57 34 57s34-32 34-57c0-18-14-33-34-33z" fill="var(--leaf)"/>
+          <circle cx="200" cy="125" r="11" fill="var(--paper)"/>
         </svg>
         <button class="btn btn-ink map-load" type="button">Cargar mapa interactivo</button>
         <p class="map-note">El mapa se carga desde Google Maps solo si lo pides.</p>
@@ -420,20 +478,21 @@
         <span class="c-lbl">Llamar</span>
         <span class="c-val">934 740 404</span>
       </a>
-      <a class="c-card c-wa reveal js-wa" href="#contacto" id="contacto-whatsapp">
+      <a class="c-card c-wa reveal js-wa" href="https://wa.me/34625140582" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
         <span class="c-lbl">WhatsApp</span>
-        <span class="c-val"><mark class="pend">[POR VERIFICAR: número]</mark></span>
+        <span class="c-val">625 140 582</span>
+        <span class="sr">(abre WhatsApp)</span>
+      </a>
+      <a class="c-card c-mail reveal" href="mailto:veterinari.cornella@gmail.com">
+        <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+        <span class="c-lbl">Email</span>
+        <span class="c-val c-email">veterinari.cornella@gmail.com</span>
       </a>
       <div class="c-card c-addr reveal">
         <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
         <span class="c-lbl">Dirección</span>
-        <span class="c-val">C/ Marcelino Menéndez Pelayo, 37 · Cornellà de Llobregat</span>
-      </div>
-      <div class="c-card c-mail reveal">
-        <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
-        <span class="c-lbl">Email</span>
-        <span class="c-val"><mark class="pend">[PENDIENTE CLIENTE: email]</mark></span>
+        <span class="c-val">C/ Marcelino Menéndez y Pelayo, 37 · 08940 Cornellà</span>
       </div>
     </div>
   </div>
@@ -446,7 +505,7 @@
     <div>
       <p class="foot-brand">Centre Veterinari de Cornellà</p>
       <p>Desde 1990 · Perros, gatos y exóticos · Peluquería y tienda</p>
-      <p>C/ Marcelino Menéndez Pelayo, 37 · Cornellà de Llobregat · <a href="tel:+34934740404">934 740 404</a></p>
+      <p>C/ Marcelino Menéndez y Pelayo, 37 (local 5) · 08940 Cornellà de Llobregat · <a href="tel:+34934740404">934 740 404</a></p>
     </div>
     <ul class="legal">
       <li><mark class="pend">[PENDIENTE CLIENTE: Aviso legal]</mark></li>
@@ -454,13 +513,13 @@
       <li><mark class="pend">[PENDIENTE CLIENTE: Cookies]</mark></li>
     </ul>
   </div>
-  <p class="wrap foot-note">Propuesta de rediseño · muestra privada, no publicada.</p>
+  <p class="wrap foot-note">Propuesta de rediseño · muestra privada, no publicada. Fotos y logo: web actual del centro.</p>
 </footer>
 
 <!-- Barra fija de acción en móvil -->
 <nav class="dock" aria-label="Pedir cita">
-  <a class="btn btn-terra" href="tel:+34934740404"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
-  <a class="btn btn-wa js-wa" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-leaf" href="tel:+34934740404"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+  <a class="btn btn-cream js-wa" href="https://wa.me/34625140582" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp<span class="sr"> (abre WhatsApp)</span></a>
 </nav>
 
 <!-- Iconos propios -->
@@ -475,7 +534,7 @@
   <symbol id="i-cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8m-4-4h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="17" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 8.6L20 18M8.3 15.4L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="1.9" ry="2.5" fill="currentColor"/><ellipse cx="12" cy="6.5" rx="1.9" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="9" rx="1.9" ry="2.5" fill="currentColor"/><path d="M12 11.5c-3 0-5.5 3.5-5.5 5.6 0 1.8 1.7 2.4 5.5 2.4s5.5-.6 5.5-2.4c0-2.1-2.5-5.6-5.5-5.6z" fill="currentColor"/></symbol>
-  <symbol id="i-mosquito" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="1.6" ry="4.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.6" fill="currentColor"/><path d="M12 6L12 2.5M11 13C7 10 4 9 3 10s2 4 8 4M13 13c4-3 7-4 8-3s-2 4-8 4M10.8 16l-3 4M13.2 16l3 4M11 11.5L7 15M13 11.5l4 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5 20v-8.5L4 4l4.5 3.5h7L20 4l-1 7.5V20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/><path d="M11 15.5h2l-1 1z" fill="currentColor"/></symbol>
 </svg>
 
 <script src="assets/js/main.js" defer></script>

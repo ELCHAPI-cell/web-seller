@@ -1,5 +1,5 @@
 # 001 · Sin fotos del cliente → ilustración vectorial propia, no fotos genéricas
-Estado: Propuesto
+Estado: Propuesto — en esta web se sustituyó por fotos reales en la v2 (ver 004)
 Categoría: 3D/medios
 Webs donde se aplicó: Centre Veterinari de Cornellà (24-11-2026)
 

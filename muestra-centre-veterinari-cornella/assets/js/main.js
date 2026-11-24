@@ -2,13 +2,6 @@
 (function () {
   "use strict";
 
-  /* ===== CONFIGURACIÓN =====
-     [POR VERIFICAR: número de WhatsApp] — cuando el cliente lo confirme,
-     pon aquí el número con prefijo de país y sin espacios (ej. "34600000000").
-     Mientras esté vacío, los botones de WhatsApp llevan a la sección de contacto. */
-  var WHATSAPP = "";
-  var WA_TEXT = "Hola, quería pedir cita en el Centre Veterinari de Cornellà.";
-
   var doc = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var conn = navigator.connection || {};
@@ -16,15 +9,52 @@
   if (lite) doc.classList.add("lite");
   var motion = !reduce && !lite && "IntersectionObserver" in window;
   if (motion) doc.classList.add("js-motion");
+  var desktop = window.matchMedia("(min-width: 1024px)");
 
-  /* WhatsApp */
-  if (WHATSAPP) {
-    document.querySelectorAll(".js-wa").forEach(function (a) {
-      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WA_TEXT);
-      a.target = "_blank";
-      a.rel = "noopener";
-    });
+  /* ===== Horario (verificado en veterinario.es/contacto-y-horarios, 24-11-2026) =====
+     0=domingo … 6=sábado. Tramos en minutos. En agosto (L–V) abren a las 10:00.
+     Sábados de agosto y festivos: no publicados → no se afirma nada. */
+  function schedule(month, dow) {
+    if (dow >= 1 && dow <= 5) return month === 8 ? [[600, 840], [1020, 1260]] : [[540, 840], [1020, 1260]];
+    if (dow === 6) return month === 8 ? null : [[600, 840]];
+    return [];
   }
+  var DAYS = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
+  function hhmm(m) { return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2); }
+  function madridNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", month: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+      return { dow: dow, min: (+o.hour) * 60 + (+o.minute), month: +o.month };
+    } catch (e) { var d = new Date(); return { dow: d.getDay(), min: d.getHours() * 60 + d.getMinutes(), month: d.getMonth() + 1 }; }
+  }
+  function updateStatus() {
+    var el = document.querySelector(".js-status");
+    if (!el) return;
+    var chip = el.parentNode, n = madridNow(), today = schedule(n.month, n.dow);
+    if (today === null) { el.textContent = "Agosto: consulta el horario del sábado"; chip.classList.remove("open"); return; }
+    for (var i = 0; i < today.length; i++) {
+      if (n.min >= today[i][0] && n.min < today[i][1]) { el.textContent = "Abierto ahora · hasta las " + hhmm(today[i][1]); chip.classList.add("open"); return; }
+    }
+    chip.classList.remove("open");
+    for (var j = 0; j < today.length; j++) {
+      if (n.min < today[j][0]) { el.textContent = "Cerrado · abre hoy a las " + hhmm(today[j][0]); return; }
+    }
+    for (var k = 1; k <= 7; k++) {
+      var d = (n.dow + k) % 7, s = schedule(n.month, d);
+      if (s && s.length) { el.textContent = "Cerrado · abre " + (k === 1 ? "mañana" : DAYS[d]) + " a las " + hhmm(s[0][0]); return; }
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+  /* Marca la fila de hoy en la tabla de horario */
+  (function () {
+    var n = madridNow();
+    document.querySelectorAll(".hours-table tr[data-days]").forEach(function (tr) {
+      if (tr.dataset.days.split(",").indexOf(String(n.dow)) > -1) tr.classList.add("today");
+    });
+  })();
 
   /* Menú móvil */
   var menuBtn = document.querySelector(".menu-btn");
@@ -37,42 +67,54 @@
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
 
-  /* Cabecera y barra fija móvil según scroll */
+  /* Scroll: cabecera, barra móvil, línea de vida y galería horizontal */
   var header = document.querySelector(".site-header");
   var dock = document.querySelector(".dock");
   var hero = document.querySelector(".hero");
   var contact = document.getElementById("contacto");
   var timeline = document.querySelector(".timeline");
   var stages = document.querySelectorAll(".stage");
+  var tour = document.querySelector(".tour");
+  var track = document.querySelector(".tour-track");
+  var tourDist = 0;
+  function measureTour() {
+    if (motion && desktop.matches) {
+      track.style.setProperty("--tx", "0px");
+      var last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      tourDist = Math.max(0, last.offsetLeft + last.offsetWidth + pad - window.innerWidth);
+      tour.style.setProperty("--tour-dist", tourDist + "px");
+    } else {
+      tourDist = 0; tour.style.removeProperty("--tour-dist"); track.style.removeProperty("--tx");
+    }
+  }
   var ticking = false;
   function onScroll() {
     ticking = false;
-    var y = window.scrollY;
+    var y = window.scrollY, vh = window.innerHeight;
     header.classList.toggle("scrolled", y > 8);
-    var heroEnd = hero.offsetTop + hero.offsetHeight * 0.6;
     var c = contact.getBoundingClientRect();
-    var inContact = c.top < window.innerHeight && c.bottom > 0;
-    dock.classList.toggle("show", y > heroEnd && !inContact);
-    /* Línea de vida: avanza con el scroll */
+    dock.classList.toggle("show", y > hero.offsetTop + hero.offsetHeight * 0.6 && !(c.top < vh && c.bottom > 0));
     var r = timeline.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.25)));
-    if (!motion) p = 1;
+    var p = motion ? Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.25))) : 1;
     timeline.style.setProperty("--prog", p.toFixed(3));
-    stages.forEach(function (s, i) { s.classList.toggle("lit", p >= (i / stages.length) + 0.02 || p === 1); });
+    stages.forEach(function (s, i) { s.classList.toggle("lit", p === 1 || p >= i / stages.length + 0.02); });
+    if (tourDist) {
+      var tr = tour.getBoundingClientRect();
+      var tp = Math.min(1, Math.max(0, -tr.top / (tr.height - vh)));
+      track.style.setProperty("--tx", (-tp * tourDist).toFixed(1) + "px");
+    }
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
+  window.addEventListener("resize", function () { measureTour(); onScroll(); });
+  window.addEventListener("load", function () { measureTour(); onScroll(); });
+  measureTour(); onScroll();
 
   /* Entradas al hacer scroll */
   document.querySelectorAll(".team-dots li").forEach(function (li, i) { li.style.setProperty("--i", i); });
   var revealables = document.querySelectorAll(".reveal, .hero-title, .hero-art, .f-team");
   if (motion) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-      });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     revealables.forEach(function (el) { io.observe(el); });
   } else {
@@ -122,12 +164,27 @@
       if (n) { e.preventDefault(); select(n, true); }
     });
   });
-  /* Enlaces de "Etapas de vida" que abren la pestaña correspondiente */
   document.querySelectorAll("[data-tab]").forEach(function (a) {
     a.addEventListener("click", function () { var t = document.getElementById(a.dataset.tab); if (t) select(t); });
   });
 
-  /* Tarjetas Club Salud / Pack Cachorro: brillo e inclinación sutil con el ratón */
+  /* Club Salud perros: interruptor Basic / Plus (radiogroup con flechas) */
+  var dogCard = document.querySelector(".p-dog");
+  var radios = Array.prototype.slice.call(document.querySelectorAll(".seg [role=radio]"));
+  function setPlan(btn, focus) {
+    radios.forEach(function (b) { var on = b === btn; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    dogCard.classList.toggle("plus", btn.dataset.plan === "plus");
+    if (focus) btn.focus();
+  }
+  radios.forEach(function (b, i) {
+    b.addEventListener("click", function () { setPlan(b); });
+    b.addEventListener("keydown", function (e) {
+      if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].indexOf(e.key) > -1) { e.preventDefault(); setPlan(radios[(i + 1) % 2], true); }
+    });
+  });
+  if (radios.length) setPlan(radios[0]);
+
+  /* Tarjetas del Club: brillo e inclinación sutil con el ratón (solo escritorio) */
   if (motion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".tilt").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
@@ -135,7 +192,7 @@
         var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         card.style.setProperty("--mx", (x * 100) + "%");
         card.style.setProperty("--my", (y * 100) + "%");
-        card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 5).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 6).toFixed(2) + "deg)";
+        card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 4).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 5).toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function () { card.style.transform = ""; });
     });
@@ -146,10 +203,10 @@
   if (mapBtn) {
     mapBtn.addEventListener("click", function () {
       var f = document.createElement("iframe");
-      f.title = "Mapa: Centre Veterinari de Cornellà, Carrer de Marcelino Menéndez Pelayo 37";
+      f.title = "Mapa: Centre Veterinari de Cornellà, C/ Marcelino Menéndez y Pelayo 37, Cornellà de Llobregat";
       f.loading = "lazy";
       f.referrerPolicy = "no-referrer-when-downgrade";
-      f.src = "https://www.google.com/maps?q=" + encodeURIComponent("Centre Veterinari de Cornellà, Carrer de Marcelino Menéndez Pelayo 37, Cornellà de Llobregat") + "&output=embed";
+      f.src = "https://www.google.com/maps?q=" + encodeURIComponent("Centre Veterinari de Cornellà, Carrer de Marcelino Menéndez y Pelayo 37, 08940 Cornellà de Llobregat") + "&output=embed";
       var box = document.getElementById("map");
       box.querySelector(".map-facade").remove();
       box.appendChild(f);
