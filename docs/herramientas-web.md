@@ -24,7 +24,7 @@ No son "conexiones" de GitHub ni conectores de Claude: son **bibliotecas de cód
 |---|---|---|---|
 | GSAP (+ ScrollTrigger, SplitText…) | Motor de animación y animaciones ligadas al scroll | Gratis, también comercial (licencia "No Charge" de Webflow). Solo pide licencia de pago si los usuarios finales pagan por usar el sitio, que no es nuestro caso | `npm install gsap` |
 | Lenis | Scroll suave | Código abierto (MIT) | `npm install lenis` |
-| React Bits (reactbits.dev) | 165+ componentes animados: textos, fondos, botones, efectos | Versión gratis MIT (uso libre, también comercial). Existe "React Bits Pro" de pago, no necesaria | Copiar el componente o `npx shadcn add` |
+| React Bits (reactbits.dev) | 165+ componentes animados: textos, fondos, botones, efectos | **MIT + Commons Clause** (comprobado el 24-11-2026): uso libre en webs, también comerciales y de pago; prohibido revender o redistribuir los componentes en sí. Copiar la licencia junto al código. Ojo: algunos dependen de la librería `motion` (ver aprendizaje 006) | Copiar el componente o `npx shadcn add` |
 | 21st.dev | Catálogo de componentes React de la comunidad (heroes, fondos, navegación…) | Componentes MIT. Cuenta gratis con instalaciones diarias limitadas; tiene un servidor MCP (conector para Claude Code) con clave API propia | `npx shadcn add "https://21st.dev/r/…"` o su MCP |
 
 ## Consecuencias para nuestro sistema
@@ -35,5 +35,5 @@ No son "conexiones" de GitHub ni conectores de Claude: son **bibliotecas de cód
 5. **GitHub:** el vídeo no habla de sincronización. Nuestra sincronización (hook + autosync + repositorio `ELCHAPI-cell/web-seller`) ya funciona y no cambia.
 
 ## Pendiente de decidir con Joan
-- Next.js o Vite (recomendación: Vite + React, más simple para webs de una página).
+- ~~Next.js o Vite~~ → **Vite + React** (usado en el veterinario v2, 24-11-2026), con dos salidas: `dist/` y un solo archivo (aprendizaje 004).
 - Conectar el MCP de 21st.dev en Claude Code (requiere crear cuenta y clave en 21st.dev/mcp; la clave la pega Joan, nunca en el chat).

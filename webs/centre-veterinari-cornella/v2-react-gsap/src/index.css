@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Fuentes libres (OFL), solo el juego latino (incluye à, é, ñ, ç, l·l). Licencias en assets/fonts/. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* Paleta sacada de su marca (logo, mostrador y uniformes). Ver INFORME §3. */
+@theme {
+  --color-crema: #f6f4ec;
+  --color-piedra: #e8e6dc;
+  --color-botella: #1f3a2e;   /* verde muy oscuro del logo y del mostrador */
+  --color-botella-2: #2b4d3d;
+  --color-logo: #84b448;      /* verde de la cruz del logo */
+  --color-hoja: #456a22;      /* verde del logo oscurecido para texto sobre claro (≥ 5:1 sobre crema y piedra) */
+  --color-lima: #b5d334;      /* uniformes del equipo: solo sobre fondo oscuro */
+  --color-tinta: #17241d;
+  --color-gris: #55625a;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-crema); color: var(--color-tinta); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-logo); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-lima); color: var(--color-botella); }
+}
+
+/* Lenis (scroll suave) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Marcas de dato pendiente (regla 1): amarillo, visibles */
+.pendiente {
+  background: #ffe86b; color: #1b1b1b; padding: 0.05em 0.35em; border-radius: 4px;
+  font-family: var(--font-sans); font-weight: 600; font-size: 0.85em; letter-spacing: 0;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+/* Lector de pantalla */
+.sr-only-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Carrusel nativo en móvil */
+.snap-row { scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; }
+
+/* Rayas de la cruz, como en el logo */
+.rayas { background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / .22) 0 3px, transparent 3px 9px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

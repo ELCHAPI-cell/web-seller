@@ -4,6 +4,15 @@ Léelo antes de diseñar cualquier web. Una línea por aprendizaje.
 
 | ID | Problema concreto | Decisión | Estado |
 |---|---|---|---|
-| 001 | Sin fotos del cliente accesibles | Ilustración SVG propia, nunca fotos genéricas que parezcan el local | Propuesto |
+| 001 | Sin fotos del cliente accesibles | Ilustración SVG propia, nunca fotos genéricas que parezcan el local (si hay fotos reales, ver 008) | Propuesto |
 | 002 | Muestra abierta con doble clic: fuentes bloqueadas en file:// y mapa pesado | Fuentes incrustadas no bloqueantes + mapa que carga al pulsar | Propuesto |
 | 003 | Encargo pide aggregateRating en Schema | No se pone; nota visible con fecha (regla 3) | Propuesto |
+| 004 | Web React que hay que abrir con doble clic y que tiene 3D pesado | Dos salidas: dist/ (3D aparte, el móvil no lo baja) + un solo HTML para doble clic | Validado |
+| 005 | Negocio de servicios sin objeto protagonista para 3D | El logo extruido en 3D, que además ordena las áreas (gira con el scroll); SVG en móvil | Propuesto |
+| 006 | Efecto de React Bits que trae otra librería o su propio scroll | Reescribir con GSAP; desactivar su scroll suave (lo hace Lenis); licencia MIT + Commons Clause | Propuesto |
+| 007 | Titular partido con SplitText leído a trozos | Texto completo solo para lector + piezas con aria-hidden (aria: 'none') | Validado |
+| 008 | Fotos reales del local pero antiguas | Usarlas como reales con UNA nota al pie de la galería | Validado |
+| 009 | Horario o cifras distintas según la fuente | Web oficial + comprobar en Google ese día; lo demás, POR VERIFICAR | Propuesto |
+| 010 | Verde de marca claro ilegible / listas animadas con opacidad | Tono oscuro derivado para texto; animar posición, no opacidad; carruseles con foco | Propuesto |
+| 011 | Pendiente marcado sin buscar bien | grep en el texto de todas las páginas antes de decir "no aparece" | Validado |
+| 012 | Informe sin URL por dato | Tabla dato → URL exacta; deducciones propias marcadas | Validado |

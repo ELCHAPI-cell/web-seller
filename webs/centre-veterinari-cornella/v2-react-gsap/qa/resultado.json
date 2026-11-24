@@ -1,0 +1,34 @@
+[
+ {
+  "caso": "375-movimiento",
+  "ok": true,
+  "errores_consola": [],
+  "desbordes_en_y": [],
+  "descarga_3D": false,
+  "kb_transferidos": 459
+ },
+ {
+  "caso": "375-reducido",
+  "ok": true,
+  "errores_consola": [],
+  "desbordes_en_y": [],
+  "descarga_3D": false,
+  "kb_transferidos": 459
+ },
+ {
+  "caso": "1440-movimiento",
+  "ok": true,
+  "errores_consola": [],
+  "desbordes_en_y": [],
+  "descarga_3D": true,
+  "kb_transferidos": 751
+ },
+ {
+  "caso": "1440-reducido",
+  "ok": true,
+  "errores_consola": [],
+  "desbordes_en_y": [],
+  "descarga_3D": false,
+  "kb_transferidos": 494
+ }
+]
