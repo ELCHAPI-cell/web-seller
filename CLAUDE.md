@@ -11,9 +11,10 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 1. **Análisis del negocio real**: su web actual (todas sus páginas), su ficha de Google, plataformas de reservas y redes públicas. Lista lo encontrado con su fuente y lo que **no** has podido ver bien.
 2. **Lee `docs/aprendizajes/indice.md`** e identifica qué problemas de la lista tiene esta empresa.
 3. **Concepto** para Joan: estructura, paleta, tipografía, portada, qué se mueve y cómo (escritorio y móvil), qué piezas 3D o medios hacen falta y de dónde saldrán. Sin su aprobación no se construye.
-4. **Construcción** desde cero en `webs/<negocio>/` con las herramientas de construcción (abajo).
+4. **Construcción** desde cero en `webs/<negocio>/` (una subcarpeta por versión: `v1-…`, `v2-…`), con las herramientas obligatorias (abajo) y solo desde el terminal del Mac.
 5. **Revisión real**: capturas a 375 y 1440 px y vídeo del scroll en ambos (`scripts/shots.py ruta/al/index.html`), con y sin `prefers-reduced-motion`.
-6. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
+6. **Informe** `webs/<negocio>/<versión>/INFORME.md`: datos con fuente, pendientes, comprobación de herramientas (`npm ls`), efectos usados y adaptados, capturas.
+7. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
 
 ## Reglas que no se negocian
 1. **Verdad.** Nunca inventar reseñas, testimonios, puntuaciones, años, premios, precios, horarios ni nombres de empleados. Lo no confirmado: `[POR VERIFICAR: …]` o `[PENDIENTE CLIENTE: …]`, resaltado en amarillo.
@@ -29,11 +30,19 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 11. **Móvil primero y versión ligera.** Diseña y revisa primero a 375 px, luego escritorio al mismo nivel. Siempre una alternativa ligera para móviles lentos y para `prefers-reduced-motion`.
 12. **Revisión real.** Capturas y vídeo de scroll en móvil y escritorio antes de enseñar nada.
 
-## Herramientas de construcción (ver `docs/herramientas-web.md`)
-- Cada web es un proyecto **React (Vite) + Tailwind + GSAP (con ScrollTrigger) + Lenis**, compilado a archivos estáticos.
-- Efectos listos como piezas de partida: **React Bits** (MIT) y **21st.dev** (MIT). Siempre adaptados a la empresa (colores, textos, ritmo); nunca una web hecha solo pegando componentes.
-- Objetos 3D: **Three.js / React Three Fiber** con modelos del cliente, Blender o Higgsfield.
-- Son bibliotecas de código, no conexiones de GitHub: no se conecta nada a la cuenta de Joan.
+## Herramientas de construcción — OBLIGATORIAS (ver `docs/herramientas-web.md`)
+Esto no es opcional ni "si hace falta". Cada web nueva cumple los 4 puntos y lo demuestra:
+1. **Proyecto React (Vite) + Tailwind + GSAP (con ScrollTrigger) + Lenis.** Antes de diseñar, créalo e instala las dependencias (`npm create vite@latest`, `npm install gsap lenis` y Tailwind). **Comprueba** que están instaladas (`npm ls gsap lenis react`) y pega el resultado en el informe de la web.
+2. **Al menos un efecto de React Bits o 21st.dev**, adaptado a la empresa (colores, textos, velocidad, contenido). Nunca pegado tal cual ni una web hecha solo de componentes. En el informe: qué efecto, de dónde sale y qué se cambió.
+3. **Movimiento con GSAP + Lenis** en la portada y en al menos dos secciones, con su versión ligera para móvil y `prefers-reduced-motion`.
+4. **Three.js / React Three Fiber** cuando el negocio tenga un protagonista claro (objeto, producto, local). Si decides no usarlo, explícalo en el concepto.
+
+**Si en algún caso crees que una de estas herramientas no conviene, NO decidas sola: para y pregúntale a Joan, con el motivo.** Saltarse una herramienta sin su sí es un fallo.
+
+Son bibliotecas de código (licencias libres, verificadas), no conexiones de GitHub: no se conecta nada a la cuenta de Joan.
+
+## Dónde se construye — SOLO en el terminal del Mac
+Las webs se construyen únicamente con Claude Code en el **terminal del MacBook de Joan** (carpeta `~/Documents/web-seller`): ahí hay internet para analizar al cliente, Chrome real para capturas y tarjeta gráfica para el 3D. **Si estás en la versión web o móvil de Claude Code, no construyas webs**: dilo y pide a Joan que lo abra en el terminal. Desde la web solo se permiten cambios de documentación.
 
 ## Medir el movimiento (no adivinar)
 1. En referencias en vivo: leer en el código cargado duraciones, curvas (`ease`) y tramos de scroll.
