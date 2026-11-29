@@ -30,6 +30,14 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 11. **Móvil primero y versión ligera.** Diseña y revisa primero a 375 px, luego escritorio al mismo nivel. Siempre una alternativa ligera para móviles lentos y para `prefers-reduced-motion`.
 12. **Revisión real.** Capturas y vídeo de scroll en móvil y escritorio antes de enseñar nada.
 
+## Cómo crece el sistema (Joan, 29/11/2026)
+Cada web debe salir mejor que la anterior. Las reglas no están cerradas: se irán añadiendo con cada web.
+- **Al empezar cada sesión:** trae lo último de GitHub (`git pull --rebase origin main`) y di en una línea cuántos aprendizajes hay y cuál es el último. Si no coincide con GitHub, arréglalo antes de trabajar.
+- **Cuando Joan diga "nueva regla: …"** (o corrija algo que deba valer para todas las webs): regístralo al momento como aprendizaje con estado **Validado** y, si es una norma general, añádelo también a "Nivel de experiencia exigido" o a las reglas. Confírmale en una frase dónde ha quedado.
+- **Al terminar cada web:** escribe en el INFORME un apartado "Para que la próxima sea mejor": 3–5 mejoras concretas que harías la próxima vez. Cada una se registra como aprendizaje "Propuesto".
+- **Ascenso:** un aprendizaje que funciona en 2 webs o que Joan aprueba pasa a "Validado" y se aplica por defecto. Si además vale para cualquier negocio, se convierte en regla del "Nivel de experiencia exigido".
+- Nunca se borra un aprendizaje: si deja de valer, se marca "Descartado" o "Mejorado por NNN".
+
 ## Nivel de experiencia exigido (Joan, 29/11/2026)
 Las webs NO pueden parecer webs tradicionales (cabecera + bloques + tarjetas). Cada web debe tener, como mínimo:
 - **Transiciones 3D** entre secciones (cámara, profundidad, giros o perspectiva ligados al scroll), no solo fundidos.
