@@ -18,3 +18,4 @@ Léelo antes de diseñar cualquier web. Una línea por aprendizaje.
 | 012 | Informe sin URL por dato | Tabla dato → URL exacta; deducciones propias marcadas | Validado |
 | 013 | 3D protagonista con aspecto de juguete (bloques, rayas) | Volumen único con bordes suaves, material mate/satinado, luz suave; 2 propuestas en captura | Propuesto |
 | 014 | Web React lenta en móvil (LCP > 2,5 s) | Portada prerender en el build; 3D después; medir con Lighthouse móvil | Propuesto |
+| 015J | Web hecha solo con código y fotos viejas: genérica, sin 3D en móvil | Recursos primero: portada generada + 3D en imagen y vídeo + scroll de referencia grabado + DESIGN.md; móvil con vídeo | Validado |

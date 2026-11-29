@@ -10,11 +10,12 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 ## Cómo se trabaja una web (de momento, paso a paso con Joan)
 1. **Análisis del negocio real**: su web actual (todas sus páginas), su ficha de Google, plataformas de reservas y redes públicas. Lista lo encontrado con su fuente y lo que **no** has podido ver bien.
 2. **Lee `docs/aprendizajes/indice.md`** e identifica qué problemas de la lista tiene esta empresa.
-3. **Concepto** para Joan: estructura, paleta, tipografía, portada, qué se mueve y cómo (escritorio y móvil), qué piezas 3D o medios hacen falta y de dónde saldrán. Sin su aprobación no se construye.
-4. **Construcción** desde cero en `webs/<negocio>/` (una subcarpeta por versión: `v1-…`, `v2-…`), con las herramientas obligatorias (abajo) y solo desde el terminal del Mac.
-5. **Revisión real**: capturas a 375 y 1440 px y vídeo del scroll en ambos (`scripts/shots.py ruta/al/index.html`), con y sin `prefers-reduced-motion`.
-6. **Informe** `webs/<negocio>/<versión>/INFORME.md`: datos con fuente, pendientes, comprobación de herramientas (`npm ls`), efectos usados y adaptados, capturas.
-7. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
+3. **Recursos y referencias primero** (ver `docs/metodo-webs-3d.md`): graba en vídeo el scroll de cada web de referencia que dé Joan; crea `webs/<negocio>/<versión>/DESIGN.md` (colores, tipografía, espaciado, movimiento); prepara la imagen de portada y el objeto/escena 3D como imagen + vídeo corto (Higgsfield con permiso de créditos, o Blender). Enséñaselos a Joan antes de programar.
+4. **Concepto** para Joan: estructura, paleta, tipografía, portada, qué se mueve y cómo (escritorio y móvil), qué piezas 3D o medios hacen falta y de dónde saldrán. Sin su aprobación no se construye.
+5. **Construcción** desde cero en `webs/<negocio>/` (una subcarpeta por versión: `v1-…`, `v2-…`), con las herramientas obligatorias (abajo) y solo desde el terminal del Mac.
+6. **Revisión real**: capturas a 375 y 1440 px y vídeo del scroll en ambos (`scripts/shots.py ruta/al/index.html`), con y sin `prefers-reduced-motion`.
+7. **Informe** `webs/<negocio>/<versión>/INFORME.md`: datos con fuente, pendientes, comprobación de herramientas (`npm ls`), efectos usados y adaptados, capturas.
+8. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
 
 ## Reglas que no se negocian
 1. **Verdad.** Nunca inventar reseñas, testimonios, puntuaciones, años, premios, precios, horarios ni nombres de empleados. Lo no confirmado: `[POR VERIFICAR: …]` o `[PENDIENTE CLIENTE: …]`, resaltado en amarillo.
@@ -45,7 +46,9 @@ Las webs NO pueden parecer webs tradicionales (cabecera + bloques + tarjetas). C
 - **Interactividad**: algo responde al usuario además del scroll (cursor, arrastrar, tocar, girar un objeto, elegir un área…), con su equivalente táctil en móvil.
 - Todo construido con datos reales del negocio: **no se inventa nada** (regla 1). Si falta material para un efecto, se pregunta antes (regla 10).
 - Calidad del 3D: aspecto premium (volúmenes suaves, materiales mate o satinados, luz suave). Nunca cubos con rayas ni aspecto de juguete.
-- Velocidad en móvil: la portada se genera de antemano (prerender) para que lo principal se vea en menos de 2,5 s (Lighthouse móvil); el 3D se carga después y solo en escritorio o en móviles capaces.
+- **El móvil también tiene 3D y movimiento**, nunca una versión plana: el objeto/escena 3D se muestra como vídeo ligero o secuencia de imágenes ligada al scroll (el WebGL pesado solo en escritorio).
+- **Nivel de acabado:** la web se entrega casi lista; a Joan solo le debe quedar revisar datos del negocio (horarios, precios, nombres). Si la portada no tiene un recurso visual de nivel (imagen/vídeo generado o real), no está terminada.
+- Velocidad en móvil: la portada se genera de antemano (prerender) para que lo principal se vea en menos de 2,5 s (Lighthouse móvil); el vídeo/3D se carga después.
 
 ## Herramientas de construcción — OBLIGATORIAS (ver `docs/herramientas-web.md`)
 Esto no es opcional ni "si hace falta". Cada web nueva cumple los 4 puntos y lo demuestra:
@@ -59,6 +62,8 @@ Esto no es opcional ni "si hace falta". Cada web nueva cumple los 4 puntos y lo 
 Son bibliotecas de código (licencias libres, verificadas), no conexiones de GitHub: no se conecta nada a la cuenta de Joan.
 
 ## Dónde se construye — SOLO en el terminal del Mac
+Al cambiar una web ya enseñada, **no la rehagas desde cero ni quites efectos que Joan ya vio** sin preguntarle: mejora sobre lo que había.
+
 Las webs se construyen únicamente con Claude Code en el **terminal del MacBook de Joan** (carpeta `~/Documents/web-seller`): ahí hay internet para analizar al cliente, Chrome real para capturas y tarjeta gráfica para el 3D. **Si estás en la versión web o móvil de Claude Code, no construyas webs**: dilo y pide a Joan que lo abra en el terminal. Desde la web solo se permiten cambios de documentación.
 
 ## Medir el movimiento (no adivinar)
