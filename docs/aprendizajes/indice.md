@@ -16,3 +16,5 @@ Léelo antes de diseñar cualquier web. Una línea por aprendizaje.
 | 010 | Verde de marca claro ilegible / listas animadas con opacidad | Tono oscuro derivado para texto; animar posición, no opacidad; carruseles con foco | Propuesto |
 | 011 | Pendiente marcado sin buscar bien | grep en el texto de todas las páginas antes de decir "no aparece" | Validado |
 | 012 | Informe sin URL por dato | Tabla dato → URL exacta; deducciones propias marcadas | Validado |
+| 013 | 3D protagonista con aspecto de juguete (bloques, rayas) | Volumen único con bordes suaves, material mate/satinado, luz suave; 2 propuestas en captura | Propuesto |
+| 014 | Web React lenta en móvil (LCP > 2,5 s) | Portada prerender en el build; 3D después; medir con Lighthouse móvil | Propuesto |

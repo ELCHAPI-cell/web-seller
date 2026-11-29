@@ -30,6 +30,15 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 11. **Móvil primero y versión ligera.** Diseña y revisa primero a 375 px, luego escritorio al mismo nivel. Siempre una alternativa ligera para móviles lentos y para `prefers-reduced-motion`.
 12. **Revisión real.** Capturas y vídeo de scroll en móvil y escritorio antes de enseñar nada.
 
+## Nivel de experiencia exigido (Joan, 29/11/2026)
+Las webs NO pueden parecer webs tradicionales (cabecera + bloques + tarjetas). Cada web debe tener, como mínimo:
+- **Transiciones 3D** entre secciones (cámara, profundidad, giros o perspectiva ligados al scroll), no solo fundidos.
+- **Elementos 3D y 2D combinados**: al menos un elemento 3D real (Three.js / React Three Fiber) y elementos 2D animados (tipografía, máscaras, SVG, capas en parallax).
+- **Interactividad**: algo responde al usuario además del scroll (cursor, arrastrar, tocar, girar un objeto, elegir un área…), con su equivalente táctil en móvil.
+- Todo construido con datos reales del negocio: **no se inventa nada** (regla 1). Si falta material para un efecto, se pregunta antes (regla 10).
+- Calidad del 3D: aspecto premium (volúmenes suaves, materiales mate o satinados, luz suave). Nunca cubos con rayas ni aspecto de juguete.
+- Velocidad en móvil: la portada se genera de antemano (prerender) para que lo principal se vea en menos de 2,5 s (Lighthouse móvil); el 3D se carga después y solo en escritorio o en móviles capaces.
+
 ## Herramientas de construcción — OBLIGATORIAS (ver `docs/herramientas-web.md`)
 Esto no es opcional ni "si hace falta". Cada web nueva cumple los 4 puntos y lo demuestra:
 1. **Proyecto React (Vite) + Tailwind + GSAP (con ScrollTrigger) + Lenis.** Antes de diseñar, créalo e instala las dependencias (`npm create vite@latest`, `npm install gsap lenis` y Tailwind). **Comprueba** que están instaladas (`npm ls gsap lenis react`) y pega el resultado en el informe de la web.
