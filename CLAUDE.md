@@ -73,7 +73,7 @@ Las webs se construyen únicamente con Claude Code en el **terminal del MacBook 
 
 ## Piezas 3D y medios
 - Primero, fotos y vídeos reales del cliente.
-- **Higgsfield** (conector de Claude): antes de generar, di a Joan cuántos créditos se gastarán y espera su sí. Alternativa gratis: **Blender** en el Mac por scripts (`blender -b -P script.py`).
+- **Higgsfield** (conector de Claude) — **CONTROL ESTRICTO DE CRÉDITOS, obligatorio (`docs/creditos/README.md`)**: antes de CADA generación enseña a Joan el bloque "GENERACIÓN PROPUESTA" (coste estimado, saldo ahora y después, gastado del mes y de la semana, tope de la web, alternativa gratis) y espera su sí; después anota el coste real en `docs/creditos/registro.md`. Gratis primero, imagen antes que vídeo, una generación por llamada, nunca repetir sin preguntar. Alternativa gratis: **Blender** en el Mac por scripts (`blender -b -P script.py`).
 - Lo generado con IA es solo ambiente o recurso genérico, nunca se presenta como el local, los trabajos o el equipo reales, y va marcado `[FOTO IA — sustituir por foto real]`.
 
 ## Sincronización con GitHub
