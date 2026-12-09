@@ -7,15 +7,18 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 - **Lo que se reutiliza son aprendizajes**, no diseños: cada decisión queda registrada con el problema concreto que resolvió, por qué se hizo y cuándo repetirla. Ver `docs/aprendizajes/`.
 - **Foco actual: conseguir UNA web construida en condiciones.** Todo lo demás está en pausa (`docs/pausado/`): Centralita (`panel/`, no tocar), formulario, tarea programada de la cola y los proyectos de prueba de `muestras/`.
 
-## Cómo se trabaja una web (de momento, paso a paso con Joan)
-1. **Análisis del negocio real**: su web actual (todas sus páginas), su ficha de Google, plataformas de reservas y redes públicas. Lista lo encontrado con su fuente y lo que **no** has podido ver bien.
-2. **Lee `docs/aprendizajes/indice.md`** e identifica qué problemas de la lista tiene esta empresa.
-3. **Recursos y referencias primero** (ver `docs/metodo-webs-3d.md`): graba en vídeo el scroll de cada web de referencia que dé Joan; crea `webs/<negocio>/<versión>/DESIGN.md` (colores, tipografía, espaciado, movimiento); prepara la imagen de portada y el objeto/escena 3D como imagen + vídeo corto (Higgsfield con permiso de créditos, o Blender). Enséñaselos a Joan antes de programar.
-4. **Concepto** para Joan: estructura, paleta, tipografía, portada, qué se mueve y cómo (escritorio y móvil), qué piezas 3D o medios hacen falta y de dónde saldrán. Sin su aprobación no se construye.
-5. **Construcción** desde cero en `webs/<negocio>/` (una subcarpeta por versión: `v1-…`, `v2-…`), con las herramientas obligatorias (abajo) y solo desde el terminal del Mac.
-6. **Revisión real**: capturas a 375 y 1440 px y vídeo del scroll en ambos (`scripts/shots.py ruta/al/index.html`), con y sin `prefers-reduced-motion`.
-7. **Informe** `webs/<negocio>/<versión>/INFORME.md`: datos con fuente, pendientes, comprobación de herramientas (`npm ls`), efectos usados y adaptados, capturas.
-8. **Registrar aprendizajes**: cada decisión no obvia y cada corrección de Joan → ficha en `docs/aprendizajes/` + línea en el índice.
+## Cómo se trabaja una web — EL ALGORITMO (método LowCort, Joan 09/12/2026)
+**Sigue `docs/metodo-lowcort.md` al pie de la letra.** Resumen: 9 fases, solo 4 paradas para Joan (🔒).
+0. **Preparar**: `git pull`, leer `docs/aprendizajes/indice.md` y el método; crear `webs/<negocio>/v1-<idea>/` con el motor común `kit/` (Vite + React + Tailwind + GSAP + Lenis + three.js + scripts de render y revisión). `npm ls`.
+1. **Ficha del negocio** (`FICHA.md`): web actual (todas sus páginas), ficha de Google, reservas, redes; cada dato con URL y estado. Fotos reales utilizables y lo que falta.
+2. **Idea + protagonista**: una idea que ordena todo el scroll, el protagonista 3D según el tipo de negocio (producto / objeto del oficio / logo extruido / maqueta), la acción principal real y el scroll grabado de 2 referencias.
+3. 🔒 **Laboratorio del protagonista**: el objeto 3D solo, hecho en código desde `protagonista-config.js`, con su luz y su cambio; 3 capturas + vídeo de 5 s. Joan lo aprueba antes de seguir.
+4. 🔒 **Concepto con poses** (`CONCEPTO.md` + `DESIGN.md`): tabla sección → texto real → pose del protagonista → efecto 2D → interacción. Ambiente: fotos reales o fondo en Blender por script.
+5. **Construcción** seguida: director único (un lienzo fijo, poses por sección, GSAP scrub, Lenis, dock), interacción, efectos 2D, textos reales.
+6. **Render de todas las versiones** desde la misma escena (`npm run render`): póster, fotogramas móvil/lento, fijas para movimiento reducido, galería.
+7. 🔒 **Puerta de calidad** (`npm run puerta`): no se enseña nada hasta que TODA la lista del método esté en verde.
+8. 🔒 **Entrega**: `INFORME.md` + `RESUMEN-PARA-JOAN.md`; Joan solo rellena lo amarillo; resultado en `docs/produccion/marcador.md`.
+9. **Aprender**: "Para que la próxima sea mejor" → aprendizajes; mejoras del motor → `kit/`.
 
 ## Reglas que no se negocian
 1. **Verdad.** Nunca inventar reseñas, testimonios, puntuaciones, años, premios, precios, horarios ni nombres de empleados. Lo no confirmado: `[POR VERIFICAR: …]` o `[PENDIENTE CLIENTE: …]`, resaltado en amarillo.
@@ -46,8 +49,8 @@ Las webs NO pueden parecer webs tradicionales (cabecera + bloques + tarjetas). C
 - **Interactividad**: algo responde al usuario además del scroll (cursor, arrastrar, tocar, girar un objeto, elegir un área…), con su equivalente táctil en móvil.
 - Todo construido con datos reales del negocio: **no se inventa nada** (regla 1). Si falta material para un efecto, se pregunta antes (regla 10).
 - Calidad del 3D: aspecto premium (volúmenes suaves, materiales mate o satinados, luz suave). Nunca cubos con rayas ni aspecto de juguete.
-- **El móvil también tiene 3D y movimiento**, nunca una versión plana: el objeto/escena 3D se muestra como vídeo ligero o secuencia de imágenes ligada al scroll (el WebGL pesado solo en escritorio).
-- **Nivel de acabado:** la web se entrega casi lista; a Joan solo le debe quedar revisar datos del negocio (horarios, precios, nombres). Si la portada no tiene un recurso visual de nivel (imagen/vídeo generado o real), no está terminada.
+- **El móvil también tiene 3D y movimiento**, nunca una versión plana: 3D real al primer gesto con menos partículas; móviles lentos → fotogramas WebP de la misma escena; `prefers-reduced-motion` → imágenes fijas (aprendizaje 017J).
+- **Nivel de acabado:** la web se entrega casi lista; a Joan solo le debe quedar revisar datos del negocio (horarios, precios, nombres). Si la portada no tiene un recurso visual de nivel (el protagonista 3D aprobado en el laboratorio, o foto/vídeo real), no está terminada.
 - Velocidad en móvil: la portada se genera de antemano (prerender) para que lo principal se vea en menos de 2,5 s (Lighthouse móvil); el vídeo/3D se carga después.
 
 ## Herramientas de construcción — OBLIGATORIAS (ver `docs/herramientas-web.md`)
@@ -73,7 +76,8 @@ Las webs se construyen únicamente con Claude Code en el **terminal del MacBook 
 
 ## Piezas 3D y medios
 - Primero, fotos y vídeos reales del cliente.
-- **Higgsfield** (conector de Claude) — **CONTROL ESTRICTO DE CRÉDITOS, obligatorio (`docs/creditos/README.md`)**: antes de CADA generación enseña a Joan el bloque "GENERACIÓN PROPUESTA" (coste estimado, saldo ahora y después, gastado del mes y de la semana, tope de la web, alternativa gratis) y espera su sí; después anota el coste real en `docs/creditos/registro.md`. Gratis primero, imagen antes que vídeo, una generación por llamada, nunca repetir sin preguntar. Alternativa gratis: **Blender** en el Mac por scripts (`blender -b -P script.py`).
+- **El 3D se hace en código, gratis** (método LowCort, `docs/metodo-lowcort.md`): protagonista con three.js desde un archivo de configuración; ambiente con **Blender** por script (`blender -b -P script.py`). No hace falta Higgsfield.
+- **Higgsfield, solo como último recurso** (foto de ambiente realista que no hay y Blender no resuelve) (conector de Claude) — **CONTROL ESTRICTO DE CRÉDITOS, obligatorio (`docs/creditos/README.md`)**: antes de CADA generación enseña a Joan el bloque "GENERACIÓN PROPUESTA" (coste estimado, saldo ahora y después, gastado del mes y de la semana, tope de la web, alternativa gratis) y espera su sí; después anota el coste real en `docs/creditos/registro.md`. Gratis primero, imagen antes que vídeo, una generación por llamada, nunca repetir sin preguntar. Alternativa gratis: **Blender** en el Mac por scripts (`blender -b -P script.py`).
 - Lo generado con IA es solo ambiente o recurso genérico, nunca se presenta como el local, los trabajos o el equipo reales, y va marcado `[FOTO IA — sustituir por foto real]`.
 
 ## Sincronización con GitHub
@@ -88,6 +92,8 @@ Las webs se construyen únicamente con Claude Code en el **terminal del MacBook 
 
 ## Estructura
 - `webs/<negocio>/` — cada web nueva (se crea con la primera).
+- `kit/` — motor común (director de poses, escena base, render, revisión). Herramientas, no diseño: sin colores, tipos ni secciones.
+- `docs/metodo-lowcort.md` — el algoritmo. `docs/produccion/marcador.md` — ¿sale a la primera? (objetivo: 5 seguidas).
 - `docs/aprendizajes/` — lo que el sistema va aprendiendo (léelo siempre antes de diseñar).
 - `scripts/shots.py`, `scripts/_chrome.py` — capturas de control. `scripts/autosync.sh` — sincronización.
 - `docs/pausado/`, `panel/`, `muestras/` — en pausa, no tocar.

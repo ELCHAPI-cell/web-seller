@@ -1,5 +1,7 @@
 # Método para webs 3D de nivel alto (vídeo de 11 min que envió Joan, 29/11/2026)
 
+> **Actualizado 09/12/2026:** el algoritmo vigente es `docs/metodo-lowcort.md`. De este vídeo se mantiene: recursos antes que código, referencias grabadas en vídeo y `DESIGN.md`. Lo que cambia: el objeto 3D ya no se genera con Higgsfield como imagen + vídeo, sino que se construye en código (three.js) y una sola escena produce también la versión móvil. Higgsfield queda como último recurso.
+
 Fuente: vídeo de un creador que dice haber hecho ~100 webs con IA. Transcrito completo. Resumen fiel + cómo lo aplicamos.
 
 ## La idea central

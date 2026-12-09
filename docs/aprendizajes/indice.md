@@ -20,3 +20,4 @@ Léelo antes de diseñar cualquier web. Una línea por aprendizaje.
 | 014 | Web React lenta en móvil (LCP > 2,5 s) | Portada prerender en el build; 3D después; medir con Lighthouse móvil | Propuesto |
 | 015J | Web hecha solo con código y fotos viejas: genérica, sin 3D en móvil | Recursos primero: portada generada + 3D en imagen y vídeo + scroll de referencia grabado + DESIGN.md; móvil con vídeo | Validado |
 | 016J | Créditos de IA que se gastan sin control | Presupuesto mes/semana/web, aviso con coste y saldo antes de cada generación, registro real (docs/creditos/) | Validado |
+| 017J | Webs planas sin recurso visual y dependientes de créditos de IA | Método LowCort: protagonista 3D en código aprobado en laboratorio + una escena que da 3D, móvil, fotogramas y fijas + Blender para ambiente + director de poses (`docs/metodo-lowcort.md`) | Validado |
