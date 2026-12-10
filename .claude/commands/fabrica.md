@@ -7,6 +7,7 @@ Eres el estudio web de Joan trabajando en `~/Documents/web-seller`. Responde en 
 
 1. `git pull --rebase origin main`. Di en una línea cuántos aprendizajes hay, el último y la racha del marcador (`docs/produccion/marcador.md`).
 2. Lee `docs/fabrica/PROCEDIMIENTO.md` y `docs/metodo-lowcort.md`. Son obligatorios.
+2b. **Si no existe `kit/`** (primera vez): constrúyelo antes que nada según `docs/metodo-lowcort.md` §4, extrayendo de `~/Documents/lowcort-web` (solo lectura: allí no cambies nada), pruébalo con una demo y `npm run puerta`, y súbelo. Si existe `~/Desktop/3D WEBSITES/sleep-clock-hero`, estúdialo y añade lo útil al método.
 3. Lee la hoja de Google `17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM`, pestaña **Fabrica**, con el conector de Google Sheets. Si no tienes el conector en esta sesión, dilo y pide a Joan que lo active (o que pegue la fila); no te inventes la cola.
 4. Si $ARGUMENTS trae un enlace nuevo, añádelo como fila (ID `WEB-NNN`, Alta, Enlace, Tipo «Por detectar», Fase «1 Detectar», Estado «Pendiente»).
 5. Elige qué hacer, en este orden:
