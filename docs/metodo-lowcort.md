@@ -115,6 +115,7 @@ Joan decidió que no hay plantillas ni estilos predefinidos. El `kit/` **no tien
 | `visor.js` | `lc-visor360.js` | Visor 360° que presta el mismo lienzo, girar con ratón/dedo, puntos tocables |
 | `render.mjs` | `render_frames.py` + `tools/render/` | Póster, fotogramas, fijas, galería, anclas desde la escena |
 | `blender/fondo-base.py` | `tools/fondos/habitacion.py` | Base para fondos de ambiente por script (Cycles, 3 estados, WebP) |
+| `escenas.json` + `editor.js` | nuevo (Joan 10/12) | Todas las tomas en un archivo (pose, cámara, luz, transición y duración por escena) y un panel `?editor=1` con deslizadores para que Joan pula escenas y copie el resultado |
 | `qa/` | `shots.py`, `interacciones.py`, `accesibilidad.py`, `lighthouse.sh`, `pruebas_v3.py` | La puerta de calidad completa con un comando: `npm run puerta` |
 
 Cada web copia el `kit/` a su carpeta y escribe lo suyo encima (protagonista, poses, secciones, estilos). Las mejoras del motor vuelven al `kit/`.

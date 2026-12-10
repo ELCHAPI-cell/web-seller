@@ -7,6 +7,11 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 - **Lo que se reutiliza son aprendizajes**, no diseños: cada decisión queda registrada con el problema concreto que resolvió, por qué se hizo y cuándo repetirla. Ver `docs/aprendizajes/`.
 - **Foco actual: conseguir UNA web construida en condiciones.** Todo lo demás está en pausa (`docs/pausado/`): Centralita (`panel/`, no tocar), formulario, tarea programada de la cola y los proyectos de prueba de `muestras/`.
 
+## FÁBRICA DE WEBS (Joan, 10/12/2026) — cómo se usa
+- Joan añade negocios y decide desde el panel **Fábrica de webs** (artefacto 5e56e057-9509-4223-a311-01a35049743a, se puede instalar como app del Mac). El panel escribe en la hoja `17cXrnyS0Q-…`, pestaña **Fabrica** (almacén del estado). Archivos pesados: Mac + GitHub; capturas, vídeos e informes: Drive `WEB SELLER/Fabrica/<negocio>/`.
+- En el Mac, el comando **`/fabrica`** (`.claude/commands/fabrica.md`) lee la hoja, aplica las decisiones de Joan y avanza cada negocio hasta su siguiente 🔒.
+- **Procedimiento fijo**: `docs/fabrica/PROCEDIMIENTO.md` (camino A con web: auditoría al 100 %; camino B sin web: base con lo que existe; protagonista elegido con pruebas y cambiable; entrega con `escenas.json` + modo editor). Higgsfield por API: `docs/fabrica/HIGGSFIELD-API.md` (preparado, no activado).
+
 ## Cómo se trabaja una web — EL ALGORITMO (método LowCort, Joan 09/12/2026)
 **Sigue `docs/metodo-lowcort.md` al pie de la letra.** Resumen: 9 fases, solo 4 paradas para Joan (🔒).
 0. **Preparar**: `git pull`, leer `docs/aprendizajes/indice.md` y el método; crear `webs/<negocio>/v1-<idea>/` con el motor común `kit/` (Vite + React + Tailwind + GSAP + Lenis + three.js + scripts de render y revisión). `npm ls`.
@@ -96,6 +101,7 @@ Las webs se construyen únicamente con Claude Code en el **terminal del MacBook 
 - `docs/metodo-lowcort.md` — el algoritmo. `docs/produccion/marcador.md` — ¿sale a la primera? (objetivo: 5 seguidas).
 - `docs/aprendizajes/` — lo que el sistema va aprendiendo (léelo siempre antes de diseñar).
 - `scripts/shots.py`, `scripts/_chrome.py` — capturas de control. `scripts/autosync.sh` — sincronización.
+- `panel-fabrica/` — código del panel Fábrica de webs. `docs/fabrica/` — procedimiento y Higgsfield.
 - `docs/pausado/`, `panel/`, `muestras/` — en pausa, no tocar.
 
 ## Referencias externas (en pausa)

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábrica de webs</title>
+<meta name="claude:search" content="Panel de control de una fábrica de webs 3D: una línea de producción con ocho estaciones donde cada negocio avanza desde el análisis hasta la entrega. Permite añadir negocios, ver qué falta en cada uno y aprobar o pedir cambios. Estilo tablero de horarios suizo, blanco y negro con naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo, directa, como un tablero de fábrica.
+   IDEA: tablero de salidas de una línea de producción: cada web es un tren que avanza de estación en estación.
+   PICTURE: la línea de 8 estaciones con un punto por negocio, grande, arriba.
+   COLOUR and TYPE: blanco/negro + naranja de WEB SELLER (#ff5a1f) como señal; Archivo ancho y pesado para cifras.
+   LAYOUT: cifras colgadas a la izquierda, línea a lo ancho, «Te toca» primero, luego el tablero. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#2c2c2c);--card:light-dark(#f6f6f4,#171717);--acc:#ff5a1f;--accInk:light-dark(#c2410c,#ff8a5c);--ok:light-dark(#0f7b3f,#5fd08f);--warn:light-dark(#fff1a8,#4a4210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;margin:0;line-height:1.05;text-wrap:balance}h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:700}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#111}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);background:var(--bg);width:100%}
+a{color:var(--accInk)}.muted{color:var(--soft)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{border-top:10px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+header.top h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.estado{font-size:13px;text-align:right}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:20px}
+.cifras div{padding:14px 12px 4px 0;border-right:1px solid var(--line)}.cifras div:last-child{border:0}
+.cifras b{display:block;font-size:clamp(34px,5vw,52px);font-stretch:120%;font-weight:800;line-height:1}
+.cifras b.acc{color:var(--accInk)}
+@media(max-width:600px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.cifras div:nth-child(2){border:0}}
+</style>
+<section class="band"><div class="wrap">
+  <header class="top">
+    <div><p class="muted small" style="margin:0 0 6px">WEB SELLER</p><h1>Fábrica de webs</h1></div>
+    <div class="estado" id="estado">Conectando con la hoja…</div>
+  </header>
+  <div class="cifras">
+    <div><b class="acc" id="cRacha">–</b><span>racha a la primera (objetivo 5)</span></div>
+    <div><b id="cToca">–</b><span>esperan tu decisión</span></div>
+    <div><b id="cLinea">–</b><span>en la línea</span></div>
+    <div><b id="cGasto">–</b><span>gasto en IA (€)</span></div>
+  </div>
+</div></section>
+
+<style>
+.linea{position:relative;margin-top:8px}
+.est{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:6px solid var(--ink);position:relative}
+.est>div{padding:12px 6px 0 0;border-right:1px solid var(--line);min-height:150px}.est>div:last-child{border:0}
+.est .n{font-size:30px;font-weight:800;font-stretch:120%;line-height:1}.est .t{font-size:13px;font-weight:700;display:block;margin:4px 0 10px}
+.est .lock{color:var(--accInk)}
+.chip{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--ink);background:var(--card);padding:6px 8px;margin:0 0 6px;font-size:13px;line-height:1.3;cursor:pointer;min-height:44px}
+.chip.toca{border-left-color:var(--acc)}.chip.parada{border-left-color:#b91c1c}.chip.ok{border-left-color:var(--ok)}
+.chip small{display:block;color:var(--soft)}
+@media(max-width:900px){.est{grid-template-columns:minmax(0,1fr);border-top:0}.est>div{border-right:0;border-top:2px solid var(--ink);min-height:0;display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 10px;padding:10px 0}.est .chips{grid-column:2}.est>div:not(:has(.chip)) .chips{display:none}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>La línea</h2>
+  <p class="muted" style="margin:6px 0 14px">Cada negocio avanza solo de estación en estación. Se para en las marcadas con 🔒 hasta que decides tú.</p>
+  <div class="linea"><div class="est" id="est"></div></div>
+</div></section>
+
+<style>
+.toca{display:grid;gap:18px}
+.caso{border-top:4px solid var(--acc);background:var(--card);padding:18px}
+.caso h3{font-size:22px;font-weight:800}
+.caso dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 14px;margin:12px 0}.caso dt{color:var(--soft);font-size:14px}.caso dd{margin:0}
+.amar{background:var(--warn);padding:0 4px}
+.acc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.alts label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);padding:6px 10px;min-height:44px;cursor:pointer}.alts input{width:auto;min-height:0}
+@media(max-width:600px){.caso dl{grid-template-columns:minmax(0,1fr)}.caso dt{margin-top:6px}}
+.vacio{border:2px dashed var(--line);padding:18px;color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Te toca</h2>
+  <p class="muted" style="margin:6px 0 14px">Aprueba, cambia el producto protagonista o pide retoques. La próxima vez que la fábrica trabaje lo aplicará primero.</p>
+  <div class="toca" id="toca"><div class="vacio">Cargando…</div></div>
+</div></section>
+
+<style>
+form.nuevo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;border-top:2px solid var(--ink);padding-top:14px}
+form.nuevo label{font-size:13px;font-weight:700;display:grid;gap:4px}
+@media(max-width:800px){form.nuevo{grid-template-columns:minmax(0,1fr)}}
+.msg{min-height:1.5em;margin:8px 0 0;font-size:14px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Añadir negocio</h2>
+  <form class="nuevo" id="fNuevo">
+    <label>Enlace (web, Google Maps o redes)<input id="nEnl" required placeholder="https://…" autocomplete="off"></label>
+    <label>Nombre (si lo sabes)<input id="nNom" autocomplete="off"></label>
+    <label>¿Tiene web?<select id="nTipo"><option>Por detectar</option><option>Con web</option><option>Sin web</option></select></label>
+    <button class="btn pri" type="submit">Añadir a la línea</button>
+  </form>
+  <p class="msg" id="nMsg" role="status"></p>
+</div></section>
+
+<style>
+.marcha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding-top:14px}
+pre{background:var(--card);padding:12px;overflow-x:auto;font-size:14px;margin:8px 0}
+ol{padding-left:1.2em;margin:8px 0}
+@media(max-width:800px){.marcha{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Poner la fábrica en marcha</h2>
+  <div class="marcha">
+    <div>
+      <ol>
+        <li>En el Mac, abre <b>Terminal</b>.</li>
+        <li>Escribe estas dos líneas (o copia con el botón):</li>
+      </ol>
+      <pre id="cmd">cd ~/Documents/web-seller && claude "/fabrica"</pre>
+      <button class="btn" id="bCopia" type="button">Copiar</button> <span class="small muted" id="copMsg" role="status"></span>
+    </div>
+    <div>
+      <p style="margin:0">La fábrica lee esta línea, aplica tus decisiones y avanza cada negocio hasta su siguiente 🔒. Escribe aquí lo que ha hecho: vuelve y pulsa <b>Actualizar</b>.</p>
+      <p class="small muted">Las webs se ven en el Mac y en el iPhone, nunca publicadas en internet mientras el negocio no sea cliente.</p>
+      <button class="btn" id="bRec" type="button">Actualizar</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;max-width:min(720px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}.dlg{padding:20px;border-top:8px solid var(--ink)}
+</style>
+<dialog id="dlg"><div class="dlg" id="dlgC"></div></dialog>
+
+<script>
+{
+const SID='17cXrnyS0Q-9kB-fNfO8p3IS-y8gHVMoAFggHYUhcVmM', S='Google Sheets', T='Fabrica';
+const EST=[['1','Detectar',0],['2','Analizar',0],['3','Protagonista',0],['4','Laboratorio',1],['5','Concepto',1],['6','Construcción',0],['7','Entrega',1],['8','Aprendido',0]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=u=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">abrir</a>`:esc(u||'—');
+const amar=s=>esc(s||'—').replace(/\[(POR VERIFICAR|PENDIENTE CLIENTE)[^\]]*\]/g,m=>`<span class="amar">${m}</span>`);
+let mcp=null, filas=[];
+const C={id:0,alta:1,neg:2,enl:3,tipo:4,fase:5,est:6,prot:7,alt:8,falta:9,lab:10,web:11,pend:12,dec:13,com:14,int:15,coste:16,drive:17,act:18,notas:19};
+const hoy=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const fase=r=>parseInt(String(r[C.fase]||'1'),10)||1;
+const espera=r=>/esperando a joan/i.test(r[C.est]||'');
+
+function pinta(){
+  const vivas=filas.filter(r=>r[C.id]);
+  $('cLinea').textContent=vivas.filter(r=>!/aprobada/i.test(r[C.est]||'')).length;
+  $('cToca').textContent=vivas.filter(espera).length;
+  $('cGasto').textContent=vivas.reduce((a,r)=>a+(parseFloat(String(r[C.coste]||'0').replace(',','.'))||0),0).toFixed(2).replace('.',',');
+  let racha=0;for(const r of vivas.filter(r=>/aprobada/i.test(r[C.est]||'')).reverse()){if(String(r[C.int]).trim()==='1')racha++;else break}
+  $('cRacha').textContent=racha+'/5';
+  $('est').innerHTML=EST.map(([n,t,lock])=>{
+    const ch=vivas.filter(r=>fase(r)==+n).map(r=>{
+      const cls=espera(r)?'toca':/parada/i.test(r[C.est]||'')?'parada':/aprobada/i.test(r[C.est]||'')?'ok':'';
+      return `<button class="chip ${cls}" data-id="${esc(r[C.id])}">${esc(r[C.neg]||r[C.enl])}<small>${esc(r[C.est]||'Pendiente')}</small></button>`}).join('');
+    return `<div><span class="n">${n}</span><div class="chips"><span class="t">${t}${lock?' <span class="lock">🔒</span>':''}</span>${ch}</div></div>`}).join('');
+  const toca=vivas.filter(espera);
+  $('toca').innerHTML=toca.length?toca.map(caso).join(''):'<div class="vacio">Nada pendiente. Añade negocios o pon la fábrica en marcha.</div>';
+}
+function caso(r){
+  const f=fase(r), alts=String(r[C.alt]||'').split(/\s*[;|·]\s*/).filter(Boolean);
+  const bot=f===4?[['Aprobar objeto','pri'],['Cambiar protagonista','']]:f===5?[['Aprobar concepto','pri'],['Pedir cambios','']]:[['Aprobar web','pri'],['Pedir retoques','']];
+  return `<article class="caso" data-id="${esc(r[C.id])}">
+   <p class="small muted" style="margin:0">${esc(r[C.id])} · estación ${f} · ${esc(r[C.tipo]||'')}</p>
+   <h3>${esc(r[C.neg]||r[C.enl])}</h3>
+   <dl><dt>Protagonista 3D</dt><dd>${esc(r[C.prot]||'—')}</dd>
+   <dt>Qué le falta</dt><dd>${esc(r[C.falta]||'—')}</dd>
+   <dt>Laboratorio</dt><dd>${link(r[C.lab])}</dd><dt>Web</dt><dd>${link(r[C.web])}</dd>
+   <dt>Carpeta</dt><dd>${link(r[C.drive])}</dd><dt>Pendientes</dt><dd>${amar(r[C.pend])}</dd>
+   <dt>Intento</dt><dd>${esc(r[C.int]||'1')}</dd></dl>
+   ${alts.length&&f<=5?`<p class="small" style="margin:0"><b>¿Otro protagonista?</b></p><div class="alts">${alts.map((a,i)=>`<label><input type="radio" name="alt-${esc(r[C.id])}" value="${esc(a)}">${esc(a)}</label>`).join('')}</div>`:''}
+   <label class="small" style="display:grid;gap:4px"><b>Comentario para la fábrica</b><textarea rows="2" placeholder="Ej.: venden más las croquetas que la tarta; la escena 3 más lenta"></textarea></label>
+   <div class="acc-row">${bot.map(([t,c])=>`<button class="btn ${c}" type="button" data-dec="${t}">${t}</button>`).join('')}</div>
+   <p class="msg" role="status"></p></article>`;
+}
+async function carga(){
+  if(!mcp){$('estado').textContent='Este panel necesita abrirse dentro de Claude con Google Sheets conectado.';return}
+  $('estado').textContent='Leyendo la hoja…';
+  try{
+    const res=await mcp.callTool(S,'get_values',{spreadsheetId:SID,range:`${T}!A2:T500`},{cache:false});
+    const p=res.payload||{};filas=(p.values||p.content?.values||[]).map(r=>{const x=[...r];while(x.length<20)x.push('');return x});
+    pinta();$('estado').textContent='Actualizado '+hoy();
+  }catch(e){estadoError(e)}
+}
+function estadoError(e){
+  const m={needs_reauth:'Vuelve a conectar Google Sheets en Ajustes → Conectores.',server_not_connected:'Añade Google Sheets en Ajustes → Conectores.',approval_required:'Falta tu permiso para usar Google Sheets: pulsa Actualizar y acepta.',not_in_manifest:'Google Sheets está desactivado para este panel.',server_unavailable:'Google Sheets no responde ahora. Prueba en un minuto.'};
+  $('estado').textContent=m[e?.code]||('No se pudo leer la hoja: '+(e?.message||e));
+}
+async function decide(art,dec){
+  const id=art.dataset.id, i=filas.findIndex(r=>r[C.id]===id); if(i<0)return;
+  const fila=i+2, alt=art.querySelector('input[type=radio]:checked')?.value||'', com=art.querySelector('textarea').value.trim(), msg=art.querySelector('.msg');
+  let d=dec; if(alt) d='Cambiar protagonista: '+alt;
+  if(/Cambiar|Pedir/.test(d)&&!alt&&!com){msg.textContent='Escribe qué quieres cambiar o elige otro protagonista.';return}
+  art.querySelectorAll('button').forEach(b=>b.disabled=true);msg.textContent='Guardando…';
+  try{
+    await mcp.callTool(S,'update_values',{spreadsheetId:SID,range:`${T}!N${fila}:O${fila}`,values:[[d,com]]});
+    await mcp.callTool(S,'update_values',{spreadsheetId:SID,range:`${T}!G${fila}`,values:[['Decisión enviada']]});
+    await mcp.callTool(S,'update_values',{spreadsheetId:SID,range:`${T}!S${fila}`,values:[[hoy()]]});
+    msg.textContent='Guardado. La fábrica lo aplicará la próxima vez que trabaje.';
+    filas[i][C.dec]=d;filas[i][C.com]=com;filas[i][C.est]='Decisión enviada';setTimeout(pinta,1400);
+  }catch(e){msg.textContent='No se guardó: '+(e?.code==='server_unavailable'?'Google Sheets no respondió; comprueba la hoja antes de repetir.':(e?.message||e));art.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+$('toca').addEventListener('click',e=>{const b=e.target.closest('button[data-dec]');if(b)decide(b.closest('.caso'),b.dataset.dec)});
+$('est').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const r=filas.find(x=>x[C.id]===b.dataset.id);if(!r)return;
+  $('dlgC').innerHTML=`<p class="small muted" style="margin:0">${esc(r[C.id])} · alta ${esc(r[C.alta])}</p><h3 style="font-size:24px">${esc(r[C.neg]||r[C.enl])}</h3>
+  <div class="caso" style="background:transparent;border:0;padding:0"><dl><dt>Enlace</dt><dd>${link(r[C.enl])}</dd><dt>Tipo</dt><dd>${esc(r[C.tipo])}</dd><dt>Estación</dt><dd>${esc(r[C.fase])}</dd><dt>Estado</dt><dd>${esc(r[C.est])}</dd><dt>Protagonista</dt><dd>${esc(r[C.prot]||'—')}</dd><dt>Alternativas</dt><dd>${esc(r[C.alt]||'—')}</dd><dt>Qué le falta</dt><dd>${esc(r[C.falta]||'—')}</dd><dt>Laboratorio</dt><dd>${link(r[C.lab])}</dd><dt>Web</dt><dd>${link(r[C.web])}</dd><dt>Pendientes</dt><dd>${amar(r[C.pend])}</dd><dt>Tu última decisión</dt><dd>${esc(r[C.dec]||'—')} ${esc(r[C.com]||'')}</dd><dt>Gasto IA</dt><dd>${esc(r[C.coste]||'0')} €</dd><dt>Notas</dt><dd>${esc(r[C.notas]||'—')}</dd></dl></div>
+  <button class="btn pri" type="button" id="cerrar">Cerrar</button>`;$('dlg').showModal();$('cerrar').focus();$('cerrar').onclick=()=>$('dlg').close()});
+$('fNuevo').addEventListener('submit',async e=>{e.preventDefault();const enl=$('nEnl').value.trim();if(!enl)return;
+  if(!mcp){$('nMsg').textContent='Abre el panel dentro de Claude para guardar.';return}
+  const n=filas.filter(r=>/^WEB-\d+/.test(r[C.id]||'')).map(r=>+r[C.id].slice(4)).reduce((a,b)=>Math.max(a,b),0)+1;
+  const id='WEB-'+String(n).padStart(3,'0'), b=e.submitter;b.disabled=true;$('nMsg').textContent='Añadiendo…';
+  try{await mcp.callTool(S,'append_values',{spreadsheetId:SID,range:`${T}!A1`,values:[[id,hoy(),$('nNom').value.trim(),enl,$('nTipo').value,'1 Detectar','Pendiente','','','','','','','','','1','0','',hoy(),'']]});
+    $('nMsg').textContent=`${id} está en la línea. Pon la fábrica en marcha para que empiece.`;e.target.reset();carga();
+  }catch(err){$('nMsg').textContent='No se añadió: '+(err?.message||err)+'. Comprueba la hoja antes de repetir.'}finally{b.disabled=false}});
+$('bCopia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copMsg').textContent='Copiado.'}catch{$('copMsg').textContent='Selecciona el texto y cópialo.'}});
+$('bRec').addEventListener('click',carga);
+pinta();
+window.claude?.use?.('mcp').then(m=>{mcp=m;carga()}).catch(()=>{$('estado').textContent='Este panel necesita abrirse dentro de Claude.'});
+if(!window.claude)$('estado').textContent='Abre este panel dentro de Claude para conectarlo a la hoja.';
+}
+</script>
+</body>
+</html>
