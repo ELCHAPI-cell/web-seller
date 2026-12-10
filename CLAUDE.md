@@ -5,10 +5,11 @@ Proyecto de Joan: webs espectaculares (dinámicas, con movimiento y 3D cuando ap
 ## Enfoque (decisión de Joan, 23/11/2026)
 - **No hay plantillas ni estilos predefinidos.** Cada web se diseña desde cero según la empresa: sus necesidades, su público, su objetivo y lo que tiene (o no tiene) su web actual.
 - **Lo que se reutiliza son aprendizajes**, no diseños: cada decisión queda registrada con el problema concreto que resolvió, por qué se hizo y cuándo repetirla. Ver `docs/aprendizajes/`.
-- **Foco actual: conseguir UNA web construida en condiciones.** Todo lo demás está en pausa (`docs/pausado/`): Centralita (`panel/`, no tocar), formulario, tarea programada de la cola y los proyectos de prueba de `muestras/`.
+- **Foco actual: la Fábrica de webs.** En pausa (`docs/pausado/`): formulario, tarea programada de la cola y los proyectos de prueba de `muestras/`.
+- **Centralita (10/12/2026)**: el dashboard único de Joan (todos sus negocios) con la Fábrica de webs dentro de WEB SELLER → Espacio de trabajo. Código en `centralita/` (artefacto dc2673b0-4608-401a-adbe-ff37f3752df3, se instala como app del Mac). Estilo: paneles de cristal sobre un salón propio renderizado en Blender (`centralita/fondo/salon.py`, día/tarde según la hora). `panel/` es la versión anterior (no tocar).
 
 ## FÁBRICA DE WEBS (Joan, 10/12/2026) — cómo se usa
-- Joan añade negocios y decide desde el panel **Fábrica de webs** (artefacto 5e56e057-9509-4223-a311-01a35049743a, se puede instalar como app del Mac). El panel escribe en la hoja `17cXrnyS0Q-…`, pestaña **Fabrica** (almacén del estado). Archivos pesados: Mac + GitHub; capturas, vídeos e informes: Drive `WEB SELLER/Fabrica/<negocio>/`.
+- Joan añade negocios y decide desde la **Centralita → WEB SELLER → Espacio de trabajo → Fábrica de webs** (el artefacto suelto 5e56e057… queda obsoleto). El panel escribe en la hoja `17cXrnyS0Q-…`, pestaña **Fabrica** (almacén del estado). Archivos pesados: Mac + GitHub; capturas, vídeos e informes: Drive `WEB SELLER/Fabrica/<negocio>/`.
 - En el Mac, el comando **`/fabrica`** (`.claude/commands/fabrica.md`) lee la hoja, aplica las decisiones de Joan y avanza cada negocio hasta su siguiente 🔒.
 - **Procedimiento fijo**: `docs/fabrica/PROCEDIMIENTO.md` (camino A con web: auditoría al 100 %; camino B sin web: base con lo que existe; protagonista elegido con pruebas y cambiable; entrega con `escenas.json` + modo editor). Higgsfield por API: `docs/fabrica/HIGGSFIELD-API.md` (preparado, no activado).
 
@@ -101,7 +102,7 @@ Las webs se construyen únicamente con Claude Code en el **terminal del MacBook 
 - `docs/metodo-lowcort.md` — el algoritmo. `docs/produccion/marcador.md` — ¿sale a la primera? (objetivo: 5 seguidas).
 - `docs/aprendizajes/` — lo que el sistema va aprendiendo (léelo siempre antes de diseñar).
 - `scripts/shots.py`, `scripts/_chrome.py` — capturas de control. `scripts/autosync.sh` — sincronización.
-- `panel-fabrica/` — código del panel Fábrica de webs. `docs/fabrica/` — procedimiento y Higgsfield.
+- `centralita/` — el dashboard (con la Fábrica dentro). `panel-fabrica/` — prototipo suelto, obsoleto. `docs/fabrica/` — procedimiento y Higgsfield.
 - `docs/pausado/`, `panel/`, `muestras/` — en pausa, no tocar.
 
 ## Referencias externas (en pausa)
