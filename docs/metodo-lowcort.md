@@ -120,6 +120,15 @@ Joan decidió que no hay plantillas ni estilos predefinidos. El `kit/` **no tien
 
 Cada web copia el `kit/` a su carpeta y escribe lo suyo encima (protagonista, poses, secciones, estilos). Las mejoras del motor vuelven al `kit/`.
 
+**Estado (17/12/2026): el `kit/` existe y está probado** (ver `kit/README.md`). Se usa así: `npm run laboratorio` (puerta 1), `npm run render` (fase 6), `npm run puerta` (fase 7). Además de lo de LowCort, la puerta mide **el contraste real del texto sobre lo que tiene detrás** (3D, fotos, degradados), que axe no puede medir sobre un lienzo.
+
+### Lo que se toma de `sleep-clock-hero` (Escritorio/3D WEBSITES, estudiado 17/12/2026)
+Es una portada de una sola página con three.js (reloj sobre arena, tela por código, pantalla de puntos), muy parecida a la base de LowCort. Patrones útiles (no se copia código ni textos):
+- **Velo de degradado** entre el lienzo 3D y el texto (oscuro del lado del texto, transparente del lado del objeto): legibilidad sin tapar el protagonista. Usarlo siempre que haya texto sobre el 3D; la puerta lo comprueba.
+- **Etiqueta de cristal pegada al objeto**: una tarjeta HTML que sigue la posición proyectada de una parte (`proyecta`). Sirve para precios, nombres de tratamientos o el botón de acción junto al protagonista.
+- **Bucle pausado cuando la portada no se ve** (IntersectionObserver) y con la pestaña oculta: ya está en el director del kit.
+- **Diseño «apilado» en móviles y ventanas cuadradas**: el objeto arriba y el texto debajo, decidido por proporción de pantalla y no solo por ancho.
+
 ---
 
 ## 5. Qué hacemos con Higgsfield a partir de ahora
