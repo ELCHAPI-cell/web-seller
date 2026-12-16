@@ -2,11 +2,12 @@
 
 Fecha: 24-11-2026 · Construida en el terminal del Mac · Muestra **privada** (`noindex, nofollow` + aviso en el pie).
 Concepto aprobado por Joan el 24-11-2026, con sus ajustes (ver §9).
+**Revisión del 29-11-2026** sobre la misma v2 (cruz 3D premium, portada generada de antemano, áreas sin huecos, transiciones 3D e interactividad): ver §12 y §13.
 
 ## Cómo abrirla
 | Para qué | Qué abrir |
 |---|---|
-| **Ver la web con doble clic** | `dist-un-archivo/index.html` (un solo archivo de 2,4 MB con todo dentro) |
+| **Ver la web con doble clic** | `dist-un-archivo/index.html` (un solo archivo de 2,5 MB con todo dentro) |
 | Web normal (la que se publicaría) | `dist/`: necesita servidor. En esta carpeta: `npm run preview` → http://localhost:4173/ |
 | Trabajar en ella | `npm install` y luego `npm run dev`. Volver a generar las dos salidas: `npm run build:all` |
 
@@ -127,10 +128,11 @@ Fuente: https://github.com/DavidHDev/react-bits (versión Tailwind), descargados
 ## 6. Qué se mueve y cómo (GSAP + Lenis)
 | Sección | Escritorio (1440) | Móvil (375) | Versión ligera |
 |---|---|---|---|
-| Portada | SplitText; textos y botones entran escalonados; parallax suave de la foto; la cruz se «abre» al bajar | SplitText; la foto se descubre (clip-path) | Todo quieto |
-| Áreas | Columna de la cruz fija (sticky); ScrollTrigger con scrub gira la cruz 90° por área y enciende el brazo activo en lima; los paneles entran | Carrusel nativo con el dedo (scroll-snap); entrada lateral | Carrusel sin animación |
+| Portada | SplitText; textos y botones entran escalonados; parallax suave de la foto; la cruz se inclina al bajar | **Sin animación de entrada**: llega ya generada y visible (prerender, §12) | Todo quieto |
+| Áreas | Columna de la cruz fija (sticky); ScrollTrigger con scrub gira la cruz 90° por área y una luz lima ilumina el brazo activo; **«Elige un área»**: 4 botones sobre la cruz, clic en un brazo de la cruz o arrastrarla para girarla | Carrusel nativo con el dedo; **«Elige un área»**: 4 botones con una cruz que gira hacia el área tocada y el carrusel pasa a su tarjeta | Botones que saltan al área sin animación |
+| Áreas → Cifras | **Transición 3D**: el panel verde crece hasta llenar la pantalla mientras la cámara se acerca a la cruz, que se desvanece; la franja de cifras sigue sin corte | La franja entra inclinada en perspectiva (rotateX 16°) y se endereza con el scroll | Sin transición |
 | Cifras | CountUp al entrar | Igual | Números finales |
-| Instalaciones | Sección fijada (pin) y desplazamiento horizontal ligado al scroll | Carrusel nativo y entrada escalonada | Carrusel nativo |
+| Instalaciones | Sección fijada (pin) y desplazamiento horizontal ligado al scroll; **«pasillo» 3D**: cada foto gira en perspectiva (hasta 32°) según su distancia al centro | Carrusel nativo; mismo «pasillo» más suave (18°) al deslizar | Carrusel nativo, fotos de frente |
 | Servicios | Cinta que reacciona al scroll y grupos en cascada | Igual | Cinta quieta |
 | Cirugía | Las marcas de comprobación aparecen una a una con el scroll (scrub) | Igual | Todas visibles |
 | Club Salud | Tarjetas que se apilan (ScrollStack) | Apilado más corto | Lista |
@@ -139,28 +141,31 @@ Fuente: https://github.com/DavidHDev/react-bits (versión Tailwind), descargados
 **Versión ligera** (`src/motion.js`): se activa con movimiento reducido, ahorro de datos o conexión 2G. También se puede forzar con `?ligera` en la URL. Quita el 3D, las secciones fijas, Lenis y todas las animaciones.
 
 ## 7. Cruz 3D (Three.js / React Three Fiber)
-- `src/components/Cross3D.jsx`: cinco piezas (el centro y cuatro brazos) en verde del logo `#84b448`, con rayas claras como el logo, laterales `#5d8a2f` y el brazo activo iluminado en lima `#b5d334`. Sigue un poco al ratón.
-- ⚠ **Es una interpretación del logo**, hecha a partir de un JPG de 500 × 80 px (https://www.veterinario.es/wp-content/uploads/2015/03/cabecera-mailing.jpg). Hay que ajustarla cuando el cliente dé el logo en vector. Las siluetas de perro y gato del logo **no** se han reproducido.
-- **Carga aparte**: es un archivo separado (`dist/assets/Cross3D-*.js`, 240 KB comprimido) que solo se pide en escritorio, sin versión ligera y con WebGL, y después del primer pintado. **Comprobado**: a 375 px y con movimiento reducido no se descarga (ver `qa/resultado.json`, `descarga_3D: false`).
-- En móvil y en la versión ligera se ve la misma cruz en SVG plano (`src/components/Cruz.jsx`), que pesa menos de 1 KB.
+- `src/components/Cross3D.jsx` (revisado el 29-11-2026, aprendizaje 013): **un solo volumen** en forma de cruz con todas las esquinas redondeadas (también las interiores) y bisel suave de 14 segmentos, normales suavizadas (sin facetas) y **sin rayas**.
+- **Acabado elegido por Joan: B · Satinado** — verde `#5d8a2f` (el tono lateral del logo) con capa satinada (clearcoat) y un brillo lima muy suave; luz de estudio generada en el navegador (RoomEnvironment, sin imágenes externas) y tono neutro (NeutralToneMapping) para no lavar el verde. La propuesta A (cerámica mate, `#84b448`) queda en `qa/propuestas-cruz-3d.webp`.
+- El brazo del área activa apunta al texto y lo ilumina una luz lima. Se puede pulsar un brazo (va a esa área) o arrastrar la cruz (vuelve sola al soltar).
+- ⚠ **Es una interpretación del logo**, hecha a partir de un JPG de 500 × 80 px (https://www.veterinario.es/wp-content/uploads/2015/03/cabecera-mailing.jpg). El logo real tiene rayas claras: la cabecera las conserva; la cruz protagonista no, por indicación de Joan (aprendizaje 013). Las siluetas de perro y gato del logo **no** se han reproducido.
+- **Carga aparte**: archivo separado (`dist/assets/Cross3D-*.js`, 236 KB comprimido) que solo se pide en escritorio, sin versión ligera y con WebGL, y después del primer pintado. **Comprobado**: a 375 px y con movimiento reducido no se descarga (`qa/resultado.json`, `descarga_3D: false`).
+- En móvil, en la versión ligera y mientras llega el 3D se ve `CruzSuave` (SVG, `src/components/Cruz.jsx`): misma silueta y mismos verdes satinados, sin rayas.
 
 ## 8. Revisión real (qa/)
 Script: `python3 qa/revisar.py` (con `npm run preview` en marcha). Chrome real del Mac con Playwright.
 
-| Comprobación | 375 movimiento | 375 reducido | 1440 movimiento | 1440 reducido |
+| Comprobación (29-11-2026) | 375 movimiento | 375 reducido | 1440 movimiento | 1440 reducido |
 |---|---|---|---|---|
 | Errores de consola | 0 | 0 | 0 | 0 |
 | Desbordes horizontales (12 puntos del scroll) | 0 | 0 | 0 | 0 |
 | ¿Descarga el 3D? | No ✔ | No ✔ | Sí ✔ | No ✔ |
-| KB transferidos (sin caché) | 459 | 459 | 750 | 494 |
+| KB transferidos (sin caché) | 474 | 474 | 767 | 509 |
 
 - **Copia de un solo archivo** (`dist-un-archivo/index.html`) abierta con doble clic (`file://`): 0 errores a 375 y 1440, titular correcto, y en escritorio carga el 3D. Capturas: `qa/un-archivo-375.webp` y `qa/un-archivo-1440.webp`.
 - **Accesibilidad (axe-core 4, WCAG 2 A/AA + buenas prácticas)**: **0 fallos** a 375 (reducido), 1440 (reducido) y 1440 (con movimiento). En la primera pasada había 3 y se corrigieron: un verde pequeño sobre gris piedra (se oscureció el verde hoja), dos carruseles que no se podían recorrer con el teclado (ahora reciben el foco) y la lista de cirugía, que empezaba con el texto medio transparente (ahora solo se animan las marcas).
 - **Teclado**: «Saltar al contenido» → marca → menú (5) → «Pedir cita» → botones de la portada. El foco se ve con un contorno verde.
-- **Lighthouse móvil** (mediana de 3 pasadas, servidor local): rendimiento **92**, LCP 3,15 s, TBT 6 ms, CLS 0,002, accesibilidad 100, buenas prácticas 100, SEO 58 (**bajo a propósito** por el `noindex` de la muestra privada). El elemento que más tarda (LCP) es la foto del equipo: tiene que esperar a que React pinte la página.
+- **Lighthouse móvil** (mediana de 3 pasadas, servidor local): ver la tabla antes/después en §12. Tras la revisión: rendimiento **98**, LCP **2,18 s**, accesibilidad 100, buenas prácticas 100, SEO 58 (**bajo a propósito** por el `noindex` de la muestra privada).
 - **Capturas**: `qa/375-movimiento-completa.jpg`, `qa/375-reducido-completa.jpg`, `qa/1440-movimiento-completa.webp`, `qa/1440-reducido-completa.webp` y la secuencia del recorrido en 10 fotogramas, `qa/recorrido-*.webp`.
 - **Vídeos del scroll**: `qa/video-375-movimiento.webm`, `qa/video-375-reducido.webm`, `qa/video-1440-movimiento.webm` y `qa/video-1440-reducido.webm`. Playwright graba a unos 25 fps, no a 60. Sirven para ver el recorrido, no para medir curvas.
-- Nota: el 3D se probó en Chrome sin pantalla (WebGL por software) y en el Chrome real de Joan. No se ha probado en un móvil físico.
+- **Interactividad** (Playwright, 29-11): botón «Bulldogs» → la página va al área 3 y la cruz marca «3/4 · Bulldogs»; clic en el brazo de arriba de la cruz → «4/4 · Exóticos»; arrastre → la cruz gira y vuelve; en móvil, tocar «Exóticos» → el carrusel pasa a su tarjeta y el botón queda marcado (`aria-pressed`). 0 errores.
+- Nota: el 3D se probó en el Chrome del Mac. No se ha probado en un móvil físico.
 
 ## 9. Ajustes de Joan al aprobar el concepto: cómo se aplicaron
 | Ajuste | Resultado |
@@ -176,27 +181,82 @@ Script: `python3 qa/revisar.py` (con `npm run preview` en marcha). Chrome real d
 ## 10. Peso
 | | Tamaño (comprimido gzip) |
 |---|---|
-| JS principal (React, GSAP, ScrollTrigger, SplitText, Lenis, web) | 416 KB (137 KB) |
-| JS de la cruz 3D (solo escritorio) | 921 KB (241 KB) |
-| CSS | 34 KB (7,5 KB) |
+| HTML con la página ya generada (prerender) | 80 KB |
+| JS principal (React, GSAP, ScrollTrigger, SplitText, Lenis, web) | 412 KB (136 KB) |
+| JS de la cruz 3D (solo escritorio) | 902 KB (236 KB) |
+| CSS | 35 KB (7 KB) |
 | Fuentes (2 woff2) | 61 KB |
 | Fotos que carga el móvil (640 px) | unos 250 KB, en diferido según se baja |
-| `dist-un-archivo/index.html` | 2,4 MB (todo incluido, también el 3D y las fotos de 1280 px) |
+| `dist-un-archivo/index.html` | 2,5 MB (todo incluido, también el 3D y las fotos de 1280 px; sin prerender) |
 
 ## 11. Archivos
 ```
 v2-react-gsap/
 ├── ANALISIS.md               análisis del negocio con fuentes (paso 1)
 ├── INFORME.md                este informe
-├── index.html                metadatos, noindex, Schema.org
+├── index.html                metadatos, noindex, Schema.org, aviso de portada en escritorio
+├── prerender.mjs             mete la página ya generada en dist/index.html (aprendizaje 014)
 ├── src/
 │   ├── data.js               TODOS los textos y datos, con su fuente en comentarios
-│   ├── motion.js             Lenis + ScrollTrigger + detección de versión ligera
+│   ├── entry-prerender.jsx   genera el HTML de la página en el build
+│   ├── motion.js             Lenis + ScrollTrigger + detección de versión ligera + estado de la cruz
 │   ├── fotos.js              fotos reales (src/assets/fotos)
 │   ├── components/           SplitText, ScrollStack (React Bits adaptados), CountUp, ScrollVelocity,
-│   │                         Cross3D (3D), Cruz (SVG y logo), ui (botones, iconos, marcas pendientes)
+│   │                         Cross3D (3D), Cruz (logo, CruzSuave), ui (botones, iconos, marcas pendientes)
 │   └── sections/             PortadaAreas, Clinica, Cuidado
 ├── dist/                     salida web normal
 ├── dist-un-archivo/          salida de un solo archivo (doble clic)
-└── qa/                       revisar.py, capturas, vídeos, resultado.json
+└── qa/                       revisar.py, capturas, vídeos, resultado.json, propuestas-cruz-3d.webp
 ```
+
+## 12. Revisión del 29-11-2026 (sobre la misma v2)
+
+### Cruz 3D premium (aprendizaje 013)
+Dos propuestas en captura (`qa/propuestas-cruz-3d.webp`): **A · Cerámica mate** y **B · Satinado**. Joan eligió **B**. Detalle en §7.
+
+### Portada rápida en móvil (aprendizaje 014)
+Cómo se hizo:
+1. **Prerender**: `npm run build` genera además el HTML de toda la página (`src/entry-prerender.jsx` + `prerender.mjs`) y lo mete en `dist/index.html`. La foto del equipo ya está en el HTML, con prioridad alta y precargada.
+2. **React arranca después de pintar lo principal**: el script de la app ya no se pide desde el `<head>`. Un script pequeño espera a que el navegador confirme que ha pintado la foto de la portada (entrada LCP de esa imagen; en Safari/Firefox, al evento `load`; como seguridad, a los 3 s) y entonces carga React, que monta encima el mismo contenido.
+3. En móvil la portada no se esconde para animarla. En escritorio el texto se oculta un instante (clase `intro`) para que la animación de entrada no parpadee.
+4. El 3D se sigue cargando aparte y solo en escritorio.
+
+**Por qué hizo falta el paso 2**: solo con el prerender el LCP bajó de 3,15 s a 3,11 s. Lighthouse veía que la foto se pintaba cuando React ya había vuelto a montar la página, y sumaba la descarga y ejecución del JavaScript (medido en Chrome: script pedido a los 35 ms, primer pintado a los 168 ms). Ver aprendizaje 015.
+
+**Lighthouse móvil, mediana de 3 pasadas, mismo Mac y servidor local** (`npx lighthouse@12.8.2 --form-factor=mobile`):
+
+| | Antes (24-11, medido de nuevo el 29-11) | Solo prerender | **Después (versión final)** |
+|---|---|---|---|
+| LCP (lo principal visible) | 3,15 s | 3,11 s | **2,18 s** ✔ (< 2,5 s) |
+| FCP (primer contenido) | 2,1 s | 2,1 s | **1,5 s** |
+| Speed Index | 2,1 s | 2,1 s | 1,5 s |
+| TBT (bloqueo) | 6 ms | 0 ms | 0 ms |
+| CLS (saltos de diseño) | 0,002 | 0 | 0 |
+| Rendimiento | 92 | 92 | **98** |
+| Accesibilidad / Buenas prácticas | 100 / 100 | 100 / 100 | 100 / 100 |
+| Transferido | 457 KB | 469 KB | 471 KB |
+
+Las tres pasadas de la versión final dieron 2,18 s las tres. La versión intermedia con el aviso de LCP (antes de añadir los botones de área y las transiciones) llegó a 2,03 s.
+
+### Sin pantallas casi vacías en las áreas (escritorio)
+Antes, cada área ocupaba un 78 % de la pantalla, había un colchón del 30 % al final y el texto entraba desde opacidad 0 al llegar al 70 % de la pantalla: una pantalla mostraba solo el título del área abajo del todo. Ahora cada área ocupa el 58 %, el texto se mueve (sin opacidad, aprendizaje 010) y entra antes. Medido a 1440 px en 7 pantallas seguidas: en todas se ve al menos un área completa con su veterinario.
+
+### Nivel de experiencia exigido: comprobación
+| Mínimo | Antes del 29-11 | Ahora |
+|---|---|---|
+| Transiciones 3D entre secciones | ✗ Solo fundidos y desplazamientos | ✔ Áreas → Cifras: panel que crece + cámara que se acerca a la cruz (escritorio); franja en perspectiva (móvil). Instalaciones: «pasillo» 3D (escritorio y móvil) |
+| Elementos 3D y 2D combinados | ✔ | ✔ Cruz 3D satinada + titular SplitText, cinta, parallax, SVG |
+| Interactividad además del scroll, con versión táctil | A medias (la cruz seguía al ratón) | ✔ «Elige un área»: botones, clic en un brazo de la cruz y arrastre (escritorio); botones con cruz que gira y carrusel (móvil, táctil) |
+
+Todo con datos reales (las 4 áreas y las 8 fotos de la clínica). No se ha añadido ningún dato nuevo.
+
+### Ver la muestra en el móvil
+No se ha publicado como artefacto de Claude: la página lleva el nombre, la marca y los contactos reales de la clínica y funcionaría como su web auténtica, y eso no se publica en una dirección web aunque sea privada (aprendizaje 016). Para revisarla en el móvil: capturas y vídeos a 375 px de `qa/` y la copia `dist-un-archivo/index.html`.
+
+## 13. Para que la próxima sea mejor
+1. **Prerender y arranque de React después del LCP desde el primer día**, no como arreglo: el prerender solo no basta (aprendizaje 015).
+2. **Medir los huecos de cada pantalla en la revisión automática**: además de errores y desbordes, el porcentaje de la pantalla con contenido. Así una pantalla casi vacía salta sola (aprendizaje 019).
+3. **Diseñar en el concepto las transiciones 3D y la interactividad**, sección a sección, y no añadirlas al final (aprendizaje 020).
+4. **Probar en un móvil físico** antes de entregar: el 3D, el táctil y la velocidad solo se han probado emulados (aprendizaje 021).
+5. **Revisión en el móvil con capturas y vídeos a 375 px**, ya que las muestras con marca real no se publican como artefacto (aprendizaje 016).
+

@@ -18,11 +18,11 @@ export function Pendiente({ children }) {
   return <mark className="pendiente">[{children}]</mark>
 }
 
-export function Foto({ nombre, alt, className = '', sizes = '(min-width: 1024px) 50vw, 100vw', eager = false, imgClass = '' }) {
+export function Foto({ nombre, alt, className = '', sizes = '(min-width: 1024px) 50vw, 100vw', eager = false, prioridad = false, imgClass = '' }) {
   const f = foto(nombre)
   return (
     <span className={`block overflow-hidden ${className}`}>
-      <img src={f.src} srcSet={f.srcSet} sizes={f.srcSet ? sizes : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`h-full w-full object-cover ${imgClass}`} />
+      <img src={f.src} srcSet={f.srcSet} sizes={f.srcSet ? sizes : undefined} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={prioridad ? 'high' : undefined} decoding="async" className={`h-full w-full object-cover ${imgClass}`} />
     </span>
   )
 }

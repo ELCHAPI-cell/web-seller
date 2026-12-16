@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-prerender.jsx --outDir dist-prerender && node prerender.mjs",
     "build:single": "vite build --mode single",
-    "build:all": "vite build && vite build --mode single",
+    "build:all": "npm run build && vite build --mode single",
     "preview": "vite preview",
     "lint": "oxlint"
   },

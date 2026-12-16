@@ -7,6 +7,21 @@ import ScrollVelocity from '../components/ScrollVelocity.jsx'
 import { Eyebrow, Foto, IcoCheck, Pendiente } from '../components/ui.jsx'
 
 export function Cifras() {
+  const sec = useRef(null)
+  useGSAP(
+    () => {
+      if (LITE) return
+      // Móvil: la franja entra inclinada en perspectiva y se endereza con el scroll (versión ligera de la
+      // transición 3D; en escritorio la hace el panel de la cruz, que crece hasta llenar la pantalla).
+      const mm = gsap.matchMedia()
+      mm.add('(max-width: 1023px)', () => {
+        gsap.fromTo(sec.current, { rotateX: 16, y: 30, transformPerspective: 900, transformOrigin: '50% 0%' },
+          { rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: sec.current, start: 'top bottom', end: 'top 45%', scrub: 0.4 } })
+      })
+      return () => mm.revert()
+    },
+    { scope: sec },
+  )
   const items = [
     { n: <span>{NEGOCIO.desde}</span>, t: 'abrió la clínica en Cornellà' },
     { n: <CountUp to={3} lite={LITE} />, t: 'veterinarios, cada uno con su área' },
@@ -14,7 +29,7 @@ export function Cifras() {
     { n: <CountUp to={NEGOCIO.google.notaNum} decimals={1} lite={LITE} />, t: `en Google · ${NEGOCIO.google.resenas} reseñas (${NEGOCIO.google.fecha})` },
   ]
   return (
-    <section aria-label="La clínica en cifras" className="relative overflow-hidden bg-botella px-4 py-16 text-crema sm:px-8 lg:py-24">
+    <section ref={sec} aria-label="La clínica en cifras" className="relative overflow-hidden bg-botella px-4 py-16 text-crema sm:px-8 lg:py-24">
       <div className="rayas pointer-events-none absolute inset-0 opacity-[.06]" />
       <dl className="relative mx-auto grid max-w-[1320px] grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
         {items.map((it, i) => (
@@ -38,16 +53,33 @@ export function Instalaciones() {
     () => {
       if (LITE) return
       const mm = gsap.matchMedia()
+      // TRANSICIÓN 3D «pasillo»: cada foto gira en perspectiva según lo lejos que esté del centro de la
+      // pantalla (entra mirando hacia el centro, queda de frente en medio y sale girada), como al recorrer la clínica.
+      const pasillo = (grados, fondo) => () => {
+        const mitad = window.innerWidth / 2
+        track.current.querySelectorAll('.estancia').forEach((li) => {
+          const r = li.getBoundingClientRect()
+          const c = gsap.utils.clamp(-1.4, 1.4, (r.left + r.width / 2 - mitad) / mitad)
+          gsap.set(li, { rotateY: -c * grados, z: -Math.abs(c) * fondo, transformPerspective: 1200, transformOrigin: c > 0 ? '0% 50%' : '100% 50%' })
+        })
+      }
       // Escritorio: la sección se queda fija y las estancias pasan en horizontal con el scroll.
       mm.add('(min-width: 1024px)', () => {
         const dist = () => track.current.scrollWidth - window.innerWidth + 64
+        const p = pasillo(32, 160)
         gsap.to(track.current, {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: { trigger: sec.current, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
+          x: () => -dist(), ease: 'none', onUpdate: p,
+          scrollTrigger: { trigger: sec.current, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: p },
         })
+        p()
       })
+      // Móvil: el mismo efecto, más suave, al deslizar el carrusel con el dedo.
       mm.add('(max-width: 1023px)', () => {
-        gsap.from('.estancia', { y: 30, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: track.current, start: 'top 85%', once: true } })
+        gsap.from('.estancia', { y: 30, duration: 0.7, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: track.current, start: 'top 85%', once: true } })
+        const p = pasillo(18, 60)
+        track.current.addEventListener('scroll', p, { passive: true })
+        p()
+        return () => track.current?.removeEventListener('scroll', p)
       })
       return () => mm.revert()
     },

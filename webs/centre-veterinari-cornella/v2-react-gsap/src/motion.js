@@ -18,11 +18,26 @@ export const LITE =
 
 export const DESKTOP = () => mq('(min-width: 1024px)')
 
+// Animación de entrada de la portada: solo en escritorio con movimiento. En móvil la portada llega ya generada
+// (prerender, aprendizaje 014) y se muestra tal cual, sin esconderla para animarla: así lo principal sale antes.
+// En el servidor (al generar la portada) vale false, de modo que el HTML generado trae el texto visible.
+export const INTRO = typeof window !== 'undefined' && !LITE && DESKTOP()
+
+// Quita la clase que esconde el texto de la portada en escritorio mientras llega el JavaScript (ver index.html).
+export function introLista() {
+  if (typeof document !== 'undefined') document.documentElement.classList.remove('intro')
+}
+
 // Velocidad del scroll en px/s, la lee la cinta de especialidades.
 export const scrollVelocity = { current: 0 }
 
 // Estado que comparte la cruz 3D con el scroll (se escribe desde ScrollTrigger, se lee en cada fotograma).
-export const cruz = { abierto: 0, giro: 0, activa: -1 }
+export const cruz = {
+  abierto: 0, giro: 0, activa: -1,
+  zoom: 0, // 0..1: transición 3D hacia la franja de cifras (la cámara se acerca a la cruz)
+  arrastre: { x: 0, y: 0, activo: false }, // giro extra cuando el usuario arrastra la cruz
+  elegir: null, // función (índice de área) que pone PortadaAreas: clic en un brazo → ir a esa área
+}
 
 let lenis = null
 export function startLenis() {
@@ -36,6 +51,11 @@ export function startLenis() {
   gsap.ticker.add((t) => lenis.raf(t * 1000))
   gsap.ticker.lagSmoothing(0)
   return lenis
+}
+
+export function scrollToY(y) {
+  if (lenis) lenis.scrollTo(y)
+  else window.scrollTo({ top: y, behavior: LITE ? 'auto' : 'smooth' })
 }
 
 export function scrollToId(id) {

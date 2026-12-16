@@ -120,7 +120,9 @@ export function Opiniones() {
 }
 
 export function Contacto() {
-  const hoy = new Date().getDay()
+  // "Hoy" se calcula en el navegador (no al generar la página, que lo dejaría fijo en el día del build).
+  const [hoy, setHoy] = useState(-1)
+  useEffect(() => setHoy(new Date().getDay()), [])
   const [mapa, setMapa] = useState(false)
   return (
     <section id="contacto" aria-labelledby="con-t" className="bg-botella px-4 py-16 text-crema sm:px-8 lg:py-28">

@@ -8,6 +8,13 @@
     <!-- Muestra privada: propuesta, no publicar -->
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#1f3a2e" />
+    <!--
+      Portada ya generada (aprendizaje 014). En escritorio con movimiento, el texto de la portada se esconde
+      un instante para que la animación de entrada no lo haga parpadear; en móvil se ve al momento.
+      Si el JavaScript fallase, se vuelve a mostrar a los 4 s.
+    -->
+    <script>(function(){var d=document.documentElement,m=function(q){return matchMedia(q).matches};if(m('(min-width: 1024px)')&&!m('(prefers-reduced-motion: reduce)')&&!/[?&]ligera\b/.test(location.search)){d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},4000)}})()</script>
+    <style>html.intro #titular,html.intro .portada-in{visibility:hidden}</style>
     <meta property="og:title" content="Centre Veterinari de Cornellà" />
     <meta property="og:description" content="Como en casa de unos amigos de toda la vida. Medicina y cirugía para tu mascota en Cornellà desde 1990." />
     <meta property="og:locale" content="es_ES" />

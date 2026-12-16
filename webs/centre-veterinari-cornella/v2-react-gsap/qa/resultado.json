@@ -5,7 +5,7 @@
   "errores_consola": [],
   "desbordes_en_y": [],
   "descarga_3D": false,
-  "kb_transferidos": 459
+  "kb_transferidos": 474
  },
  {
   "caso": "375-reducido",
@@ -13,7 +13,7 @@
   "errores_consola": [],
   "desbordes_en_y": [],
   "descarga_3D": false,
-  "kb_transferidos": 459
+  "kb_transferidos": 474
  },
  {
   "caso": "1440-movimiento",
@@ -21,7 +21,7 @@
   "errores_consola": [],
   "desbordes_en_y": [],
   "descarga_3D": true,
-  "kb_transferidos": 751
+  "kb_transferidos": 767
  },
  {
   "caso": "1440-reducido",
@@ -29,6 +29,6 @@
   "errores_consola": [],
   "desbordes_en_y": [],
   "descarga_3D": false,
-  "kb_transferidos": 494
+  "kb_transferidos": 509
  }
 ]
