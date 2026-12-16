@@ -1,0 +1,82 @@
+# Rastreo de https://www.clinicadentalruiz.es
+
+- Páginas: 55 (límite 300)
+- Imágenes originales descargadas: 139 de 139
+- PDF: 0
+
+## Acciones (tel, email, WhatsApp, reservas)
+- mailto:info@clinicadentalruiz.com — en 2 páginas
+
+## Enlaces externos
+- http://www.joseluisfilmmaker.blogspot.com/
+- https://www.facebook.com/clinicadentaldrruiz/
+- http://centredentalruiz.blogspot.com.es/
+- http://baixbus.emfasi.es/es/linies-autobusos/SB1/recorregut
+- http://baixbus.emfasi.es/es/linies-autobusos/L70/recorregut
+- http://baixbus.emfasi.es/es/linies-autobusos/L72/recorregut
+- http://baixbus.emfasi.es/es/linies-autobusos/L74/recorregut
+- http://baixbus.emfasi.es/es/linies-autobusos/L96/recorregut
+- http://baixbus.emfasi.es/es/linies-autobusos/L79/recorregut
+- http://www.asc.es/ca
+- https://www.mgc.es/
+- http://www.sanitas.es/
+- http://windows.microsoft.com/es-ES/windows-vista/Block-or-allow-cookies
+- http://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-que-los-sitios-we
+- https://support.google.com/chrome/answer/95647?hl=es
+
+## Páginas
+- 1. [Clínica Dental Ruiz | implantes dentales sant boi | Carrer Francesc Macià, 50, ESC 1, 1º 3ª - 08830 Sant Boi de Llobregat, Barcelona](https://www.clinicadentalruiz.es/) · 2443 car.
+- 2. [BLANQUEAMIENTO DENTAL EN SANT BOI | RECOMENDADO](https://www.clinicadentalruiz.es/blanquamientos-santboi) · 4249 car.
+- 3. [Blanqueamiento dental en Sant Boi Dr. Ruiz](https://www.clinicadentalruiz.es/blanqueamiento-dental-santboi) · 1110 car.
+- 4. [Consejos | clinicadentalruiz](https://www.clinicadentalruiz.es/blog) · 3669 car.
+- 5. [Consejos](https://www.clinicadentalruiz.es/blog/categories/consejos) · 2681 car.
+- 6. [Tratamientos](https://www.clinicadentalruiz.es/blog/categories/tratamientos) · 1123 car.
+- 7. [CIRUGÍA MAXILOFACIAL. Extracción muelas del juicio en Sant Boi](https://www.clinicadentalruiz.es/cirugia-maxilofacial-santboi) · 3459 car.
+- 8. [Política privacidad clínica dental Dr. Ruiz](https://www.clinicadentalruiz.es/copia-de-politica-de-privacidad) · 6388 car.
+- 9. [DENTISTAS EN SANT BOI Dr. Ruiz | RECOMENDADA](https://www.clinicadentalruiz.es/cuadro-medico-clinica-dental) · 5038 car.
+- 10. [CLÍNICA DENTAL EN SANT BOI DIAGNÓSTICO MEDIANTE TAC 3D](https://www.clinicadentalruiz.es/diagnostico-imagen-santboi) · 4641 car.
+- 11. [CONTACTO CLÍNICA DENTAL Dr. Ruiz EN SANT BOI](https://www.clinicadentalruiz.es/donde-estamos) · 1580 car.
+- 12. [TRATAMIENTOS DE ENDODONCIA EN SANT BOI](https://www.clinicadentalruiz.es/endodoncia-santboi) · 4972 car.
+- 13. [TRATAMIENTOS DE ESTÉTICA DENTAL EN SANT BO](https://www.clinicadentalruiz.es/estetica-dental-santboi) · 5179 car.
+- 14. [ESPECIALISTAS EN FÉRULAS DENTALES EN SANT BOI](https://www.clinicadentalruiz.es/ferulas-dentales-santboi) · 3193 car.
+- 15. [IMPLANTES DENTALES EN SANT BOI](https://www.clinicadentalruiz.es/implantes-dentales-santboi) · 5102 car.
+- 16. [INCRUSTACIONES DENTALES EN SANT BOI | Mejor que el empaste](https://www.clinicadentalruiz.es/incrustaciones-dentales) · 3883 car.
+- 17. [MEJOR CLÍNICA DENTAL EN SANT BOI Dr. Ruiz | RECOMENDADA](https://www.clinicadentalruiz.es/la-clinica) · 2474 car.
+- 18. [Clínica Dental en Sant Boi Doctor Ruiz - MÚTUAS CONCERTADAS](https://www.clinicadentalruiz.es/mutuas-dentales-santboi) · 874 car.
+- 19. [ODONTOLOGÍA CONSERVADORA EN CLÍNICA DENTAL EN SANT BOI Dr. Ruiz](https://www.clinicadentalruiz.es/odontologia-conservadora-santboi) · 5080 car.
+- 20. [CLÍNICA DENTAL PARA NIÑOS EN SANT BOI Dr. Ruiz](https://www.clinicadentalruiz.es/odontopediatria-santboi) · 5267 car.
+- 21. [ORTODONCIA INVISIBLE EN SANT BOI PARA NIÑOS Y ADULTOS](https://www.clinicadentalruiz.es/ortodoncia-santboi) · 5804 car.
+- 22. [PERIODONCIA EN SANT BOI | RECOMENDADA](https://www.clinicadentalruiz.es/periodoncia-santboi) · 4800 car.
+- 23. [Política cookies clínica dental Dr. Ruiz](https://www.clinicadentalruiz.es/politica-de-cookies) · 5525 car.
+- 24. [Política privacidad clínica dental Dr. Ruiz](https://www.clinicadentalruiz.es/poltica-de-privacidad) · 5773 car.
+- 25. [¡Dientes perfectos para una boca saludable! Tratamientos de ortodoncia en Sant Boi.](https://www.clinicadentalruiz.es/post/dientes-perfectos-para-una-boca-saludable-tratamientos-de-ortodoncia-en-sant-boi) · 2178 car.
+- 26. [Halloween y salud dental: cómo disfrutar de los dulces sin aumentar el riesgo de caries](https://www.clinicadentalruiz.es/post/halloween-dulces-caries-salud-dental) · 7044 car.
+- 27. [Me duele una muela: qué hacer, cuáles son las causas y cuándo acudir al dentista](https://www.clinicadentalruiz.es/post/me-duele-una-muela-que-hacer-cuales-son-las-causas-y-cuando-acudir-al-dentista) · 5976 car.
+- 28. [¿Por qué me sangran las encías al cepillarme los dientes? Causas y soluciones](https://www.clinicadentalruiz.es/post/por-que-sangran-las-encias) · 6434 car.
+- 29. [¿Qué hacer si te duele un diente durante las vacaciones? Causas y consejos](https://www.clinicadentalruiz.es/post/que-hacer-si-te-duele-un-diente-durante-las-vacaciones-causas-y-consejos) · 4193 car.
+- 30. [Traumatismos dentales en verano: ¿qué hacer si se rompe o se cae un diente?](https://www.clinicadentalruiz.es/post/traumatismos-dentales-en-verano-que-hacer-si-se-rompe-o-se-cae-un-diente) · 3726 car.
+- 31. [Vuelta a la rutina: 7 cuidados dentales que conviene revisar después del verano](https://www.clinicadentalruiz.es/post/vuelta-a-la-rutina-7-cuidados-dentales-que-conviene-revisar-despues-del-verano) · 4486 car.
+- 32. [PRÓTESIS DENTALES EN CLÍNICA DENTAL EN SANT BOI Dr. Ruiz](https://www.clinicadentalruiz.es/protesis-dentales-santboi) · 4508 car.
+- 33. [Testimonio de paciente Clínica Dental Dr. Ruiz](https://www.clinicadentalruiz.es/testimonio-paciente-odontologia-c11h) · 1224 car.
+- 34. [Testimonio de paciente Clínica Dental Dr. Ruiz](https://www.clinicadentalruiz.es/testimonio-paciente-odontologia-c1f8r) · 1138 car.
+- 35. [Testimonio de paciente Clínica Dental Dr. Ruiz](https://www.clinicadentalruiz.es/testimonio-paciente-odontologia-c1fxt) · 1244 car.
+- 36. [Testimonio de paciente Clínica Dental Dr. Ruiz](https://www.clinicadentalruiz.es/testimonio-paciente-odontologico) · 909 car.
+- 37. [TRATAMIENTOS DE LA ATM EN SANT BOI](https://www.clinicadentalruiz.es/tratamientos-atm-santboi) · 4958 car.
+- 38. [TRATAMIENTOS DENTALES EN SANT BOI Dr. Ruiz](https://www.clinicadentalruiz.es/tratamientos-dentales-santboi) · 2892 car.
+- 39. [CLÍNICA DENTAL EN SANT BOI Dr. Ruiz | Videos](https://www.clinicadentalruiz.es/video-clinica-dental-santboi) · 1201 car.
+- 40. [Clínica Dental Ruiz | implantes dentales sant boi | Carrer Francesc Macià, 50, ESC 1, 1º 3ª - 08830 Sant Boi de Llobregat, Barcelona](https://www.clinicadentalruiz.es/) · 2443 car.
+- 41. [Boca Saludable | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/boca-saludable) · 1443 car.
+- 42. [Ortodoncia | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/ortodoncia) · 1110 car.
+- 43. [Salud Bucodental | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/salud-bucodental-aaae4b1e) · 1035 car.
+- 44. [Halloween | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/halloween) · 1035 car.
+- 45. [Caramelos | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/caramelos) · 1035 car.
+- 46. [Caries | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/caries) · 1035 car.
+- 47. [Dolor dental | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/dolor-dental) · 1530 car.
+- 48. [Cuidado dental | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/cuidado-dental) · 1480 car.
+- 49. [Dolor Muela | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/dolor-muela) · 1114 car.
+- 50. [Cepillado | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/cepillado) · 925 car.
+- 51. [Encias | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/encias) · 925 car.
+- 52. [verano | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/verano) · 1487 car.
+- 53. [vacaciones | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/vacaciones) · 1487 car.
+- 54. [Traumatismo | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/traumatismo) · 1071 car.
+- 55. [salud bucodental | clinicadentalruiz](https://www.clinicadentalruiz.es/blog/tags/salud-bucodental) · 958 car.

@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .DS_Store
 !webs/*/*/qa/
+
+# imágenes originales descargadas por scripts/rastreo.py (pesadas; se vuelven a bajar)
+webs/*/analisis/imagenes/

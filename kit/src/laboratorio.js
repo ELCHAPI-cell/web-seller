@@ -1,10 +1,13 @@
 // Laboratorio (puerta 1): el protagonista solo, desde protagonista-config.js, con su luz y su cambio.
-// ?p=0.5 fija el progreso · ?yaw=0.6&elev=20 fija el ángulo · ?quieto=1 sin animación (capturas)
+// ?p=0.5 fija el progreso · ?variante=muela prueba src/alternativa-muela.js · ?yaw=0.6&elev=20 fija el ángulo · ?quieto=1 sin animación (capturas)
 import { crearEscena } from './motor/escena-base.js'
-import { construir } from './protagonista.js'
+import { construir as principal } from './protagonista.js'
 import cfg from './protagonista-config.js'
 
 const q = new URLSearchParams(location.search), n = (k, d) => (q.has(k) ? Number(q.get(k)) : d)
+// ?variante=<nombre> prueba una alternativa del protagonista (src/alternativa-<nombre>.js) con la misma luz y cámara
+const alternativas = import.meta.glob('./alternativa-*.js')
+const construir = q.has('variante') ? (await alternativas[`./alternativa-${q.get('variante')}.js`]()).construir : principal
 const canvas = document.getElementById('c')
 const escena = crearEscena(canvas, { cfg, construir, particulas: n('n', 6000), bloom: q.get('bloom') !== '0', balanceo: !q.has('quieto') })
 const tam = () => escena.setTamano(innerWidth, innerHeight)

@@ -1,0 +1,43 @@
+{
+ "Clinica Dental Gracia": {
+  "url": "https://clinicadentalgracia.com/",
+  "titulo": "Clínica Dental Gracia - Clínica dental en Sant Boi de Llobregat",
+  "h1": [
+   "Clínica dental en Sant Boi de Llobregat"
+  ],
+  "tel": 4,
+  "wa": 0,
+  "reserva": [
+   "PIDE CITA",
+   "RESERVA TU CITA",
+   "Facebook"
+  ],
+  "video": 2,
+  "canvas": 0,
+  "precios": false,
+  "generador": "WordPress 7.1.5"
+ },
+ "Centre Dental Basté": {
+  "url": "https://centredentalbaste.com/",
+  "titulo": "Dentista en Sant Boi de Llobregat | Centre Dental Basté",
+  "h1": [
+   "Dentista en Sant Boi de Llobregat"
+  ],
+  "tel": 5,
+  "wa": 1,
+  "reserva": [
+   "10 % en todos los tratamientos hasta el 31 de diciembre\nPIDE TU CITA →",
+   "PIDE TU CITA",
+   "PIDE TU CITA",
+   "Facebook"
+  ],
+  "video": 1,
+  "canvas": 0,
+  "precios": true,
+  "generador": ""
+ },
+ "Clínica dental dra Pedrós": {
+  "url": "http://www.dentistasantboi.com/",
+  "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.dentistasantboi.com/\nCall log:\n  - navigating to"
+ }
+}
