@@ -1,0 +1,9 @@
+{
+  "escenas": [
+    { "id": "portada", "seccion": "#portada", "pose": { "cx": 0.7, "cy": 0.52, "alto": 0.62, "yaw": 0, "elev": 9, "fy": 0 }, "poseMovil": { "cx": 0.5, "cy": 0.3, "alto": 0.36 }, "progreso": 0 },
+    { "id": "detalle", "seccion": "#detalle", "pose": { "cx": 0.32, "cy": 0.55, "alto": 1.4, "yaw": -0.6, "elev": 4, "fy": -0.4 }, "poseMovil": { "cx": 0.5, "cy": 0.3, "alto": 0.7 }, "progreso": 0.35, "transicion": { "curva": "power2.inOut", "duracion": 0.8 } },
+    { "id": "giro", "seccion": "#giro", "pose": { "cx": 0.68, "cy": 0.5, "alto": 0.5, "yaw": 2.4, "elev": 30, "fy": 0.2 }, "poseMovil": { "cx": 0.5, "cy": 0.32, "alto": 0.34 }, "progreso": 0.7 },
+    { "id": "final", "seccion": "#final", "pose": { "cx": 0.5, "cy": 0.34, "alto": 0.42, "yaw": 0.4, "elev": 12, "fy": 0 }, "poseMovil": { "cx": 0.5, "cy": 0.28, "alto": 0.3 }, "progreso": 1 }
+  ],
+  "dock": null
+}

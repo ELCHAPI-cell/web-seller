@@ -24,3 +24,14 @@ Idea para el concepto (si Joan la aprueba): empezar con la **muela del logo** (t
 ## Laboratorio
 `v1-implante/laboratorio/` · `npm run laboratorio` (implante) y `npm run laboratorio -- muela` (alternativa 1).
 Capturas: `v1-implante/laboratorio/capturas/hoja-laboratorio-implante.jpg` (resumen), `lab-1-despiece.png`, `lab-2-montandose.png`, `lab-3-montado.png`, `lab-4-arriba.png`, `lab-movil.png`, vídeo `lab-cambio-5s.webm`. Muela: `hoja-laboratorio-muela.jpg`, `lab-muela-*.png`, `lab-muela-cambio-5s.webm`.
+
+---
+## Intento 2 (17/12/2026) — decisión de Joan: «Cambiar protagonista»
+Joan: la intención 3D sí, el objeto no. El implante montándose tiene sentido en la sección de Implantes, no como protagonista de toda la web. Propone la boca perfecta: blanca y alineada, lo que cualquiera quiere (aprendizaje 024, Validado).
+
+**Protagonista nuevo: la sonrisa** (`v2-sonrisa/src/protagonista.js` + `protagonista-config.js`): arcada superior e inferior, 14 dientes cada una con su forma (incisivos, caninos, premolares, molares), esmalte cerámico con degradado del cuello al borde y encía fina translúcida. Símbolo hecho con código, no un caso real de la clínica.
+Su cambio con el scroll: llegan algo girados, separados y amarillentos → se alinean del centro hacia los lados (ortodoncia) → se blanquean (estética y blanqueamiento) → las arcadas cierran en mordida. Une sus 13 tratamientos en un solo resultado.
+Piezas de apoyo para las secciones: implante (`alternativa-implante.js`, sección Implantes) y muela por capas (`alternativa-muela.js`, endodoncia/conservadora).
+Texto de la portada: se escribirá en el concepto a partir de la idea (sonrisa sana y segura), sin copiar literalmente el comentario ni prometer resultados que la clínica no publica.
+
+Laboratorio: artefacto privado https://claude.ai/artifact/Tby4zpnU6MqcfjKN79cw2y (botones Protagonista / implante / muela) · capturas `v2-sonrisa/laboratorio/capturas/hoja-laboratorio-sonrisa.jpg`, `lab-1-desordenada` … `lab-4-tres-cuartos`, `lab-movil`, vídeo `lab-cambio-5s.webm`.

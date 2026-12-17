@@ -27,6 +27,7 @@ Léelo antes de diseñar cualquier web. Una línea por aprendizaje.
 | 021 | Solo probado con móvil emulado | Probar en un móvil físico antes de entregar | Propuesto |
 | 022 | Auditoría de la web actual a mano y rastreo colgado en Wix | `scripts/rastreo.py`: todas las páginas, imágenes originales, acciones y conteo de menciones como prueba | Propuesto |
 | 023 | Alternativas de protagonista solo descritas con palabras | `src/alternativa-<nombre>.js` + `npm run laboratorio -- <nombre>`, misma luz y cámara | Propuesto |
+| 024 | Protagonista = un procedimiento (implante) que no da sentido a toda la web | Protagonista = el resultado que desea el cliente final; los procedimientos, en su sección | Validado |
 | 015J | Web hecha solo con código y fotos viejas: genérica, sin 3D en móvil | Recursos primero: portada generada + 3D en imagen y vídeo + scroll de referencia grabado + DESIGN.md; móvil con vídeo | Validado |
 | 016J | Créditos de IA que se gastan sin control | Presupuesto mes/semana/web, aviso con coste y saldo antes de cada generación, registro real (docs/creditos/) | Validado |
 | 017J | Webs planas sin recurso visual y dependientes de créditos de IA | Método LowCort: protagonista 3D en código aprobado en laboratorio + una escena que da 3D, móvil, fotogramas y fijas + Blender para ambiente + director de poses (`docs/metodo-lowcort.md`) | Validado |

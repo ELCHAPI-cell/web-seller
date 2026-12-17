@@ -54,6 +54,7 @@ Las webs NO pueden parecer webs tradicionales (cabecera + bloques + tarjetas). C
 - **Elementos 3D y 2D combinados**: al menos un elemento 3D real (Three.js / React Three Fiber) y elementos 2D animados (tipografía, máscaras, SVG, capas en parallax).
 - **Interactividad**: algo responde al usuario además del scroll (cursor, arrastrar, tocar, girar un objeto, elegir un área…), con su equivalente táctil en móvil.
 - Todo construido con datos reales del negocio: **no se inventa nada** (regla 1). Si falta material para un efecto, se pregunta antes (regla 10).
+- **El protagonista 3D es el resultado que desea el cliente final** (p. ej. una sonrisa blanca y alineada), no un procedimiento del negocio; los procedimientos van como piezas de apoyo en su sección (aprendizaje 024).
 - Calidad del 3D: aspecto premium (volúmenes suaves, materiales mate o satinados, luz suave). Nunca cubos con rayas ni aspecto de juguete.
 - **El móvil también tiene 3D y movimiento**, nunca una versión plana: 3D real al primer gesto con menos partículas; móviles lentos → fotogramas WebP de la misma escena; `prefers-reduced-motion` → imágenes fijas (aprendizaje 017J).
 - **Nivel de acabado:** la web se entrega casi lista; a Joan solo le debe quedar revisar datos del negocio (horarios, precios, nombres). Si la portada no tiene un recurso visual de nivel (el protagonista 3D aprobado en el laboratorio, o foto/vídeo real), no está terminada.
