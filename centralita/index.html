@@ -1179,8 +1179,8 @@ function wFabrica(n){
       <form class="fab-dec" novalidate>${alts.length&&fa<=5?`<p class="f">¿Otro protagonista?</p><div class="alts">${alts.map(a=>`<label><input type="radio" name="alt" value="${esc(a)}">${esc(a)}</label>`).join("")}</div>`:""}
       <label class="f" style="margin-top:12px;display:block">Comentario para la fábrica<textarea class="inp" name="com" placeholder="Ej.: venden más las croquetas que la tarta · la escena 3 más lenta · el objeto más grande a la izquierda"></textarea></label>
       <div class="actions" style="margin-top:12px">${bot.map(([t,p])=>`<button class="btn ${p?"btn-p":"btn-g"}" type="button" data-fab-dec="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="msg" hidden role="status"></div></form></div></section>`}).join(""):`<section class="glass panel rv"><p class="empty">Nada pendiente. Añade negocios o pon la fábrica en marcha.</p></section>`);
-  const marcha=`<div class="g g2 rv" style="margin-top:6px"><section class="glass panel"><h2>Poner la fábrica en marcha</h2><p class="sub" style="margin-top:6px">En el Mac, abre Terminal y pega esto. La fábrica aplica tus decisiones y avanza cada negocio hasta su siguiente 🔒.</p>
-    <p class="cmd copyable" id="fabCmd" style="margin-top:12px">cd ~/Documents/web-seller && claude "/fabrica"</p><div class="actions" style="margin-top:10px"><button class="btn btn-g btn-s" type="button" data-copiar="#fabCmd">Copiar</button></div></section>
+  const marcha=`<div class="g g2 rv" style="margin-top:6px"><section class="glass panel"><h2>Poner la fábrica en marcha</h2><p class="sub" style="margin-top:6px">Una vez al día: en el Mac, abre Terminal, pega esto y déjalo abierto. La fábrica mira la línea cada 5 minutos y aplica sola lo que decidas aquí (mantén el Mac encendido y con la tapa abierta).</p>
+    <p class="cmd copyable" id="fabCmd" style="margin-top:12px">cd ~/Documents/web-seller && claude "/loop 5m /fabrica"</p><div class="actions" style="margin-top:10px"><button class="btn btn-g btn-s" type="button" data-copiar="#fabCmd">Copiar</button></div></section>
     <section class="glass panel"><h2>Reglas de la fábrica</h2><p class="sub" style="margin-top:6px">Nada inventado: lo dudoso va en <span class="pend">[POR VERIFICAR]</span>. Las webs se ven en el Mac y el iPhone, nunca publicadas mientras el negocio no sea cliente. El 3D se hace en código, gratis; Higgsfield solo con tope de gasto y tu permiso.</p></section></div>`;
   return head+decide+linea+marcha;
 }
@@ -1440,7 +1440,7 @@ function enlazarWebs(v){
   $$("[data-fab-dec]",v).forEach(b=>b.onclick=async()=>{const caso=b.closest("[data-fab-caso]"),id=caso.dataset.fabCaso,fm=caso.querySelector("form"),msg=fm.querySelector(".msg");
     const alt=(fm.querySelector("input[name=alt]:checked")||{}).value||"",com=fm.querySelector("textarea").value.trim();let dec=b.dataset.fabDec;if(alt)dec="Cambiar protagonista: "+alt;
     if(/Cambiar|Pedir/.test(dec)&&!alt&&!com){show(msg,"err","Escribe qué quieres cambiar o elige otro protagonista.");return}
-    const ok=await guardarFila("fab","ID",id,{[FB.dec]:dec,[FB.com]:com,Estado:"Decisión enviada",Actualizado:ahora()},b,msg,"Guardado. La fábrica lo aplicará la próxima vez que trabaje.");if(ok)delete fm.dataset.dirty});
+    const ok=await guardarFila("fab","ID",id,{[FB.dec]:dec,[FB.com]:com,Estado:"Decisión enviada",Actualizado:ahora()},b,msg,"Guardado. Si la fábrica está en marcha en el Terminal, lo aplicará en menos de 5 minutos.");if(ok)delete fm.dataset.dirty});
   // Nueva web
   if($("#f",v)){
     const url=$("#url"),sec=$("#sector");

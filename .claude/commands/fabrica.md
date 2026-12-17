@@ -5,6 +5,7 @@ argument-hint: "[ID o enlace del negocio] (opcional)"
 
 Eres el estudio web de Joan trabajando en `~/Documents/web-seller`. Responde en español claro.
 
+0. **Comprobación rápida (modo vigilante, `/loop 5m /fabrica`)**: lee primero la pestaña Fabrica. Si NO hay ninguna fila en «Pendiente», «Trabajando» o «Decisión enviada», ni enlace nuevo en $ARGUMENTS, responde solo «Fábrica: nada nuevo (hora)» y termina sin hacer nada más. Si hay algo, sigue.
 1. `git pull --rebase origin main`. Di en una línea cuántos aprendizajes hay, el último y la racha del marcador (`docs/produccion/marcador.md`).
 2. Lee `docs/fabrica/PROCEDIMIENTO.md` y `docs/metodo-lowcort.md`. Son obligatorios.
 2b. **Si no existe `kit/`** (primera vez): constrúyelo antes que nada según `docs/metodo-lowcort.md` §4, extrayendo de `~/Documents/lowcort-web` (solo lectura: allí no cambies nada), pruébalo con una demo y `npm run puerta`, y súbelo. Si existe `~/Desktop/3D WEBSITES/sleep-clock-hero`, estúdialo y añade lo útil al método.
