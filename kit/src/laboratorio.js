@@ -7,7 +7,18 @@ import cfg from './protagonista-config.js'
 const q = new URLSearchParams(location.search), n = (k, d) => (q.has(k) ? Number(q.get(k)) : d)
 // ?variante=<nombre> prueba una alternativa del protagonista (src/alternativa-<nombre>.js) con la misma luz y cámara
 const alternativas = import.meta.glob('./alternativa-*.js')
-const construir = q.has('variante') ? (await alternativas[`./alternativa-${q.get('variante')}.js`]()).construir : principal
+// también por #nombre (los artefactos de Claude solo pasan el #): #muela → src/alternativa-muela.js
+const variante = q.get('variante') || location.hash.slice(1)
+const cargar = alternativas[`./alternativa-${variante}.js`]
+const construir = cargar ? (await cargar()).construir : principal
+addEventListener('hashchange', () => location.reload())
+const nombres = Object.keys(alternativas).map((k) => k.slice(14, -3))
+if (nombres.length) {
+  const nav = document.createElement('nav'); nav.className = 'var'
+  nav.innerHTML = [['principal', 'Protagonista'], ...nombres.map((x) => [x, 'Alternativa: ' + x])]
+    .map(([id, t]) => `<a href="#${id}"${(cargar ? id === variante : id === 'principal') ? ' aria-current="true"' : ''}>${t}</a>`).join('')
+  document.querySelector('.ctl')?.prepend(nav)
+}
 const canvas = document.getElementById('c')
 const escena = crearEscena(canvas, { cfg, construir, particulas: n('n', 6000), bloom: q.get('bloom') !== '0', balanceo: !q.has('quieto') })
 const tam = () => escena.setTamano(innerWidth, innerHeight)
