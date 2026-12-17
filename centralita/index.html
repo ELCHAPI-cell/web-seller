@@ -266,6 +266,18 @@ button.row{width:100%;text-align:left;cursor:pointer;font:inherit}
 @media(max-width:560px){.steps li span{display:none}.steps li.now span{display:block;position:absolute}.steps{position:relative;padding-bottom:18px}}
 
 /* Tablero */
+/* ---------- Adjuntos (archivos, imágenes, vídeos) ---------- */
+.adj{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.adj-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px dashed var(--line2);border-radius:999px;background:var(--glass2);color:var(--ink2);cursor:pointer;font-size:.82rem}
+.adj-btn:hover{color:var(--ink);border-color:var(--accent)}
+.adj-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);font-size:.78rem}
+.adj-chip img,.adj-chip video{width:34px;height:34px;object-fit:cover;border-radius:8px;flex:none}
+.adj-chip .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--glass3);font-size:.62rem;font-weight:700;flex:none}
+.adj-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16em}.adj-chip small{color:var(--ink3)}
+.adj-chip button{border:0;background:transparent;color:var(--ink3);cursor:pointer;width:28px;height:28px;border-radius:8px}.adj-chip button:hover{color:var(--err)}
+.adj-chip.ok{border-color:rgba(95,211,154,.5)}.adj-chip.mal{border-color:rgba(255,107,94,.6)}
+textarea.drop{outline:2px dashed var(--accent);outline-offset:2px}
+.adj-hint{font-size:.74rem;color:var(--ink3)}
 /* ---------- Fábrica de webs ---------- */
 .linea{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
 .est{padding:12px 10px;border-radius:var(--r-lg);min-height:170px;display:flex;flex-direction:column;gap:8px}
@@ -1132,7 +1144,7 @@ function vTrabajo(n,tool){
 function trabajoEncargos(n){
   const opts=relOpciones(n.ID);
   return `<section class="glass panel iri rv"><div class="ph"><h2><span class="ic">${ic("encargos")}</span>Encargar trabajo a Claude</h2></div>
-    <p class="sub">Para trabajos largos que necesitan el repositorio o investigar (construir o ajustar una web, rehacer un concepto, preparar una revisión). Se guarda en la pestaña Encargos y lo recoge la tarea programada de Claude en su próxima pasada (cada hora, de 8 a 22 h). También puedes copiarlo y pegarlo en el chat para hacerlo al momento.</p>
+    <p class="sub">Para trabajos largos que necesitan el repositorio o investigar (construir o ajustar una web, rehacer un concepto, preparar una revisión). Se guarda en la pestaña Encargos y lo recoge Claude Code en el Mac (la fábrica en marcha con <b>/loop</b>) en menos de 5 minutos. Puedes adjuntar fotos, vídeos o archivos. También puedes copiarlo y pegarlo en el chat para hacerlo al momento.</p>
     <form id="fEnc" class="fgrid" style="margin-top:16px" novalidate>
       <div><label class="f" for="encTipo">Qué necesitas</label><select class="inp" id="encTipo">${ENT.enc.f[0][2].map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>
       <div><label class="f" for="encRel">Sobre qué (opcional)</label><select class="inp" id="encRel"><option value="">—</option>${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(v)}${t?" · "+esc(t):""}</option>`).join("")}</select></div>
@@ -1417,6 +1429,7 @@ function adminRevisiones(n){
 
 /* Eventos de WEB SELLER */
 function enlazarWebs(v){
+  adjMontar(v);
   const n=R.neg;
   $$("[data-fp]",v).forEach(b=>b.onclick=()=>{filtroP=b.dataset.fp;render(false)});
   $$("[data-pf]",v).forEach(b=>b.onclick=()=>{patFiltro=b.dataset.pf;render(false)});
@@ -1435,12 +1448,14 @@ function enlazarWebs(v){
       $("#fabNew").onsubmit=async e=>{e.preventDefault();const enl=$("#fnEnl").value.trim();if(!enl){show($("#fnMsg"),"err","Pega el enlace del negocio.");return}
         if((D.fab||[]).some(f=>String(f[FB.enl]||"").trim()===enl)){show($("#fnMsg"),"err","Este enlace ya está en la línea.");return}
         const max=(D.fab||[]).reduce((m,f)=>Math.max(m,+String(f.ID||"").replace(/\D/g,"")||0),0);const id="WEB-"+String(max+1).padStart(3,"0");
-        const o={ID:id,Alta:ahora(),Negocio:$("#fnNom").value.trim(),[FB.enl]:enl,[FB.tipo]:$("#fnTipo").value,Fase:"1 Detectar",Estado:"Pendiente",[FB.com]:$("#fnCom").value.trim(),Intento:"1",[FB.coste]:"0",Actualizado:ahora()};
+        let extra="";try{extra=(await adjSubir($("#fnCom"),$("#fnMsg"),id)).texto}catch(err){show($("#fnMsg"),"err",String(err.message||err));return}
+        const o={ID:id,Alta:ahora(),Negocio:$("#fnNom").value.trim(),[FB.enl]:enl,[FB.tipo]:$("#fnTipo").value,Fase:"1 Detectar",Estado:"Pendiente",[FB.com]:($("#fnCom").value.trim()+extra).trim(),Intento:"1",[FB.coste]:"0",Actualizado:ahora()};
         const ok=await crearFila("fab","",o,$("#fnOk"),$("#fnMsg"),`${id} está en la línea. Pon la fábrica en marcha para que empiece.`);if(ok)setTimeout(()=>{cerrarFab();render(false)},1200)}}));
   $$("[data-fab-dec]",v).forEach(b=>b.onclick=async()=>{const caso=b.closest("[data-fab-caso]"),id=caso.dataset.fabCaso,fm=caso.querySelector("form"),msg=fm.querySelector(".msg");
     const alt=(fm.querySelector("input[name=alt]:checked")||{}).value||"",com=fm.querySelector("textarea").value.trim();let dec=b.dataset.fabDec;if(alt)dec="Cambiar protagonista: "+alt;
-    if(/Cambiar|Pedir/.test(dec)&&!alt&&!com){show(msg,"err","Escribe qué quieres cambiar o elige otro protagonista.");return}
-    const ok=await guardarFila("fab","ID",id,{[FB.dec]:dec,[FB.com]:com,Estado:"Decisión enviada",Actualizado:ahora()},b,msg,"Guardado. Si la fábrica está en marcha en el Terminal, lo aplicará en menos de 5 minutos.");if(ok)delete fm.dataset.dirty});
+    const taC=fm.querySelector("textarea");if(/Cambiar|Pedir/.test(dec)&&!alt&&!com&&!adjHay(taC)){show(msg,"err","Escribe qué quieres cambiar, adjunta una referencia o elige otro protagonista.");return}
+    let extra="";b.disabled=true;try{extra=(await adjSubir(taC,msg,id)).texto}catch(err){show(msg,"err",String(err.message||err));b.disabled=false;return}b.disabled=false;
+    const ok=await guardarFila("fab","ID",id,{[FB.dec]:dec,[FB.com]:(com+extra).trim(),Estado:"Decisión enviada",Actualizado:ahora()},b,msg,"Guardado. Si la fábrica está en marcha en el Terminal, lo aplicará en menos de 5 minutos.");if(ok){delete fm.dataset.dirty;adjVaciar(taC)}});
   // Nueva web
   if($("#f",v)){
     const url=$("#url"),sec=$("#sector");
@@ -1488,17 +1503,23 @@ function enlazarWebs(v){
   if($("#fEnc",v)){
     const texto=()=>`ENCARGO PARA CLAUDE\nNegocio: ${n.Negocio} (${n.ID})\nQué: ${$("#encTipo").value}\nSobre: ${$("#encRel").value||"—"}\nInstrucciones: ${$("#encTxt").value.trim()}`;
     $("#encCopy").onclick=async()=>{if(!$("#encTxt").value.trim()){show($("#encMsg"),"err","Escribe primero las instrucciones.");return}try{await navigator.clipboard.writeText(texto());show($("#encMsg"),"ok","Copiado. Pégalo en el chat del proyecto.")}catch(_){show($("#encMsg"),"info","Copia este texto:\n"+texto())}};
-    $("#fEnc").onsubmit=async e=>{e.preventDefault();const t=$("#encTxt").value.trim();if(!t){show($("#encMsg"),"err","Escribe qué quieres que haga Claude.");$("#encTxt").focus();return}
-      const ok=await crearFila("enc","ENC",{"Negocio ID":n.ID,Tipo:$("#encTipo").value,Relacionado:$("#encRel").value,Instrucciones:t,Estado:"Pendiente",Creado:ahora(),Actualizado:ahora()},$("#encOk"),$("#encMsg"),"Encargo guardado en la pestaña Encargos. Lo recogerá la tarea programada de Claude en su próxima pasada.");
-      if(ok){$("#encTxt").value="";delete $("#fEnc").dataset.dirty}};
+    $("#fEnc").onsubmit=async e=>{e.preventDefault();let t=$("#encTxt").value.trim();if(!t&&!adjHay($("#encTxt"))){show($("#encMsg"),"err","Escribe qué quieres que haga Claude.");$("#encTxt").focus();return}
+      try{t=(t+(await adjSubir($("#encTxt"),$("#encMsg"),"Encargo")).texto).trim()}catch(err){show($("#encMsg"),"err",String(err.message||err));return}
+      const ok=await crearFila("enc","ENC",{"Negocio ID":n.ID,Tipo:$("#encTipo").value,Relacionado:$("#encRel").value,Instrucciones:t,Estado:"Pendiente",Creado:ahora(),Actualizado:ahora()},$("#encOk"),$("#encMsg"),"Encargo guardado. Si la fábrica está en marcha en el Terminal del Mac, lo recogerá en menos de 5 minutos.");
+      if(ok){$("#encTxt").value="";adjVaciar($("#encTxt"));delete $("#fEnc").dataset.dirty}};
   }
   // Preguntar a Claude
   if($("#fAsk",v)){
     let ctl=null;
     $("#askStop").onclick=()=>ctl&&ctl.abort();
-    $("#fAsk").onsubmit=async e=>{e.preventDefault();const q=$("#askTxt").value.trim();if(!q){$("#askTxt").focus();return}
+    $("#fAsk").onsubmit=async e=>{e.preventDefault();const ta=$("#askTxt");let q=ta.value.trim();if(!q&&!adjHay(ta)){ta.focus();return}
+      const L=(ADJ.get(ta)||[]).filter(a=>!a.err);let imgs=L.filter(a=>/^image\/(png|jpe?g|gif|webp)$/.test(a.f.type)).map(a=>a.f);
+      let lim={};try{lim=await ai.limits()}catch(_){};if(!lim||!lim.images)imgs=[];
+      const otros=L.filter(a=>!imgs.includes(a.f));
+      if(otros.length){const tmp=document.createElement("textarea");ADJ.set(tmp,otros);try{q+=(await adjSubir(tmp,null,"Pregunta")).texto}catch(_){} }
+      if(imgs.length)q+=`\n\n(Te adjunto ${imgs.length} imagen${imgs.length>1?"es":""}: míralas para responder.)`;
       ctl=new AbortController();$("#askStop").hidden=false;
-      await pedirIA(promptNegocio(n,q),{btn:$("#askOk"),out:$("#askOut"),signal:ctl.signal});
+      await pedirIA(promptNegocio(n,q||"Describe lo que te adjunto."),{btn:$("#askOk"),out:$("#askOut"),signal:ctl.signal,images:imgs});
       $("#askStop").hidden=true;$("#askCopy").hidden=!$("#askOut").textContent.trim()};
   }
 }
@@ -1540,13 +1561,13 @@ function promptNotas(p,t){
   return `${REGLAS}\n\nJoan ha pegado sus notas sobre el cliente de la web «${nombreP(p)}». Repártelas en los campos del briefing, copiando lo que dicen sin añadir nada que no esté en las notas. Deja vacío ("") lo que no aparezca.\nDevuelve SOLO un objeto JSON con exactamente estas claves: ${JSON.stringify(keys)}.\n\nNOTAS:\n${t}`;
 }
 const AIERR={not_granted:"Has dicho que no a usar Claude en esta página. Recárgala si quieres que te lo vuelva a preguntar.",rate_limited:"Demasiadas peticiones seguidas. Espera un minuto y vuelve a intentarlo.",cancelled:"Detenido."};
-async function pedirIA(prompt,{btn,out,msg,json,signal}){
+async function pedirIA(prompt,{btn,out,msg,json,signal,images}){
   if(!ai){const t=DEMO||!window.claude?"Claude no está disponible en esta vista. Abre la Centralita en claude.ai.":"Claude no está disponible en esta vista.";if(out){out.hidden=false;out.textContent=t}else show(msg,"info",t);return null}
   const old=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.textContent="Pensando…"}
   if(out){out.hidden=false;out.textContent="Pensando… (la primera vez Claude te pedirá permiso)"}else if(msg)show(msg,"info","Pensando…");
   try{
     if(json){const r=await ai.json(prompt,{modelTier:"default",signal});if(msg)msg.hidden=true;return r}
-    const r=await ai(prompt,{signal,onText:({text})=>{if(out)out.textContent=text}});
+    const op={signal,onText:({text})=>{if(out)out.textContent=text}};if(images&&images.length)op.images=images;const r=await ai(prompt,op);
     if(out)out.textContent=r.text+(r.truncated?"\n\n(Respuesta cortada: pide algo más concreto.)":"");return r.text;
   }catch(e){const t=AIERR[e&&e.code]||("Claude no pudo responder: "+((e&&e.message)||"error")+".");if(out)out.textContent=(e&&e.text?e.text+"\n\n":"")+t;else show(msg,"err",t);return null}
   finally{if(btn){btn.disabled=false;btn.innerHTML=old}}
@@ -1718,9 +1739,70 @@ function cargarDemo(){
   Object.keys(TABS).forEach(k=>{AT[k]=Date.now();delete ERR[k];if(!D[k])D[k]=tabla([["ID"]])});
 }
 
+/* =================== Adjuntos (Joan, 17/12/2026) ===================
+   Cualquier cuadro de texto que va a Claude acepta archivos: botón, arrastrar o pegar.
+   Se suben a Drive «WEB SELLER/Adjuntos de la Centralita» y el enlace se añade al texto guardado,
+   para que Claude Code (/fabrica) y Claude los lean. En «Preguntar a Claude» las imágenes van directas. */
+const ADJ_CARPETA="14tz3m7R-6bHudc0DqLyc1fiSAamg672K", ADJ_MAX=16*1024*1024;
+const ADJ=new WeakMap();
+const ADJ_SEL="textarea[name=com],#fnCom,#encTxt,#askTxt,#cambios,#notas";
+const pesoTxt=b=>b>1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function adjMontar(v){
+  $$(ADJ_SEL,v).forEach(ta=>{
+    if(ta.dataset.adj)return;ta.dataset.adj="1";if(!ADJ.has(ta))ADJ.set(ta,[]);
+    const box=document.createElement("div");box.className="adj";
+    const inp=document.createElement("input");inp.type="file";inp.multiple=true;inp.hidden=true;
+    inp.accept="image/*,video/*,application/pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip,.ppt,.pptx,.key,.pages,.numbers,.glb,.gltf,.svg";
+    const btn=document.createElement("button");btn.type="button";btn.className="adj-btn";btn.innerHTML="📎 Adjuntar imagen, vídeo o archivo";
+    const hint=document.createElement("span");hint.className="adj-hint";hint.textContent="o arrástralos o pégalos aquí · máx. 16 MB cada uno";
+    btn.onclick=()=>inp.click();inp.onchange=()=>{adjAnadir(ta,[...inp.files]);inp.value=""};
+    box.append(btn,hint,inp);ta.insertAdjacentElement("afterend",box);ta._adjBox=box;
+    ta.addEventListener("dragover",e=>{if([...(e.dataTransfer?.types||[])].includes("Files")){e.preventDefault();ta.classList.add("drop")}});
+    ta.addEventListener("dragleave",()=>ta.classList.remove("drop"));
+    ta.addEventListener("drop",e=>{const f=[...(e.dataTransfer?.files||[])];ta.classList.remove("drop");if(f.length){e.preventDefault();adjAnadir(ta,f)}});
+    ta.addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();adjAnadir(ta,f)}});
+    adjPintar(ta);
+  });
+}
+function adjAnadir(ta,files){const L=ADJ.get(ta)||[];
+  files.forEach(f=>{if(f.size>ADJ_MAX)L.push({f,err:`${f.name} pesa ${pesoTxt(f.size)}: el máximo es 16 MB. Súbelo a Drive y pega aquí el enlace.`});else L.push({f})});
+  ADJ.set(ta,L);ta.closest("form")&&(ta.closest("form").dataset.dirty="1");adjPintar(ta)}
+function adjPintar(ta){const box=ta._adjBox;if(!box)return;$$(".adj-chip",box).forEach(c=>c.remove());
+  (ADJ.get(ta)||[]).forEach((a,i)=>{const c=document.createElement("div");c.className="adj-chip"+(a.url?" ok":"")+(a.err?" mal":"");
+    let prev;if(/^image\//.test(a.f.type)){prev=document.createElement("img");prev.alt="";prev.src=a.prev||(a.prev=URL.createObjectURL(a.f))}
+    else if(/^video\//.test(a.f.type)){prev=document.createElement("video");prev.muted=true;prev.src=a.prev||(a.prev=URL.createObjectURL(a.f))}
+    else{prev=document.createElement("span");prev.className="ico";prev.textContent=(a.f.name.split(".").pop()||"?").slice(0,4).toUpperCase()}
+    const t=document.createElement("span");t.textContent=a.f.name;t.title=a.err||a.f.name;
+    const sm=document.createElement("small");sm.textContent=a.err?"no se subirá":a.url?"subido":a.subiendo?"subiendo…":pesoTxt(a.f.size);
+    const x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Quitar "+a.f.name);x.textContent="✕";
+    x.onclick=()=>{const L=ADJ.get(ta);if(a.prev)URL.revokeObjectURL(a.prev);L.splice(i,1);adjPintar(ta)};
+    c.append(prev,t,sm,x);box.insertBefore(c,box.firstChild)})}
+const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
+let ADJ_FILEARGS=null;
+async function adjSubir(ta,msg,etiqueta){
+  const L=(ADJ.get(ta)||[]).filter(a=>!a.err);if(!L.length)return {texto:"",imagenes:[]};
+  if(!mcp)throw new Error("Abre la Centralita en Claude para poder subir archivos.");
+  if(ADJ_FILEARGS===null){try{ADJ_FILEARGS=!!(await mcp.listTools()).fileArgs}catch(_){ADJ_FILEARGS=false}}
+  const fecha=ahora().replace(/[: ]/g,"-");let n=0;
+  for(const a of L){if(a.url)continue;a.subiendo=true;adjPintar(ta);if(msg)show(msg,"info",`Subiendo archivos a Drive (${++n}/${L.length})…`);
+    const nombre=`${fecha} · ${etiqueta||"Centralita"} · ${a.f.name}`.slice(0,200),tipo=a.f.type||"application/octet-stream";
+    let contenido;if(ADJ_FILEARGS)contenido={$file:{data:a.f,name:a.f.name,type:tipo}};
+    else if(a.f.size<=700*1024)contenido=await b64(a.f);
+    else{a.subiendo=false;a.err=`${a.f.name}: esta vista solo puede subir archivos de hasta 700 KB. Ábrela en la app de Claude o súbelo a Drive y pega el enlace.`;adjPintar(ta);continue}
+    try{const r=await mcp.callTool("Google Drive","create_file",{title:nombre,parentId:ADJ_CARPETA,contentMimeType:tipo,disableConversionToGoogleType:true,base64Content:contenido});
+      const pl=r.payload||{};const fid=pl.id||(pl.file&&pl.file.id);a.url=pl.viewUrl||(fid?`https://drive.google.com/file/d/${fid}/view`:"");if(!a.url)throw new Error("Drive no devolvió el enlace")}
+    catch(e){a.err=`${a.f.name}: no se pudo subir (${txtErr(e)})`}
+    a.subiendo=false;adjPintar(ta)}
+  const subidos=L.filter(a=>a.url),fallos=(ADJ.get(ta)||[]).filter(a=>a.err);
+  if(fallos.length&&msg)show(msg,"err",fallos.map(a=>a.err).join("\n"));
+  return {texto:subidos.length?"\n\nAdjuntos:\n"+subidos.map(a=>`- ${a.f.name} (${a.f.type||"archivo"}): ${a.url}`).join("\n"):"",imagenes:L.filter(a=>/^image\/(png|jpe?g|gif|webp)$/.test(a.f.type)).map(a=>a.f),fallos:fallos.length};
+}
+function adjVaciar(ta){(ADJ.get(ta)||[]).forEach(a=>a.prev&&URL.revokeObjectURL(a.prev));ADJ.set(ta,[]);adjPintar(ta)}
+const adjHay=ta=>(ADJ.get(ta)||[]).some(a=>!a.err);
+
 /* Diálogo de la Fábrica */
 function fabDialogo(html,alAbrir){let d=$("#fabDlg");if(!d){d=document.createElement("dialog");d.id="fabDlg";d.className="glass fabdlg";document.body.appendChild(d);d.addEventListener("close",()=>render(false))}
-  d.innerHTML=`<div class="panel">${html}<div class="actions" style="margin-top:14px"><button class="btn btn-g" type="button" id="fabCerrar">Cerrar</button></div></div>`;d.showModal();$("#fabCerrar").onclick=cerrarFab;if(alAbrir)alAbrir();}
+  d.innerHTML=`<div class="panel">${html}<div class="actions" style="margin-top:14px"><button class="btn btn-g" type="button" id="fabCerrar">Cerrar</button></div></div>`;d.showModal();adjMontar(d);$("#fabCerrar").onclick=cerrarFab;if(alAbrir)alAbrir();}
 function cerrarFab(){const d=$("#fabDlg");if(d&&d.open)d.close()}
 /* Fondo: salón propio (Blender) de día o de tarde según la hora */
 function fondo(){const sc=$("#scene");if(!sc||document.body.classList.contains("lite"))return sc&&sc.classList.remove("foto");const h=new Date().getHours();const img=(h>=8&&h<18)?"salon-dia.webp":"salon-tarde.webp";
